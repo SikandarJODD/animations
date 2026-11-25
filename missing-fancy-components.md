@@ -8,7 +8,7 @@
 - [✅] Typewriter
 - [ ] CSS Box
 - [ ] Sticky Footer
-- [ ] Float
+- [✅] Float
 - [ ] Simple Marquee
 
 ## Medium
@@ -23,7 +23,7 @@
 - [ ] Gravity
 - [ ] Cursor Attractor & Gravity
 - [ ] Image Trail
-- [ ] Gooey SVG Filter
+- [✅] Gooey SVG Filter
 - [ ] Drag Elements
 - [ ] Circling Elements
 - [ ] Screensaver
