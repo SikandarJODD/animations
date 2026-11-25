@@ -24,7 +24,7 @@
 - [✅] Cursor Attractor & Gravity
 - [✅] Image Trail
 - [✅] Gooey SVG Filter
-- [ ] Drag Elements
+- [✅] Drag Elements
 - [✅] Circling Elements
 - [ ] Screensaver
 - [ ] Marquee Along SVG Path
