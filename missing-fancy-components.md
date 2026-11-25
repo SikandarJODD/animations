@@ -21,10 +21,10 @@
 - [✅] Box Carousel
 - [ ] Elastic Line
 - [ ] Gravity
-- [ ] Cursor Attractor & Gravity
+- [✅] Cursor Attractor & Gravity
 - [✅] Image Trail
 - [✅] Gooey SVG Filter
 - [ ] Drag Elements
-- [ ] Circling Elements
+- [✅] Circling Elements
 - [ ] Screensaver
 - [ ] Marquee Along SVG Path
