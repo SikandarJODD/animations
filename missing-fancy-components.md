@@ -18,11 +18,11 @@
 - [ ] Text Cursor Proximity
 - [ ] Variable Font & Cursor
 - [ ] Variable Font Cursor Proximity
-- [ ] Box Carousel
+- [✅] Box Carousel
 - [ ] Elastic Line
 - [ ] Gravity
 - [ ] Cursor Attractor & Gravity
-- [ ] Image Trail
+- [✅] Image Trail
 - [✅] Gooey SVG Filter
 - [ ] Drag Elements
 - [ ] Circling Elements
