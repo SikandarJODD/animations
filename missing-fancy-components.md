@@ -16,8 +16,8 @@
 - [✅] Variable Font Hover By Letter
 - [✅] Variable Font Hover By Random Letter
 - [ ] Text Cursor Proximity
-- [ ] Variable Font & Cursor
-- [ ] Variable Font Cursor Proximity
+- [✅] Variable Font & Cursor
+- [✅] Variable Font Cursor Proximity
 - [✅] Box Carousel
 - [ ] Elastic Line
 - [ ] Gravity

@@ -182,6 +182,10 @@
 	--animate-grid: grid 15s linear infinite;
 	--animate-shiny-text: shiny-text var(--duration) infinite;
 	--animate-background-gradient: background-gradient;
+
+	/* Fancy Components */
+	--animate-circling: circling;
+
 	--radius-2xl: calc(var(--radius) * 1.8);
 	--radius-3xl: calc(var(--radius) * 2.2);
 	--radius-4xl: calc(var(--radius) * 2.6);
@@ -284,7 +288,16 @@
 		transform: translateY(calc(-100% - var(--gap)));
 	}
 }
-
+@keyframes circling {
+	0% {
+		transform: rotate(calc(var(--offset) * 1deg)) translate(calc(var(--radius) * 1px), 0)
+			rotate(calc(var(--offset) * -1deg));
+	}
+	100% {
+		transform: rotate(calc(360deg + (var(--offset) * 1deg)))
+			translate(calc(var(--radius) * 1px), 0) rotate(calc(-360deg + (var(--offset) * -1deg)));
+	}
+}
 @keyframes blink-cursor {
 	0%,
 	49% {
