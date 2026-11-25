@@ -5,7 +5,7 @@
 - [✅] Breathing Text
 - [✅] Underline Animation
 - [✅] Basic Number Ticker
-- [ ] Typewriter
+- [✅] Typewriter
 - [ ] CSS Box
 - [ ] Sticky Footer
 - [ ] Float
