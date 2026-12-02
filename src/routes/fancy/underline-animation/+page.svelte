@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { data } from "./data";
 	import * as Item from "#lib/components/ui/item/index.js";
-	import { letterSwapInstallation, letterSwapPingPongInstallation } from "./data";
+	import { installBlock } from "./data";
 	import { page } from "$app/state";
 	import { H1, H2, Paragraph, H3 } from "#lib/components/docs/markdown/index.js";
 	import { PreviewComponent } from "#lib/components/ui/preview-component/index.js";
@@ -14,8 +14,7 @@
 	import * as Code from "#lib/components/ui/code/index.js";
 
 	let PreviewComp = $derived(data.preview);
-	let installLetterSwap = $derived("/f/letter-swap.json");
-	let installLetterSwapPingPong = $derived("/f/letter-swap-ping-pong.json");
+	let installUnderlineAnimation = $derived("/f/underline-animation.json");
 
 	let getURLPath = (url: string) => {
 		// clean url by removing query params and hash
@@ -59,41 +58,28 @@
 	<section>
 		<div class="my-10 text-lg">
 			<p class="font-figtree mb-6">
-				There are two types of animations available for this component:
+				There are three types of animations available for this component:
 			</p>
 			<ol class="mt-2 ml-4 list-decimal space-y-4">
 				<li class="font-figtree">
-					Forward animation — plays the animation timeline once forward, when you hover
-					over the text.
+					Center underline — reveals the underline from the center.
 				</li>
 				<li class="font-figtree">
-					Ping Pong animation — plays the animation timeline in a ping pong fashion. It
-					plays once forward when you hover over the text, and once in the opposite
-					direction when you hover away from the text.
+					Comes in, goes out — sweeps in and then out on hover.
+				</li>
+				<li class="font-figtree">
+					Goes out, comes in — sweeps out and then returns on hover.
 				</li>
 			</ol>
 		</div>
 		<H2 id="installation">Installation</H2>
 		<div class="bg-secondary/30 mt-4 rounded-xl border p-2">
-			<H3 class="mt-0 pl-px" id="forward-animation">Forward Animation</H3>
+			<H3 class="mt-0 pl-px" id="underline-animation">Underline Animation</H3>
 			<InstallComponent
-				installUrl={installLetterSwap}
-				codeBlocks={letterSwapInstallation.installCode}
-				packages={letterSwapInstallation.packages}
-				folderStructure={letterSwapInstallation.folderStructure}
-				class="mt-2"
-			/>
-		</div>
-		<div class="bg-secondary/30 relative mt-4 rounded-xl border p-2">
-			<div
-				class="absolute -top-px right-20 h-px w-1/2 bg-linear-to-l from-transparent via-white/20 via-10% to-transparent"
-			></div>
-			<H3 class="mt-0 pl-px" id="ping-pong-animation">Ping Pong Animation</H3>
-			<InstallComponent
-				installUrl={installLetterSwapPingPong}
-				codeBlocks={letterSwapPingPongInstallation.installCode}
-				packages={letterSwapPingPongInstallation.packages}
-				folderStructure={letterSwapPingPongInstallation.folderStructure}
+				installUrl={installUnderlineAnimation}
+				codeBlocks={installBlock.installCode}
+				packages={installBlock.packages}
+				folderStructure={installBlock.folderStructure}
 				class="mt-2"
 			/>
 		</div>
@@ -102,7 +88,7 @@
 			<Item.Content>
 				<Item.Title id="visit-original-docs">Visit Original Docs</Item.Title>
 				<Item.Description>
-					For more deeper understaing visit fancy components documentation.
+					For a deeper explanation, visit the original Fancy Components documentation.
 				</Item.Description>
 			</Item.Content>
 			<Item.Actions>
@@ -110,7 +96,7 @@
 					variant="outline"
 					size="sm"
 					target="_blank"
-					href="https://www.fancycomponents.dev/docs/components/text/letter-swap#understanding-the-component"
+					href="https://www.fancycomponents.dev/docs/components/text/underline-animation"
 				>
 					Docs
 					<svg
