@@ -1,0 +1,38 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "image-trail",
+	"title": "Image Trail",
+	"type": "registry:block",
+	"author": "SikandarJODD",
+	"description": "Reveal and animate a configurable sequence of image elements along pointer movement.",
+	"dependencies": [
+		"motion-sv",
+		"runed"
+	],
+	"meta": {
+		"categories": [
+			"media",
+			"cursor",
+			"trail",
+			"interaction",
+			"high-motion"
+		]
+	},
+	"files": [
+		{
+			"content": "<script lang=\"ts\" module>\n\timport type { AnimationOptions, DOMKeyframesDefinition } from \"motion-sv\";\n\timport type { Snippet } from \"svelte\";\n\timport type { ClassValue, HTMLAttributes, SvelteHTMLElements } from \"svelte/elements\";\n\n\texport type ImageTrailElement = keyof SvelteHTMLElements;\n\texport type ImageTrailZIndexDirection = \"new-on-top\" | \"old-on-top\";\n\n\texport interface ImageTrailProps extends HTMLAttributes<HTMLElement> {\n\t\tchildren: Snippet;\n\t\tas?: ImageTrailElement;\n\t\tthreshold?: number;\n\t\tintensity?: number;\n\t\tkeyframes?: DOMKeyframesDefinition;\n\t\tkeyframesOptions?: AnimationOptions;\n\t\ttrailElementAnimationKeyframes?: {\n\t\t\tx?: AnimationOptions;\n\t\t\ty?: AnimationOptions;\n\t\t};\n\t\trepeatChildren?: number;\n\t\tbaseZIndex?: number;\n\t\tzIndexDirection?: ImageTrailZIndexDirection;\n\t\tclass?: ClassValue;\n\t}\n</script>\n\n<script lang=\"ts\">\n\timport { useAnimate } from \"motion-sv\";\n\timport { watch } from \"runed\";\n\n\timport { cn } from \"#lib/utils.js\";\n\n\tconst defaultTrailElementAnimationKeyframes = {\n\t\tx: { duration: 1, type: \"tween\", ease: \"easeOut\" },\n\t\ty: { duration: 1, type: \"tween\", ease: \"easeOut\" },\n\t} satisfies NonNullable<ImageTrailProps[\"trailElementAnimationKeyframes\"]>;\n\n\tlet {\n\t\tchildren,\n\t\tas = \"div\",\n\t\tthreshold = 100,\n\t\tintensity = 0.3,\n\t\tkeyframes,\n\t\tkeyframesOptions,\n\t\ttrailElementAnimationKeyframes = defaultTrailElementAnimationKeyframes,\n\t\trepeatChildren = 3,\n\t\tbaseZIndex = 0,\n\t\tzIndexDirection = \"new-on-top\",\n\t\tclass: className,\n\t\tonmousemove,\n\t\t...props\n\t}: ImageTrailProps = $props();\n\n\tlet [scope, animate] = useAnimate<HTMLElement>();\n\tlet allImages: HTMLElement[] = [];\n\tlet currentId = 0;\n\tlet lastMousePos = { x: 0, y: 0 };\n\tlet cachedMousePos = { x: 0, y: 0 };\n\tlet zIndices: number[] = [];\n\n\tlet clampedIntensity = $derived(Math.max(0.0001, Math.min(1, intensity)));\n\tlet repetitions = $derived(Array.from({ length: repeatChildren }));\n\n\tconst lerp = (a: number, b: number, amount: number) => (1 - amount) * a + amount * b;\n\tconst distance = (x1: number, y1: number, x2: number, y2: number) =>\n\t\tMath.hypot(x2 - x1, y2 - y1);\n\n\tfunction refreshItems(container: HTMLElement) {\n\t\tallImages = Array.from(container.querySelectorAll<HTMLElement>(\".image-trail-item\"));\n\t\tzIndices = Array.from({ length: allImages.length }, (_, index) => index);\n\t\tcurrentId = allImages.length === 0 ? 0 : currentId % allImages.length;\n\t}\n\n\twatch([() => scope.current, () => repeatChildren], ([container]) => {\n\t\tif (!container) {\n\t\t\tallImages = [];\n\t\t\tzIndices = [];\n\t\t\tcurrentId = 0;\n\t\t\treturn;\n\t\t}\n\n\t\trefreshItems(container);\n\n\t\tconst observer = new MutationObserver(() => refreshItems(container));\n\t\tobserver.observe(container, { childList: true, subtree: true });\n\n\t\treturn () => observer.disconnect();\n\t});\n\n\tfunction handleMouseMove(event: MouseEvent) {\n\t\tconst container = scope.current;\n\t\tif (!container) return;\n\n\t\tconst containerRect = container.getBoundingClientRect();\n\t\tconst mousePos = {\n\t\t\tx: event.clientX - containerRect.left,\n\t\t\ty: event.clientY - containerRect.top,\n\t\t};\n\n\t\tcachedMousePos.x = lerp(cachedMousePos.x || mousePos.x, mousePos.x, clampedIntensity);\n\t\tcachedMousePos.y = lerp(cachedMousePos.y || mousePos.y, mousePos.y, clampedIntensity);\n\n\t\tconst traveledDistance = distance(mousePos.x, mousePos.y, lastMousePos.x, lastMousePos.y);\n\n\t\tif (traveledDistance <= threshold || allImages.length === 0) return;\n\n\t\tconst itemCount = allImages.length;\n\t\tconst current = currentId;\n\n\t\tif (zIndexDirection === \"new-on-top\") {\n\t\t\tfor (let index = 0; index < itemCount; index += 1) {\n\t\t\t\tif (index !== current) zIndices[index] -= 1;\n\t\t\t}\n\t\t\tzIndices[current] = itemCount - 1;\n\t\t} else {\n\t\t\tfor (let index = 0; index < itemCount; index += 1) {\n\t\t\t\tif (index !== current) zIndices[index] += 1;\n\t\t\t}\n\t\t\tzIndices[current] = 0;\n\t\t}\n\n\t\tconst currentImage = allImages[current];\n\t\tcurrentImage.style.display = \"block\";\n\n\t\tallImages.forEach((image, index) => {\n\t\t\timage.style.zIndex = String(zIndices[index] + baseZIndex);\n\t\t});\n\n\t\tanimate(\n\t\t\tcurrentImage,\n\t\t\t{\n\t\t\t\tx: [\n\t\t\t\t\tcachedMousePos.x - currentImage.offsetWidth / 2,\n\t\t\t\t\tmousePos.x - currentImage.offsetWidth / 2,\n\t\t\t\t],\n\t\t\t\ty: [\n\t\t\t\t\tcachedMousePos.y - currentImage.offsetHeight / 2,\n\t\t\t\t\tmousePos.y - currentImage.offsetHeight / 2,\n\t\t\t\t],\n\t\t\t\t...keyframes,\n\t\t\t},\n\t\t\t{\n\t\t\t\t...trailElementAnimationKeyframes.x,\n\t\t\t\t...trailElementAnimationKeyframes.y,\n\t\t\t\t...keyframesOptions,\n\t\t\t}\n\t\t);\n\n\t\tcurrentId = (current + 1) % itemCount;\n\t\tlastMousePos = mousePos;\n\t}\n\n\tfunction handleContainerMouseMove(\n\t\tevent: MouseEvent & { currentTarget: EventTarget & HTMLElement }\n\t) {\n\t\tonmousemove?.(event);\n\t\tif (!event.defaultPrevented) handleMouseMove(event);\n\t}\n</script>\n\n<svelte:element\n\tthis={as}\n\tbind:this={scope.current}\n\tclass={cn(\"relative h-full w-full\", className)}\n\t{...props}\n\tonmousemove={handleContainerMouseMove}\n>\n\t{#each repetitions as _, index (index)}\n\t\t{@render children()}\n\t{/each}\n</svelte:element>\n",
+			"type": "registry:component",
+			"target": "fancy/image-trail/image-trail.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\" module>\n\timport type { Snippet } from \"svelte\";\n\timport type { ClassValue, HTMLAttributes, SvelteHTMLElements } from \"svelte/elements\";\n\n\texport type ImageTrailItemElement = keyof SvelteHTMLElements;\n\n\texport interface ImageTrailItemProps extends HTMLAttributes<HTMLElement> {\n\t\tchildren: Snippet;\n\t\tas?: ImageTrailItemElement;\n\t\tclass?: ClassValue;\n\t}\n</script>\n\n<script lang=\"ts\">\n\timport { cn } from \"#lib/utils.js\";\n\n\tlet { children, as = \"div\", class: className, ...props }: ImageTrailItemProps = $props();\n</script>\n\n<svelte:element\n\tthis={as}\n\tclass={cn(\"image-trail-item absolute top-0 left-0 hidden will-change-transform\", className)}\n\t{...props}\n>\n\t{@render children()}\n</svelte:element>\n",
+			"type": "registry:file",
+			"target": "fancy/image-trail/image-trail-item.svelte"
+		},
+		{
+			"content": "import ImageTrail from \"./image-trail.svelte\";\nimport ImageTrailItem from \"./image-trail-item.svelte\";\n\nexport { ImageTrail, ImageTrailItem };\n",
+			"type": "registry:file",
+			"target": "fancy/image-trail/index.ts"
+		}
+	]
+}

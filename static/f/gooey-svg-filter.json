@@ -1,0 +1,29 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "gooey-svg-filter",
+	"title": "Gooey SVG Filter",
+	"type": "registry:block",
+	"author": "SikandarJODD",
+	"description": "Define a reusable SVG filter that blends overlapping elements into a configurable gooey effect.",
+	"meta": {
+		"categories": [
+			"svg",
+			"filter",
+			"gooey",
+			"decoration",
+			"subtle"
+		]
+	},
+	"files": [
+		{
+			"content": "<script lang=\"ts\">\n\ttype Props = {\n\t\tid: string;\n\t\tstrength: number;\n\t};\n\tlet { id = \"gooey-filter\", strength = 10 }: Props = $props();\n</script>\n\n<svg class=\"absolute hidden\">\n\t<defs>\n\t\t<filter {id}>\n\t\t\t<feGaussianBlur in=\"SourceGraphic\" stdDeviation={strength} result=\"blur-sm\" />\n\t\t\t<feColorMatrix\n\t\t\t\tin=\"blur-sm\"\n\t\t\t\ttype=\"matrix\"\n\t\t\t\tvalues=\"1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9\"\n\t\t\t\tresult=\"goo\"\n\t\t\t/>\n\t\t\t<feComposite in=\"SourceGraphic\" in2=\"goo\" operator=\"atop\" />\n\t\t</filter>\n\t</defs>\n</svg>\n",
+			"type": "registry:component",
+			"target": "fancy/gooey-svg-filter/gooey-svg-filter.svelte"
+		},
+		{
+			"content": "import GooeySvgFilter from \"./gooey-svg-filter.svelte\";\n\nexport { GooeySvgFilter };\n",
+			"type": "registry:file",
+			"target": "fancy/gooey-svg-filter/index.ts"
+		}
+	]
+}

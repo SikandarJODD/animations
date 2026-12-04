@@ -1,0 +1,33 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "breathing-text",
+	"title": "Breathing Text",
+	"type": "registry:block",
+	"author": "SikandarJODD",
+	"description": "Animate variable-font settings across individual characters with a repeating staggered breathing effect.",
+	"dependencies": [
+		"motion-sv",
+		"runed"
+	],
+	"meta": {
+		"categories": [
+			"text",
+			"variable-font",
+			"automatic",
+			"stagger",
+			"medium-motion"
+		]
+	},
+	"files": [
+		{
+			"content": "<script lang=\"ts\">\n\timport { motion, useReducedMotion, type Transition, type Variants } from \"motion-sv\";\n\timport { watch } from \"runed\";\n\timport type { Snippet } from \"svelte\";\n\timport type { ClassValue, HTMLAttributes, SvelteHTMLElements } from \"svelte/elements\";\n\n\timport { cn } from \"#lib/utils.js\";\n\n\ttype ElementType = keyof SvelteHTMLElements;\n\ttype StaggerFrom = \"first\" | \"last\" | \"center\" | number;\n\n\tinterface BreathingTextProps extends HTMLAttributes<HTMLElement> {\n\t\t/** The content to be displayed and animated. */\n\t\tchildren?: Snippet;\n\t\t/** HTML tag to render the component as. */\n\t\tas?: ElementType;\n\t\t/** Initial font variation settings. */\n\t\tfromFontVariationSettings: string;\n\t\t/** Target font variation settings to animate to. */\n\t\ttoFontVariationSettings: string;\n\t\t/** Animation transition configuration. */\n\t\ttransition?: Transition;\n\t\t/** Duration of the stagger delay between letters, in seconds. */\n\t\tstaggerDuration?: number;\n\t\t/** Direction or index from which to stagger the animation. */\n\t\tstaggerFrom?: StaggerFrom;\n\t\t/** Delay between animation repeats, in seconds. */\n\t\trepeatDelay?: number;\n\t\tclass?: ClassValue;\n\t}\n\n\tconst defaultTransition: Transition = {\n\t\tduration: 1.5,\n\t\tease: \"easeInOut\",\n\t};\n\n\tlet {\n\t\tchildren,\n\t\tas = \"span\",\n\t\tfromFontVariationSettings,\n\t\ttoFontVariationSettings,\n\t\ttransition = defaultTransition,\n\t\tstaggerDuration = 0.1,\n\t\tstaggerFrom = \"first\",\n\t\trepeatDelay = 0.1,\n\t\tclass: className,\n\t\t...props\n\t}: BreathingTextProps = $props();\n\n\tlet contentProbe = $state<HTMLSpanElement | null>(null);\n\tlet text = $state(\"\");\n\tconst reducedMotion = useReducedMotion();\n\n\twatch(\n\t\t() => contentProbe,\n\t\t(probe) => {\n\t\t\tif (!probe) {\n\t\t\t\ttext = \"\";\n\t\t\t\treturn;\n\t\t\t}\n\n\t\t\tconst syncText = () => {\n\t\t\t\ttext = probe.textContent ?? \"\";\n\t\t\t};\n\n\t\t\tsyncText();\n\n\t\t\tconst observer = new MutationObserver(syncText);\n\t\t\tobserver.observe(probe, { childList: true, characterData: true, subtree: true });\n\n\t\t\treturn () => observer.disconnect();\n\t\t}\n\t);\n\n\tlet letters = $derived(Array.from(text));\n\n\tfunction getCustomIndex(index: number, total: number) {\n\t\tif (typeof staggerFrom === \"number\") {\n\t\t\treturn Math.abs(index - staggerFrom);\n\t\t}\n\n\t\tswitch (staggerFrom) {\n\t\t\tcase \"last\":\n\t\t\t\treturn total - 1 - index;\n\t\t\tcase \"center\":\n\t\t\t\treturn Math.abs(index - Math.floor(total / 2));\n\t\t\tcase \"first\":\n\t\t\tdefault:\n\t\t\t\treturn index;\n\t\t}\n\t}\n\n\tlet letterVariants = $derived.by(\n\t\t() =>\n\t\t\t({\n\t\t\t\tinitial: { fontVariationSettings: fromFontVariationSettings },\n\t\t\t\tanimate: (index: number) => ({\n\t\t\t\t\tfontVariationSettings: toFontVariationSettings,\n\t\t\t\t\ttransition: {\n\t\t\t\t\t\t...transition,\n\t\t\t\t\t\trepeat: Infinity,\n\t\t\t\t\t\trepeatType: \"mirror\",\n\t\t\t\t\t\tdelay: index * staggerDuration,\n\t\t\t\t\t\trepeatDelay,\n\t\t\t\t\t},\n\t\t\t\t}),\n\t\t\t\treduced: { fontVariationSettings: toFontVariationSettings },\n\t\t\t}) satisfies Variants\n\t);\n</script>\n\n<svelte:element\n\tthis={as}\n\tclass={cn(\n\t\t\"relative after:pointer-events-none after:invisible after:absolute after:h-0 after:overflow-hidden after:font-black after:content-[attr(data-text)] after:select-none\",\n\t\tclassName\n\t)}\n\tdata-text={text}\n\t{...props}\n>\n\t<span bind:this={contentProbe} class=\"sr-only\">{@render children?.()}</span>\n\n\t{#each letters as letter, index (index)}\n\t\t<motion.span\n\t\t\tclass=\"inline-block whitespace-pre\"\n\t\t\taria-hidden=\"true\"\n\t\t\tvariants={letterVariants}\n\t\t\tinitial={reducedMotion.current ? \"reduced\" : \"initial\"}\n\t\t\tanimate={reducedMotion.current ? \"reduced\" : \"animate\"}\n\t\t\tcustom={getCustomIndex(index, letters.length)}\n\t\t>\n\t\t\t{letter}\n\t\t</motion.span>\n\t{/each}\n</svelte:element>\n",
+			"type": "registry:component",
+			"target": "fancy/breathing-text/breathing-text.svelte"
+		},
+		{
+			"content": "import BreathingText from \"./breathing-text.svelte\";\n\nexport { BreathingText };\n",
+			"type": "registry:file",
+			"target": "fancy/breathing-text/index.ts"
+		}
+	]
+}

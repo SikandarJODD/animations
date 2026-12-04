@@ -1,0 +1,33 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "variable-font-hover-by-random-letter",
+	"title": "Variable Font Hover By Random Letter",
+	"type": "registry:block",
+	"author": "SikandarJODD",
+	"description": "Transition variable-font settings across letters in a randomized order on hover.",
+	"dependencies": [
+		"motion-sv",
+		"runed"
+	],
+	"meta": {
+		"categories": [
+			"text",
+			"variable-font",
+			"hover",
+			"randomized",
+			"medium-motion"
+		]
+	},
+	"files": [
+		{
+			"content": "<script lang=\"ts\">\n\timport { motion, useAnimate, type AnimationOptions } from \"motion-sv\";\n\timport { watch } from \"runed\";\n\timport type { ClassValue, HTMLAttributes } from \"svelte/elements\";\n\n\timport { cn } from \"#lib/utils.js\";\n\n\tinterface VariableFontHoverByRandomLetterProps extends HTMLAttributes<HTMLSpanElement> {\n\t\tlabel: string;\n\t\tfromFontVariationSettings?: string;\n\t\ttoFontVariationSettings?: string;\n\t\ttransition?: AnimationOptions;\n\t\tstaggerDuration?: number;\n\t\tclass?: ClassValue;\n\t}\n\n\ttype MouseEnterEvent = Parameters<\n\t\tNonNullable<VariableFontHoverByRandomLetterProps[\"onmouseenter\"]>\n\t>[0];\n\ttype MouseLeaveEvent = Parameters<\n\t\tNonNullable<VariableFontHoverByRandomLetterProps[\"onmouseleave\"]>\n\t>[0];\n\n\tlet {\n\t\tlabel,\n\t\tfromFontVariationSettings = \"'wght' 400, 'slnt' 0\",\n\t\ttoFontVariationSettings = \"'wght' 900, 'slnt' -10\",\n\t\ttransition = {\n\t\t\ttype: \"spring\",\n\t\t\tduration: 0.7,\n\t\t},\n\t\tstaggerDuration = 0.03,\n\t\tclass: className,\n\t\tonclick,\n\t\tonmouseenter,\n\t\tonmouseleave,\n\t\t...props\n\t}: VariableFontHoverByRandomLetterProps = $props();\n\n\tlet [scope, animate] = useAnimate();\n\tlet isHovered = $state(false);\n\tlet letters = $derived(label.split(\"\"));\n\tlet shuffledIndices = $state<number[]>([]);\n\n\tfunction createShuffledIndices(length: number) {\n\t\tconst indices = Array.from({ length }, (_, index) => index);\n\n\t\tfor (let index = indices.length - 1; index > 0; index -= 1) {\n\t\t\tconst randomIndex = Math.floor(Math.random() * (index + 1));\n\t\t\t[indices[index], indices[randomIndex]] = [indices[randomIndex], indices[index]];\n\t\t}\n\n\t\treturn indices;\n\t}\n\n\twatch(\n\t\t() => label,\n\t\t(currentLabel) => {\n\t\t\tshuffledIndices = createShuffledIndices(currentLabel.length);\n\t\t}\n\t);\n\n\twatch(\n\t\t() => isHovered,\n\t\t(hovered) => {\n\t\t\tfor (let index = 0; index < letters.length; index += 1) {\n\t\t\t\tanimate(\n\t\t\t\t\t`.letter-${index}`,\n\t\t\t\t\t{\n\t\t\t\t\t\tfontVariationSettings: hovered\n\t\t\t\t\t\t\t? toFontVariationSettings\n\t\t\t\t\t\t\t: fromFontVariationSettings,\n\t\t\t\t\t},\n\t\t\t\t\t{\n\t\t\t\t\t\t...transition,\n\t\t\t\t\t\tdelay: staggerDuration * (shuffledIndices[index] ?? index),\n\t\t\t\t\t}\n\t\t\t\t);\n\t\t\t}\n\t\t},\n\t\t{ lazy: true }\n\t);\n\n\tfunction handleMouseEnter(event: MouseEnterEvent) {\n\t\tisHovered = true;\n\t\tonmouseenter?.(event);\n\t}\n\n\tfunction handleMouseLeave(event: MouseLeaveEvent) {\n\t\tisHovered = false;\n\t\tonmouseleave?.(event);\n\t}\n</script>\n\n<span\n\tbind:this={scope.current}\n\tclass={cn(className)}\n\t{onclick}\n\tonmouseenter={handleMouseEnter}\n\tonmouseleave={handleMouseLeave}\n\t{...props}\n>\n\t<span class=\"sr-only\">{label}</span>\n\n\t{#each letters as letter, index (`${letter}-${index}`)}\n\t\t<motion.span\n\t\t\tclass={`letter-${index} inline-block whitespace-pre`}\n\t\t\tstyle={{ fontVariationSettings: fromFontVariationSettings }}\n\t\t\taria-hidden=\"true\"\n\t\t>\n\t\t\t{letter}\n\t\t</motion.span>\n\t{/each}\n</span>\n",
+			"type": "registry:component",
+			"target": "fancy/variable-font-hover-by-random-letter/variable-font-hover-by-random-letter.svelte"
+		},
+		{
+			"content": "export { default as VariableFontHoverByRandomLetter } from \"./variable-font-hover-by-random-letter.svelte\";\n",
+			"type": "registry:file",
+			"target": "fancy/variable-font-hover-by-random-letter/index.ts"
+		}
+	]
+}

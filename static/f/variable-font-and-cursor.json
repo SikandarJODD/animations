@@ -1,0 +1,37 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "variable-font-and-cursor",
+	"title": "Variable Font And Cursor",
+	"type": "registry:block",
+	"author": "SikandarJODD",
+	"description": "Map horizontal and vertical cursor position to two configurable variable-font axes.",
+	"dependencies": [
+		"motion-sv"
+	],
+	"meta": {
+		"categories": [
+			"text",
+			"variable-font",
+			"cursor",
+			"interaction",
+			"medium-motion"
+		]
+	},
+	"files": [
+		{
+			"content": "<script lang=\"ts\" module>\n\timport type { Snippet } from \"svelte\";\n\timport type { ClassValue, SvelteHTMLElements } from \"svelte/elements\";\n\timport type { MotionHTMLAttributes, MotionProps } from \"motion-sv\";\n\n\ttype ElementType = keyof SvelteHTMLElements;\n\ttype MotionSpanProps = Omit<\n\t\tMotionProps<\"span\"> & MotionHTMLAttributes<\"span\">,\n\t\t\"as\" | \"children\" | \"class\"\n\t>;\n\n\texport interface FontVariationAxis {\n\t\tname: string;\n\t\tmin: number;\n\t\tmax: number;\n\t}\n\n\texport interface FontVariationMapping {\n\t\tx: FontVariationAxis;\n\t\ty: FontVariationAxis;\n\t}\n\n\texport interface VariableFontAndCursorProps extends MotionSpanProps {\n\t\tchildren?: Snippet;\n\t\tas?: ElementType;\n\t\tfontVariationMapping: FontVariationMapping;\n\t\tcontainerRef: HTMLElement | SVGElement | null;\n\t\tclass?: ClassValue;\n\t}\n</script>\n\n<script lang=\"ts\">\n\timport { motion, useAnimationFrame } from \"motion-sv\";\n\n\timport { useMousePosition } from \"#lib/hooks/use-mouse-position.svelte.js\";\n\timport { cn } from \"#lib/utils.js\";\n\n\tlet {\n\t\tchildren,\n\t\tas = \"span\",\n\t\tfontVariationMapping,\n\t\tcontainerRef,\n\t\tclass: className,\n\t\t...props\n\t}: VariableFontAndCursorProps = $props();\n\n\tconst mousePosition = useMousePosition(() => containerRef);\n\tlet element = $state<HTMLElement | SVGElement | null>(null);\n\tlet MotionComponent = $derived(motion[as]);\n\n\tfunction interpolateFontVariationSettings(xPosition: number, yPosition: number) {\n\t\tif (!containerRef) {\n\t\t\treturn \"normal\";\n\t\t}\n\n\t\tconst containerWidth = containerRef.clientWidth;\n\t\tconst containerHeight = containerRef.clientHeight;\n\t\tconst xProgress =\n\t\t\tcontainerWidth > 0 ? Math.min(Math.max(xPosition / containerWidth, 0), 1) : 0;\n\t\tconst yProgress =\n\t\t\tcontainerHeight > 0 ? Math.min(Math.max(yPosition / containerHeight, 0), 1) : 0;\n\t\tconst xValue =\n\t\t\tfontVariationMapping.x.min +\n\t\t\t(fontVariationMapping.x.max - fontVariationMapping.x.min) * xProgress;\n\t\tconst yValue =\n\t\t\tfontVariationMapping.y.min +\n\t\t\t(fontVariationMapping.y.max - fontVariationMapping.y.min) * yProgress;\n\n\t\treturn `'${fontVariationMapping.x.name}' ${xValue}, '${fontVariationMapping.y.name}' ${yValue}`;\n\t}\n\n\tuseAnimationFrame(() => {\n\t\tif (!element) {\n\t\t\treturn;\n\t\t}\n\n\t\telement.style.fontVariationSettings = interpolateFontVariationSettings(\n\t\t\tmousePosition.x,\n\t\t\tmousePosition.y\n\t\t);\n\t});\n</script>\n\n<MotionComponent bind:ref={element} class={cn(className)} {...props}>\n\t<span class=\"inline-block\">{@render children?.()}</span>\n</MotionComponent>\n",
+			"type": "registry:component",
+			"target": "fancy/variable-font-and-cursor/variable-font-and-cursor.svelte"
+		},
+		{
+			"content": "export { default as VariableFontAndCursor } from \"./variable-font-and-cursor.svelte\";\nexport type {\n\tFontVariationAxis,\n\tFontVariationMapping,\n\tVariableFontAndCursorProps,\n} from \"./variable-font-and-cursor.svelte\";\n",
+			"type": "registry:file",
+			"target": "fancy/variable-font-and-cursor/index.ts"
+		},
+		{
+			"content": "import { onMount } from \"svelte\";\n\nexport interface MousePosition {\n\tx: number;\n\ty: number;\n}\n\nexport function useMousePosition(\n\tgetContainer?: () => HTMLElement | SVGElement | null\n): MousePosition {\n\tlet position = $state<MousePosition>({ x: 0, y: 0 });\n\n\tonMount(() => {\n\t\tfunction updatePosition(x: number, y: number) {\n\t\t\tconst container = getContainer?.();\n\n\t\t\tif (container) {\n\t\t\t\tconst rect = container.getBoundingClientRect();\n\t\t\t\tposition.x = x - rect.left;\n\t\t\t\tposition.y = y - rect.top;\n\t\t\t\treturn;\n\t\t\t}\n\n\t\t\tposition.x = x;\n\t\t\tposition.y = y;\n\t\t}\n\n\t\tfunction handleMouseMove(event: MouseEvent) {\n\t\t\tupdatePosition(event.clientX, event.clientY);\n\t\t}\n\n\t\tfunction handleTouchMove(event: TouchEvent) {\n\t\t\tconst touch = event.touches[0];\n\n\t\t\tif (touch) {\n\t\t\t\tupdatePosition(touch.clientX, touch.clientY);\n\t\t\t}\n\t\t}\n\n\t\twindow.addEventListener(\"mousemove\", handleMouseMove);\n\t\twindow.addEventListener(\"touchmove\", handleTouchMove);\n\n\t\treturn () => {\n\t\t\twindow.removeEventListener(\"mousemove\", handleMouseMove);\n\t\t\twindow.removeEventListener(\"touchmove\", handleTouchMove);\n\t\t};\n\t});\n\n\treturn position;\n}\n",
+			"type": "registry:hook",
+			"target": "use-mouse-position.svelte.ts"
+		}
+	]
+}

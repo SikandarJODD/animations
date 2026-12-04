@@ -1,0 +1,33 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "number-ticker",
+	"title": "Number Ticker",
+	"type": "registry:block",
+	"author": "SikandarJODD",
+	"description": "Animate a numeric value from a starting point to a target with configurable transitions and controls.",
+	"dependencies": [
+		"motion-sv",
+		"runed"
+	],
+	"meta": {
+		"categories": [
+			"text",
+			"number",
+			"counter",
+			"automatic",
+			"medium-motion"
+		]
+	},
+	"files": [
+		{
+			"content": "<script lang=\"ts\">\n\timport { watch } from \"runed\";\n\timport { untrack } from \"svelte\";\n\timport type { ClassValue } from \"svelte/elements\";\n\timport {\n\t\tanimate,\n\t\tmotion,\n\t\tuseCurrentMotionValue,\n\t\tuseMotionValue,\n\t\tuseTransform,\n\t\ttype AnimationPlaybackControls,\n\t\ttype MotionHTMLAttributes,\n\t\ttype MotionProps,\n\t\ttype ValueAnimationTransition,\n\t} from \"motion-sv\";\n\n\timport { cn } from \"#lib/utils.js\";\n\n\ttype MotionSpanProps = Omit<\n\t\tMotionProps<\"span\"> & MotionHTMLAttributes<\"span\">,\n\t\t\"animate\" | \"children\" | \"class\" | \"transition\"\n\t>;\n\n\tinterface NumberTickerProps extends MotionSpanProps {\n\t\tfrom?: number;\n\t\ttarget?: number;\n\t\ttransition?: ValueAnimationTransition<number>;\n\t\tclass?: ClassValue;\n\t\tonStart?: () => void;\n\t\tonComplete?: () => void;\n\t\tautoStart?: boolean;\n\t}\n\n\tlet {\n\t\tfrom = 0,\n\t\ttarget = 100,\n\t\ttransition = {\n\t\t\tduration: 3,\n\t\t\ttype: \"tween\",\n\t\t\tease: \"easeInOut\",\n\t\t},\n\t\tclass: className,\n\t\tonStart,\n\t\tonComplete,\n\t\tautoStart = true,\n\t\t...props\n\t}: NumberTickerProps = $props();\n\n\tconst count = useMotionValue(untrack(() => from));\n\tconst rounded = useCurrentMotionValue(useTransform(count, (latest) => Math.round(latest)));\n\tlet controls: AnimationPlaybackControls | undefined;\n\n\texport function startAnimation() {\n\t\tcontrols?.stop();\n\t\tonStart?.();\n\t\tcount.set(from);\n\n\t\tcontrols = animate(count, target, {\n\t\t\t...transition,\n\t\t\tonComplete,\n\t\t});\n\t}\n\n\twatch(\n\t\t() => autoStart,\n\t\t(shouldStart) => {\n\t\t\tif (shouldStart) {\n\t\t\t\tstartAnimation();\n\t\t\t}\n\n\t\t\treturn () => controls?.stop();\n\t\t}\n\t);\n</script>\n\n<motion.span class={cn(className)} {...props}>{rounded.current}</motion.span>\n",
+			"type": "registry:component",
+			"target": "fancy/number-ticker/number-ticker.svelte"
+		},
+		{
+			"content": "import NumberTicker from \"./number-ticker.svelte\";\n\nexport { NumberTicker };\n",
+			"type": "registry:file",
+			"target": "fancy/number-ticker/index.ts"
+		}
+	]
+}

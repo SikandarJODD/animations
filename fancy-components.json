@@ -482,6 +482,410 @@
 			],
 			"registryDependencies": [],
 			"dependencies": ["motion-sv"]
+		},
+		{
+			"name": "box-carousel",
+			"type": "registry:block",
+			"title": "Box Carousel",
+			"author": "SikandarJODD",
+			"description": "Display image and video items on a draggable 3D box carousel with autoplay and imperative controls.",
+			"meta": { "categories": ["media", "carousel", "3d", "drag", "marketing", "high-motion"] },
+			"files": [
+				{
+					"path": "./src/lib/components/fancy/box-carousel/box-carousel.svelte",
+					"type": "registry:component",
+					"target": "fancy/box-carousel/box-carousel.svelte"
+				},
+				{
+					"path": "./src/lib/components/fancy/box-carousel/index.ts",
+					"type": "registry:file",
+					"target": "fancy/box-carousel/index.ts"
+				}
+			],
+			"registryDependencies": [],
+			"dependencies": ["motion-sv", "runed"]
+		},
+		{
+			"name": "breathing-text",
+			"type": "registry:block",
+			"title": "Breathing Text",
+			"author": "SikandarJODD",
+			"description": "Animate variable-font settings across individual characters with a repeating staggered breathing effect.",
+			"meta": { "categories": ["text", "variable-font", "automatic", "stagger", "medium-motion"] },
+			"files": [
+				{
+					"path": "./src/lib/components/fancy/breathing-text/breathing-text.svelte",
+					"type": "registry:component",
+					"target": "fancy/breathing-text/breathing-text.svelte"
+				},
+				{
+					"path": "./src/lib/components/fancy/breathing-text/index.ts",
+					"type": "registry:file",
+					"target": "fancy/breathing-text/index.ts"
+				}
+			],
+			"registryDependencies": [],
+			"dependencies": ["motion-sv", "runed"]
+		},
+		{
+			"name": "circling-elements",
+			"type": "registry:block",
+			"title": "Circling Elements",
+			"author": "SikandarJODD",
+			"description": "Arrange snippets around a configurable radius and animate them in a continuous circular orbit.",
+			"meta": { "categories": ["layout", "orbit", "decoration", "automatic", "high-motion"] },
+			"files": [
+				{
+					"path": "./src/lib/components/fancy/circling-elements/circling-elements.svelte",
+					"type": "registry:component",
+					"target": "fancy/circling-elements/circling-elements.svelte"
+				},
+				{
+					"path": "./src/lib/components/fancy/circling-elements/index.ts",
+					"type": "registry:file",
+					"target": "fancy/circling-elements/index.ts"
+				}
+			],
+			"registryDependencies": [],
+			"dependencies": ["motion-sv"],
+			"cssVars": {
+				"theme": {
+					"animate-circling": "circling"
+				}
+			},
+			"css": {
+				"@keyframes circling": {
+					"0%": {
+						"transform": "rotate(calc(var(--offset) * 1deg)) translate(calc(var(--radius) * 1px), 0) rotate(calc(var(--offset) * -1deg))"
+					},
+					"100%": {
+						"transform": "rotate(calc(360deg + (var(--offset) * 1deg))) translate(calc(var(--radius) * 1px), 0) rotate(calc(-360deg + (var(--offset) * -1deg)))"
+					}
+				}
+			}
+		},
+		{
+			"name": "cursor-attractor-and-gravity",
+			"type": "registry:block",
+			"title": "Cursor Attractor And Gravity",
+			"author": "SikandarJODD",
+			"description": "Simulate draggable DOM bodies with gravity, cursor forces, attractors, collisions, and custom SVG shapes.",
+			"meta": { "categories": ["cursor", "physics", "drag", "interactive", "high-motion"] },
+			"files": [
+				{
+					"path": "./src/lib/components/fancy/cursor-attractor-and-gravity/cursor-attractor-and-gravity.svelte",
+					"type": "registry:component",
+					"target": "fancy/cursor-attractor-and-gravity/cursor-attractor-and-gravity.svelte"
+				},
+				{
+					"path": "./src/lib/components/fancy/cursor-attractor-and-gravity/matter-body.svelte",
+					"type": "registry:file",
+					"target": "fancy/cursor-attractor-and-gravity/matter-body.svelte"
+				},
+				{
+					"path": "./src/lib/components/fancy/cursor-attractor-and-gravity/gravity-context.svelte.ts",
+					"type": "registry:file",
+					"target": "fancy/cursor-attractor-and-gravity/gravity-context.svelte.ts"
+				},
+				{
+					"path": "./src/lib/components/fancy/cursor-attractor-and-gravity/types.ts",
+					"type": "registry:file",
+					"target": "fancy/cursor-attractor-and-gravity/types.ts"
+				},
+				{
+					"path": "./src/lib/components/fancy/cursor-attractor-and-gravity/utils/calculate-position.ts",
+					"type": "registry:file",
+					"target": "fancy/cursor-attractor-and-gravity/utils/calculate-position.ts"
+				},
+				{
+					"path": "./src/lib/components/fancy/cursor-attractor-and-gravity/utils/svg-path-to-vertices.ts",
+					"type": "registry:file",
+					"target": "fancy/cursor-attractor-and-gravity/utils/svg-path-to-vertices.ts"
+				},
+				{
+					"path": "./src/lib/components/fancy/cursor-attractor-and-gravity/poly-decomp.d.ts",
+					"type": "registry:file",
+					"target": "fancy/cursor-attractor-and-gravity/poly-decomp.d.ts"
+				},
+				{
+					"path": "./src/lib/components/fancy/cursor-attractor-and-gravity/index.ts",
+					"type": "registry:file",
+					"target": "fancy/cursor-attractor-and-gravity/index.ts"
+				},
+				{
+					"path": "./src/lib/hooks/use-mouse-position.svelte.ts",
+					"type": "registry:hook",
+					"target": "use-mouse-position.svelte.ts"
+				}
+			],
+			"registryDependencies": [],
+			"dependencies": ["@types/matter-js", "matter-js", "motion-sv", "poly-decomp", "runed", "svg-path-commander"]
+		},
+		{
+			"name": "drag-elements",
+			"type": "registry:block",
+			"title": "Drag Elements",
+			"author": "SikandarJODD",
+			"description": "Render a collection of freely draggable elements with configurable constraints, momentum, and stacking order.",
+			"meta": { "categories": ["drag", "interaction", "layout", "physics", "high-motion"] },
+			"files": [
+				{
+					"path": "./src/lib/components/fancy/drag-elements/drag-elements.svelte",
+					"type": "registry:component",
+					"target": "fancy/drag-elements/drag-elements.svelte"
+				},
+				{
+					"path": "./src/lib/components/fancy/drag-elements/index.ts",
+					"type": "registry:file",
+					"target": "fancy/drag-elements/index.ts"
+				}
+			],
+			"registryDependencies": [],
+			"dependencies": ["motion-sv", "runed"]
+		},
+		{
+			"name": "float",
+			"type": "registry:block",
+			"title": "Float",
+			"author": "SikandarJODD",
+			"description": "Apply continuous three-dimensional translation and rotation to content with configurable speed and range.",
+			"meta": { "categories": ["layout", "3d", "float", "decoration", "automatic", "medium-motion"] },
+			"files": [
+				{
+					"path": "./src/lib/components/fancy/float/float.svelte",
+					"type": "registry:component",
+					"target": "fancy/float/float.svelte"
+				},
+				{
+					"path": "./src/lib/components/fancy/float/index.ts",
+					"type": "registry:file",
+					"target": "fancy/float/index.ts"
+				}
+			],
+			"registryDependencies": [],
+			"dependencies": ["motion-sv", "runed"]
+		},
+		{
+			"name": "gooey-svg-filter",
+			"type": "registry:block",
+			"title": "Gooey SVG Filter",
+			"author": "SikandarJODD",
+			"description": "Define a reusable SVG filter that blends overlapping elements into a configurable gooey effect.",
+			"meta": { "categories": ["svg", "filter", "gooey", "decoration", "subtle"] },
+			"files": [
+				{
+					"path": "./src/lib/components/fancy/gooey-svg-filter/gooey-svg-filter.svelte",
+					"type": "registry:component",
+					"target": "fancy/gooey-svg-filter/gooey-svg-filter.svelte"
+				},
+				{
+					"path": "./src/lib/components/fancy/gooey-svg-filter/index.ts",
+					"type": "registry:file",
+					"target": "fancy/gooey-svg-filter/index.ts"
+				}
+			],
+			"registryDependencies": []
+		},
+		{
+			"name": "image-trail",
+			"type": "registry:block",
+			"title": "Image Trail",
+			"author": "SikandarJODD",
+			"description": "Reveal and animate a configurable sequence of image elements along pointer movement.",
+			"meta": { "categories": ["media", "cursor", "trail", "interaction", "high-motion"] },
+			"files": [
+				{
+					"path": "./src/lib/components/fancy/image-trail/image-trail.svelte",
+					"type": "registry:component",
+					"target": "fancy/image-trail/image-trail.svelte"
+				},
+				{
+					"path": "./src/lib/components/fancy/image-trail/image-trail-item.svelte",
+					"type": "registry:file",
+					"target": "fancy/image-trail/image-trail-item.svelte"
+				},
+				{
+					"path": "./src/lib/components/fancy/image-trail/index.ts",
+					"type": "registry:file",
+					"target": "fancy/image-trail/index.ts"
+				}
+			],
+			"registryDependencies": [],
+			"dependencies": ["motion-sv", "runed"]
+		},
+		{
+			"name": "number-ticker",
+			"type": "registry:block",
+			"title": "Number Ticker",
+			"author": "SikandarJODD",
+			"description": "Animate a numeric value from a starting point to a target with configurable transitions and controls.",
+			"meta": { "categories": ["text", "number", "counter", "automatic", "medium-motion"] },
+			"files": [
+				{
+					"path": "./src/lib/components/fancy/number-ticker/number-ticker.svelte",
+					"type": "registry:component",
+					"target": "fancy/number-ticker/number-ticker.svelte"
+				},
+				{
+					"path": "./src/lib/components/fancy/number-ticker/index.ts",
+					"type": "registry:file",
+					"target": "fancy/number-ticker/index.ts"
+				}
+			],
+			"registryDependencies": [],
+			"dependencies": ["motion-sv", "runed"]
+		},
+		{
+			"name": "typewriter",
+			"type": "registry:block",
+			"title": "Typewriter",
+			"author": "SikandarJODD",
+			"description": "Type, pause, and delete one or more text strings with an optional animated cursor.",
+			"meta": { "categories": ["text", "typewriter", "automatic", "marketing", "medium-motion"] },
+			"files": [
+				{
+					"path": "./src/lib/components/fancy/typewriter/typewriter.svelte",
+					"type": "registry:component",
+					"target": "fancy/typewriter/typewriter.svelte"
+				},
+				{
+					"path": "./src/lib/components/fancy/typewriter/index.ts",
+					"type": "registry:file",
+					"target": "fancy/typewriter/index.ts"
+				}
+			],
+			"registryDependencies": [],
+			"dependencies": ["motion-sv", "runed"]
+		},
+		{
+			"name": "underline-animation",
+			"type": "registry:block",
+			"title": "Underline Animation",
+			"author": "SikandarJODD",
+			"description": "Add animated underlines to text with centered, incoming, and outgoing hover motion styles.",
+			"meta": { "categories": ["text", "underline", "hover", "marketing", "subtle"] },
+			"files": [
+				{
+					"path": "./src/lib/components/fancy/underline-animation/center-underline.svelte",
+					"type": "registry:component",
+					"target": "fancy/underline-animation/center-underline.svelte"
+				},
+				{
+					"path": "./src/lib/components/fancy/underline-animation/comes-in-goes-out-underline.svelte",
+					"type": "registry:file",
+					"target": "fancy/underline-animation/comes-in-goes-out-underline.svelte"
+				},
+				{
+					"path": "./src/lib/components/fancy/underline-animation/goes-out-comes-in-underline.svelte",
+					"type": "registry:file",
+					"target": "fancy/underline-animation/goes-out-comes-in-underline.svelte"
+				},
+				{
+					"path": "./src/lib/components/fancy/underline-animation/index.ts",
+					"type": "registry:file",
+					"target": "fancy/underline-animation/index.ts"
+				}
+			],
+			"registryDependencies": [],
+			"dependencies": ["motion-sv", "runed"]
+		},
+		{
+			"name": "variable-font-and-cursor",
+			"type": "registry:block",
+			"title": "Variable Font And Cursor",
+			"author": "SikandarJODD",
+			"description": "Map horizontal and vertical cursor position to two configurable variable-font axes.",
+			"meta": { "categories": ["text", "variable-font", "cursor", "interaction", "medium-motion"] },
+			"files": [
+				{
+					"path": "./src/lib/components/fancy/variable-font-and-cursor/variable-font-and-cursor.svelte",
+					"type": "registry:component",
+					"target": "fancy/variable-font-and-cursor/variable-font-and-cursor.svelte"
+				},
+				{
+					"path": "./src/lib/components/fancy/variable-font-and-cursor/index.ts",
+					"type": "registry:file",
+					"target": "fancy/variable-font-and-cursor/index.ts"
+				},
+				{
+					"path": "./src/lib/hooks/use-mouse-position.svelte.ts",
+					"type": "registry:hook",
+					"target": "use-mouse-position.svelte.ts"
+				}
+			],
+			"registryDependencies": [],
+			"dependencies": ["motion-sv"]
+		},
+		{
+			"name": "variable-font-cursor-proximity",
+			"type": "registry:block",
+			"title": "Variable Font Cursor Proximity",
+			"author": "SikandarJODD",
+			"description": "Adjust each character's variable-font settings according to its distance from the cursor.",
+			"meta": { "categories": ["text", "variable-font", "cursor", "proximity", "interaction", "high-motion"] },
+			"files": [
+				{
+					"path": "./src/lib/components/fancy/variable-font-cursor-proximity/variable-font-cursor-proximity.svelte",
+					"type": "registry:component",
+					"target": "fancy/variable-font-cursor-proximity/variable-font-cursor-proximity.svelte"
+				},
+				{
+					"path": "./src/lib/components/fancy/variable-font-cursor-proximity/index.ts",
+					"type": "registry:file",
+					"target": "fancy/variable-font-cursor-proximity/index.ts"
+				},
+				{
+					"path": "./src/lib/hooks/use-mouse-position.svelte.ts",
+					"type": "registry:hook",
+					"target": "use-mouse-position.svelte.ts"
+				}
+			],
+			"registryDependencies": [],
+			"dependencies": ["motion-sv", "runed"]
+		},
+		{
+			"name": "variable-font-hover-by-letter",
+			"type": "registry:block",
+			"title": "Variable Font Hover By Letter",
+			"author": "SikandarJODD",
+			"description": "Transition variable-font settings letter by letter in a configurable stagger order on hover.",
+			"meta": { "categories": ["text", "variable-font", "hover", "stagger", "medium-motion"] },
+			"files": [
+				{
+					"path": "./src/lib/components/fancy/variable-font-hover-by-letter/variable-font-hover-by-letter.svelte",
+					"type": "registry:component",
+					"target": "fancy/variable-font-hover-by-letter/variable-font-hover-by-letter.svelte"
+				},
+				{
+					"path": "./src/lib/components/fancy/variable-font-hover-by-letter/index.ts",
+					"type": "registry:file",
+					"target": "fancy/variable-font-hover-by-letter/index.ts"
+				}
+			],
+			"registryDependencies": [],
+			"dependencies": ["motion-sv", "runed"]
+		},
+		{
+			"name": "variable-font-hover-by-random-letter",
+			"type": "registry:block",
+			"title": "Variable Font Hover By Random Letter",
+			"author": "SikandarJODD",
+			"description": "Transition variable-font settings across letters in a randomized order on hover.",
+			"meta": { "categories": ["text", "variable-font", "hover", "randomized", "medium-motion"] },
+			"files": [
+				{
+					"path": "./src/lib/components/fancy/variable-font-hover-by-random-letter/variable-font-hover-by-random-letter.svelte",
+					"type": "registry:component",
+					"target": "fancy/variable-font-hover-by-random-letter/variable-font-hover-by-random-letter.svelte"
+				},
+				{
+					"path": "./src/lib/components/fancy/variable-font-hover-by-random-letter/index.ts",
+					"type": "registry:file",
+					"target": "fancy/variable-font-hover-by-random-letter/index.ts"
+				}
+			],
+			"registryDependencies": [],
+			"dependencies": ["motion-sv", "runed"]
 		}
 	]
 }

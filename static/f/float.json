@@ -1,0 +1,34 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "float",
+	"title": "Float",
+	"type": "registry:block",
+	"author": "SikandarJODD",
+	"description": "Apply continuous three-dimensional translation and rotation to content with configurable speed and range.",
+	"dependencies": [
+		"motion-sv",
+		"runed"
+	],
+	"meta": {
+		"categories": [
+			"layout",
+			"3d",
+			"float",
+			"decoration",
+			"automatic",
+			"medium-motion"
+		]
+	},
+	"files": [
+		{
+			"content": "<script lang=\"ts\" module>\n\timport type { Snippet } from \"svelte\";\n\timport type { ClassValue } from \"svelte/elements\";\n\timport type { MotionHTMLAttributes, MotionProps } from \"motion-sv\";\n\n\ttype MotionDivProps = Omit<\n\t\tMotionProps<\"div\"> & MotionHTMLAttributes<\"div\">,\n\t\t\"children\" | \"class\" | \"style\"\n\t>;\n\n\texport interface FloatProps extends MotionDivProps {\n\t\tchildren?: Snippet;\n\t\t/** Controls how quickly the element moves. */\n\t\tspeed?: number;\n\t\t/** Maximum translation on the x, y, and z axes, in pixels. */\n\t\tamplitude?: [number, number, number];\n\t\t/** Maximum rotation around the x, y, and z axes, in degrees. */\n\t\trotationRange?: [number, number, number];\n\t\t/** Phase offset used to desynchronize multiple floating elements. */\n\t\ttimeOffset?: number;\n\t\tclass?: ClassValue;\n\t}\n</script>\n\n<script lang=\"ts\">\n\timport { motion, useAnimationFrame, useMotionValue, useReducedMotion } from \"motion-sv\";\n\timport { watch } from \"runed\";\n\n\timport { cn } from \"#lib/utils.js\";\n\n\tlet {\n\t\tchildren,\n\t\tspeed = 0.5,\n\t\tamplitude = [10, 30, 30],\n\t\trotationRange = [15, 15, 7.5],\n\t\ttimeOffset = 0,\n\t\tclass: className,\n\t\t...props\n\t}: FloatProps = $props();\n\n\tconst x = useMotionValue(0);\n\tconst y = useMotionValue(0);\n\tconst z = useMotionValue(0);\n\tconst rotateX = useMotionValue(0);\n\tconst rotateY = useMotionValue(0);\n\tconst rotateZ = useMotionValue(0);\n\tconst reducedMotion = useReducedMotion();\n\n\tlet time = 0;\n\n\tfunction resetTransform() {\n\t\tx.set(0);\n\t\ty.set(0);\n\t\tz.set(0);\n\t\trotateX.set(0);\n\t\trotateY.set(0);\n\t\trotateZ.set(0);\n\t}\n\n\twatch(\n\t\t() => reducedMotion.current,\n\t\t(shouldReduceMotion) => {\n\t\t\tif (shouldReduceMotion) {\n\t\t\t\tresetTransform();\n\t\t\t}\n\t\t}\n\t);\n\n\tuseAnimationFrame(() => {\n\t\tif (reducedMotion.current) {\n\t\t\treturn;\n\t\t}\n\n\t\ttime += speed * 0.02;\n\n\t\tx.set(Math.sin(time * 0.7 + timeOffset) * amplitude[0]);\n\t\ty.set(Math.sin(time * 0.6 + timeOffset) * amplitude[1]);\n\t\tz.set(Math.sin(time * 0.5 + timeOffset) * amplitude[2]);\n\n\t\trotateX.set(Math.sin(time * 0.5 + timeOffset) * rotationRange[0]);\n\t\trotateY.set(Math.sin(time * 0.4 + timeOffset) * rotationRange[1]);\n\t\trotateZ.set(Math.sin(time * 0.3 + timeOffset) * rotationRange[2]);\n\t});\n</script>\n\n<motion.div\n\tclass={cn(\"will-change-transform\", className)}\n\tstyle={{\n\t\tx,\n\t\ty,\n\t\tz,\n\t\trotateX,\n\t\trotateY,\n\t\trotateZ,\n\t\ttransformStyle: \"preserve-3d\",\n\t}}\n\t{...props}\n>\n\t{@render children?.()}\n</motion.div>\n",
+			"type": "registry:component",
+			"target": "fancy/float/float.svelte"
+		},
+		{
+			"content": "import Float from \"./float.svelte\";\n\nexport { Float };\nexport type { FloatProps } from \"./float.svelte\";\n",
+			"type": "registry:file",
+			"target": "fancy/float/index.ts"
+		}
+	]
+}
