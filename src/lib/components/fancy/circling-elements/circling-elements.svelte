@@ -35,8 +35,8 @@
 		{@const offset = itemCount === 0 ? 0 : (index * 360) / itemCount}
 		<motion.div
 			style={{
-				"--radius": radius,
-				"--offset": offset,
+				"--radius": String(radius),
+				"--offset": String(offset),
 				animationName: "circling",
 				animationDuration: `${duration}s`,
 				animationTimingFunction: easing,

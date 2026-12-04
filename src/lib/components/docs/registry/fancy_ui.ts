@@ -146,6 +146,7 @@ export const fancyUIComponents: FancyComponent[] = [
 		name: "Breathing Text",
 		href: "/fancy/breathing-text",
 		category: "Components",
+		desc: "A text component that animates the font variation settings of letters in a breathing effect continuously. Works only with variable fonts.",
 		badge: "New",
 	},
 	{
@@ -153,6 +154,7 @@ export const fancyUIComponents: FancyComponent[] = [
 		name: "Circling Elements",
 		href: "/fancy/circling-elements",
 		category: "Components",
+		desc: "A component that animates elements around a circular path.",
 		badge: "New",
 	},
 	{
@@ -237,6 +239,7 @@ export const fancyUIComponents: FancyComponent[] = [
 		name: "Underline Animation",
 		href: "/fancy/underline-animation",
 		category: "Components",
+		desc: "A component that animates a text underline.",
 		badge: "New",
 	},
 	{
