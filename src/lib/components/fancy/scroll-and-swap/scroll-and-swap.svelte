@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { motion, useScroll, useSpring, useTransform, type UseScrollOptions } from "motion-sv";
 	import type { MotionValue, SpringOptions } from "motion-sv";
-	import { untrack, type Snippet } from "svelte";
+	import type { Snippet } from "svelte";
 	import type { ClassValue, HTMLAttributes, SvelteHTMLElements } from "svelte/elements";
 	import { cn } from "#lib/utils.js";
 
@@ -49,11 +49,11 @@
 
 	let resolvedText = $derived(text !== undefined ? text : slottedText);
 
-	let scroll = useScroll({
-		container: untrack(() => scrollContainer),
-		target: untrack(() => root),
-		offset: untrack(() => offset),
-	});
+	let scroll = useScroll(() => ({
+		container: scrollContainer,
+		target: root,
+		offset,
+	}));
 
 	let springScrollYProgress = useSpring(scroll.scrollYProgress, () => springConfig);
 	let top = useTransform(springScrollYProgress as MotionValue<number>, [0, 1], ["0%", "-100%"]);

@@ -1,4 +1,7 @@
 import StackingCards from "./stacking-cards.svelte";
-import StackignCardItem from "./stacking-card-item.svelte";
+import StackingCardItem from "./stacking-card-item.svelte";
 
-export { StackingCards, StackignCardItem };
+// Keep the misspelled export as a backwards-compatible alias.
+const StackignCardItem = StackingCardItem;
+
+export { StackingCardItem, StackingCards, StackignCardItem };

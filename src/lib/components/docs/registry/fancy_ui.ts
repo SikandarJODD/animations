@@ -137,8 +137,7 @@ export const fancyUIComponents: FancyComponent[] = [
 		name: "Box Carousel",
 		href: "/fancy/box-carousel",
 		category: "Components",
-		desc:
-			"A 3D carousel component that displays items in a rotating box/cube layout with drag support and smooth animations.",
+		desc: "A 3D carousel component that displays items in a rotating box/cube layout with drag support and smooth animations.",
 		badge: "New",
 	},
 	{
@@ -186,6 +185,7 @@ export const fancyUIComponents: FancyComponent[] = [
 		name: "Gooey SVG Filter",
 		href: "/fancy/gooey-svg-filter",
 		category: "Components",
+		desc: "An SVG filter that blends nearby elements into a fluid, gooey surface.",
 		badge: "New",
 	},
 	{
@@ -193,13 +193,7 @@ export const fancyUIComponents: FancyComponent[] = [
 		name: "Image Trail",
 		href: "/fancy/image-trail",
 		category: "Components",
-		badge: "New",
-	},
-	{
-		id: "letter-swap-ping-pong",
-		name: "Letter Swap Ping Pong",
-		href: "/fancy/letter-swap-ping-pong",
-		category: "Components",
+		desc: "A component that creates a trail effect on cursor/touch movement. Works also with videos, SVGs, or any type of HTML elements.",
 		badge: "New",
 	},
 	{
@@ -207,13 +201,7 @@ export const fancyUIComponents: FancyComponent[] = [
 		name: "Number Ticker",
 		href: "/fancy/number-ticker",
 		category: "Components",
-		badge: "New",
-	},
-	{
-		id: "random-letter-swap-ping-pong",
-		name: "Random Letter Swap Ping Pong",
-		href: "/fancy/random-letter-swap-ping-pong",
-		category: "Components",
+		desc: "A component that animates a number from one value to another.",
 		badge: "New",
 	},
 	{
@@ -221,6 +209,7 @@ export const fancyUIComponents: FancyComponent[] = [
 		name: "Scroll And Swap",
 		href: "/fancy/scroll-and-swap",
 		category: "Components",
+		desc: "A text component that swaps the letters vertically on scroll.",
 		badge: "New",
 	},
 	{
@@ -228,6 +217,7 @@ export const fancyUIComponents: FancyComponent[] = [
 		name: "Stacking Cards",
 		href: "/fancy/stacking-cards",
 		category: "Components",
+		desc: "A component used in websites to display layered cards that stack on top of one another, often with interactive animations.",
 		badge: "New",
 	},
 	{
@@ -235,6 +225,7 @@ export const fancyUIComponents: FancyComponent[] = [
 		name: "Typewriter",
 		href: "/fancy/typewriter",
 		category: "Components",
+		desc: "A component that types out a text, one letter at a time.",
 		badge: "New",
 	},
 	{
@@ -250,6 +241,7 @@ export const fancyUIComponents: FancyComponent[] = [
 		name: "Variable Font And Cursor",
 		href: "/fancy/variable-font-and-cursor",
 		category: "Components",
+		desc: "A text component that animates the font variation settings based on the cursor position. Works only with variable fonts.",
 		badge: "New",
 	},
 	{
@@ -257,6 +249,7 @@ export const fancyUIComponents: FancyComponent[] = [
 		name: "Variable Font Cursor Proximity",
 		href: "/fancy/variable-font-cursor-proximity",
 		category: "Components",
+		desc: "A text component that animates the font variation settings of letters based on the cursor proximity. Works only with variable fonts.",
 		badge: "New",
 	},
 	{
@@ -264,6 +257,7 @@ export const fancyUIComponents: FancyComponent[] = [
 		name: "Variable Font Hover By Letter",
 		href: "/fancy/variable-font-hover-by-letter",
 		category: "Components",
+		desc: "A text component that animates the font variation settings of letters. Works only with variable fonts.",
 		badge: "New",
 	},
 	{
@@ -271,6 +265,7 @@ export const fancyUIComponents: FancyComponent[] = [
 		name: "Variable Font Hover By Random Letter",
 		href: "/fancy/variable-font-hover-by-random-letter",
 		category: "Components",
+		desc: "A text component that animates the font variation settings of letters in a random order. Works only with variable fonts.",
 		badge: "New",
 	},
 ];
