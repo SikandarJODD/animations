@@ -137,6 +137,8 @@ export const fancyUIComponents: FancyComponent[] = [
 		name: "Box Carousel",
 		href: "/fancy/box-carousel",
 		category: "Components",
+		desc:
+			"A 3D carousel component that displays items in a rotating box/cube layout with drag support and smooth animations.",
 		badge: "New",
 	},
 	{

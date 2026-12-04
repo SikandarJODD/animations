@@ -19,4 +19,5 @@
 	usage={data.usage}
 	examples={data.examples}
 	propsTables={data.props}
+	originalDocsUrl={data.originalDocsUrl}
 />
