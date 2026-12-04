@@ -1,8 +1,5 @@
 <script lang="ts">
-	import {
-		BoxCarousel,
-		type CarouselItem,
-	} from "#lib/components/fancy/box-carousel/index.js";
+	import { BoxCarousel, type CarouselItem } from "#lib/components/fancy/box-carousel/index.js";
 	import { MediaQuery } from "svelte/reactivity";
 	import { fade } from "svelte/transition";
 
@@ -63,11 +60,7 @@
 
 		<div class="flex w-full items-start justify-center">
 			{#key currentIndex}
-				<span
-					in:fade={{ duration: 200 }}
-					out:fade={{ duration: 200 }}
-					class="rounded-xl bg-gray-200 px-3 py-1.5 text-sm text-black"
-				>
+				<span class="rounded-xl bg-gray-200 px-3 py-1.5 text-sm text-black">
 					{carouselItems[currentIndex]?.alt}
 				</span>
 			{/key}
