@@ -162,6 +162,7 @@ export const fancyUIComponents: FancyComponent[] = [
 		name: "Cursor Attractor And Gravity",
 		href: "/fancy/cursor-attractor-and-gravity",
 		category: "Components",
+		desc: "A set of wrapper components for creating physics-based attractors and gravity animations with Matter.js.",
 		badge: "New",
 	},
 	{
@@ -169,6 +170,7 @@ export const fancyUIComponents: FancyComponent[] = [
 		name: "Drag Elements",
 		href: "/fancy/drag-elements",
 		category: "Components",
+		desc: "Drag any HTML element — image, div, video — around freely in a container.",
 		badge: "New",
 	},
 	{
@@ -176,6 +178,7 @@ export const fancyUIComponents: FancyComponent[] = [
 		name: "Float",
 		href: "/fancy/float",
 		category: "Components",
+		desc: "Make any element gently float and rotate in three dimensions.",
 		badge: "New",
 	},
 	{
