@@ -37,37 +37,39 @@
 
 <Sidebar.Provider>
 	<FancySidebar />
-	{#if isOverviewPage}
-		{@render children()}
-	{:else}
-		<div
-			class="mx-auto grid w-full max-w-7xl grid-cols-1 gap-y-10 px-4 py-8 sm:px-6 lg:px-8 xl:py-10 2xl:grid-cols-[minmax(0,1fr)_16rem] 2xl:items-start 2xl:gap-x-12 2xl:gap-y-0 2xl:pr-2"
-		>
-			<main
-				class="w-full max-w-5xl min-w-0 xl:justify-self-center 2xl:max-w-6xl"
-				bind:this={toc.ref}
+	<Sidebar.Inset>
+		{#if isOverviewPage}
+			{@render children()}
+		{:else}
+			<div
+				class="mx-auto grid w-full max-w-7xl grid-cols-1 gap-y-10 px-4 py-8 sm:px-6 lg:px-8 xl:py-10 2xl:grid-cols-[minmax(0,1fr)_16rem] 2xl:items-start 2xl:gap-x-12 2xl:gap-y-0 2xl:pr-2"
 			>
-				{@render children()}
-				<DocsNavigation previous={navigation.previous} next={navigation.next} />
-			</main>
+				<main
+					class="w-full max-w-5xl min-w-0 xl:justify-self-center 2xl:max-w-6xl"
+					bind:this={toc.ref}
+				>
+					{@render children()}
+					<DocsNavigation previous={navigation.previous} next={navigation.next} />
+				</main>
 
-			<aside class="hidden h-full w-full 2xl:block">
-				<div class="sticky top-24">
-					<div class="flex h-[calc(100vh-8rem)] min-h-0 flex-col">
-						<div>
-							<h2 class="mb-2 text-sm font-medium">On this page</h2>
-						</div>
-						<div class="min-h-0 overflow-y-auto pr-2">
-							<Toc toc={toc.current} />
-						</div>
-						<ContributeCard />
-						<div class="mt-auto flex shrink-0 flex-col gap-2 pt-4">
-							<GithubStar />
-							<SupportWork />
+				<aside class="hidden h-full w-full 2xl:block">
+					<div class="sticky top-24">
+						<div class="flex h-[calc(100vh-8rem)] min-h-0 flex-col">
+							<div>
+								<h2 class="mb-2 text-sm font-medium">On this page</h2>
+							</div>
+							<div class="min-h-0 overflow-y-auto pr-2">
+								<Toc toc={toc.current} />
+							</div>
+							<ContributeCard />
+							<div class="mt-auto flex shrink-0 flex-col gap-2 pt-4">
+								<GithubStar />
+								<SupportWork />
+							</div>
 						</div>
 					</div>
-				</div>
-			</aside>
-		</div>
-	{/if}
+				</aside>
+			</div>
+		{/if}
+	</Sidebar.Inset>
 </Sidebar.Provider>

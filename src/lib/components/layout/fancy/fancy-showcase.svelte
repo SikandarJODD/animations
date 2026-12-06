@@ -1,77 +1,86 @@
 <script lang="ts">
 	import FancyShowcaseCard from "./fancy-showcase-card.svelte";
-	import BreathingTextPreview from "./examples/breathing-text-preview.svelte";
-	import Letter3DSwapPreview from "./examples/letter-3d-swap-preview.svelte";
-	import LetterSwapPreview from "./examples/letter-swap-preview.svelte";
-	import MediaBetweenTextPreview from "./examples/media-between-text-preview.svelte";
-	import NumberTickerPreview from "./examples/number-ticker-preview.svelte";
-	import ScrambleInHeadlinePreview from "./examples/scramble-in-headline-preview.svelte";
-	import ScrambleInListPreview from "./examples/scramble-in-list-preview.svelte";
-	import TextHighlighterPreview from "./examples/text-highlighter-preview.svelte";
-	import TypewriterPreview from "./examples/typewriter-preview.svelte";
-	import UnderlineAnimationPreview from "./examples/underline-animation-preview.svelte";
-	import UnderlineToBackgroundPreview from "./examples/underline-to-background-preview.svelte";
-	import VerticalCutRevealPreview from "./examples/vertical-cut-reveal-preview.svelte";
+	import BoxCarouselPreview from "../../../../routes/fancy/box-carousel/examples/preview.svelte";
+	import CirclingElementsPreview from "../../../../routes/fancy/circling-elements/examples/preview.svelte";
+	import CursorAttractorPreview from "../../../../routes/fancy/cursor-attractor-and-gravity/examples/preview.svelte";
+	import DragElementsPreview from "../../../../routes/fancy/drag-elements/examples/preview.svelte";
+	import FloatPreview from "../../../../routes/fancy/float/examples/preview.svelte";
+	import GooeyFilterPreview from "../../../../routes/fancy/gooey-svg-filter/examples/preview.svelte";
+	import ImageTrailPreview from "../../../../routes/fancy/image-trail/examples/preview.svelte";
+	import StackingCardsPreview from "../../../../routes/fancy/stacking-cards/examples/preview.svelte";
+	import VariableFontProximityPreview from "../../../../routes/fancy/variable-font-cursor-proximity/examples/preview.svelte";
 </script>
 
-<section id="showcase" class="mt-6 space-y-4">
-	<div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
-		<FancyShowcaseCard title="Breathing Text" href="/fancy/breathing-text">
-			<BreathingTextPreview />
-		</FancyShowcaseCard>
+<section id="showcase" class="columns-1 gap-4 lg:columns-2">
+	<FancyShowcaseCard
+		title="Cursor attractor and gravity"
+		href="/fancy/cursor-attractor-and-gravity"
+		class="mb-4 break-inside-avoid"
+	>
+		<CursorAttractorPreview />
+	</FancyShowcaseCard>
 
-		<FancyShowcaseCard title="Number Ticker" href="/fancy/number-ticker">
-			<NumberTickerPreview />
-		</FancyShowcaseCard>
+	<FancyShowcaseCard
+		title="Float"
+		href="/fancy/float"
+		class="mb-4 break-inside-avoid"
+	>
+		<FloatPreview />
+	</FancyShowcaseCard>
 
-		<FancyShowcaseCard title="Typewriter" href="/fancy/typewriter">
-			<TypewriterPreview />
-		</FancyShowcaseCard>
+	<FancyShowcaseCard
+		title="Variable font cursor proximity"
+		href="/fancy/variable-font-cursor-proximity"
+		class="mb-4 break-inside-avoid"
+	>
+		<VariableFontProximityPreview />
+	</FancyShowcaseCard>
 
-		<FancyShowcaseCard title="Underline Animation" href="/fancy/underline-animation">
-			<UnderlineAnimationPreview />
-		</FancyShowcaseCard>
-	</div>
+	<FancyShowcaseCard
+		title="Box carousel"
+		href="/fancy/box-carousel"
+		class="mb-4 break-inside-avoid"
+	>
+		<BoxCarouselPreview />
+	</FancyShowcaseCard>
 
-	<div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
-		<FancyShowcaseCard title="Vertical Cut Reveal" href="/fancy/vertical-cut-reveal">
-			<VerticalCutRevealPreview />
-		</FancyShowcaseCard>
+	<FancyShowcaseCard
+		title="Image trail"
+		href="/fancy/image-trail"
+		class="mb-4 break-inside-avoid"
+	>
+		<ImageTrailPreview />
+	</FancyShowcaseCard>
 
-		<FancyShowcaseCard title="Letter Swap" href="/fancy/letter-swap">
-			<LetterSwapPreview />
-		</FancyShowcaseCard>
+	<FancyShowcaseCard
+		title="Drag elements"
+		href="/fancy/drag-elements"
+		class="mb-4 break-inside-avoid"
+	>
+		<DragElementsPreview />
+	</FancyShowcaseCard>
 
-		<FancyShowcaseCard title="Scramble In" href="/fancy/scramble-in">
-			<ScrambleInListPreview />
-		</FancyShowcaseCard>
+	<FancyShowcaseCard
+		title="Circling elements"
+		href="/fancy/circling-elements"
+		class="mb-4 break-inside-avoid"
+	>
+		<CirclingElementsPreview />
+	</FancyShowcaseCard>
 
-		<FancyShowcaseCard
-			title="Letter 3D Swap"
-			href="/fancy/letter-3d-swap"
-			class="lg:min-h-[410px]"
-		>
-			<Letter3DSwapPreview />
-		</FancyShowcaseCard>
-	</div>
+	<FancyShowcaseCard
+		title="Gooey SVG filter"
+		href="/fancy/gooey-svg-filter"
+		class="mb-4 break-inside-avoid"
+	>
+		<GooeyFilterPreview />
+	</FancyShowcaseCard>
 
-	<div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
-		<FancyShowcaseCard title="Scramble In" href="/fancy/scramble-in">
-			<ScrambleInHeadlinePreview />
-		</FancyShowcaseCard>
-
-		<FancyShowcaseCard title="Underline To Background" href="/fancy/underline-to-background">
-			<UnderlineToBackgroundPreview />
-		</FancyShowcaseCard>
-	</div>
-
-	<div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
-		<FancyShowcaseCard title="Text Highlighter" href="/fancy/text-highlighter">
-			<TextHighlighterPreview />
-		</FancyShowcaseCard>
-
-		<FancyShowcaseCard title="Media Between Text" href="/fancy/media-between-text">
-			<MediaBetweenTextPreview />
-		</FancyShowcaseCard>
-	</div>
+	<FancyShowcaseCard
+		title="Stacking cards"
+		href="/fancy/stacking-cards"
+		class="mb-4 break-inside-avoid"
+	>
+		<StackingCardsPreview />
+	</FancyShowcaseCard>
 </section>

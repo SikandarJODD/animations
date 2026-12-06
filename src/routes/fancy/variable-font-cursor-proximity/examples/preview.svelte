@@ -7,7 +7,7 @@
 
 <div
 	bind:this={containerRef}
-	class="relative flex h-dvh w-dvw cursor-pointer items-center justify-center overflow-hidden rounded-lg bg-[#ff5941] font-sans"
+	class="relative flex h-150 w-full cursor-pointer items-center justify-center overflow-hidden bg-[#ff5941] font-sans"
 >
 	<div class="flex h-full w-full flex-col items-center justify-center gap-4 text-white">
 		{#each texts as text}

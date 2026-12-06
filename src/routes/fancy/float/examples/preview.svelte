@@ -26,7 +26,7 @@
 	</motion.div>
 
 	<motion.h2
-		class="z-10 pt-8 text-xl uppercase sm:pt-12 sm:text-3xl md:pt-16 md:text-4xl"
+		class="z-10 pt-8 text-xl sm:pt-12 sm:text-3xl md:pt-16 md:text-4xl"
 		initial={reducedMotion.current ? false : { opacity: 0, y: 20 }}
 		animate={{ opacity: 1, y: 0 }}
 		transition={{ duration: reducedMotion.current ? 0 : 0.25, delay: 0.7, ease: "easeOut" }}

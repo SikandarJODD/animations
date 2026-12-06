@@ -89,10 +89,8 @@
 />
 <JsonLd schema={jsonLd} />
 
-<div class="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
-	<section
-		class="flex min-h-96 flex-col items-center justify-center px-6 py-14 text-center sm:px-10"
-	>
+<div class="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+	<section class="flex min-h-80 flex-col items-center justify-center py-14 text-center">
 		<H1 id="overview" class="text-3xl leading-16 font-semibold sm:text-5xl md:text-6xl">
 			Svelte Fancy Components
 		</H1>

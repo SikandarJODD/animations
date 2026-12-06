@@ -47,9 +47,9 @@
 	{#if container}
 		<StackingCards totalCards={cards.length} scrollOptions={{ container }}>
 			<div
-				class="relative z-10 flex h-[620px] w-full items-center justify-center text-2xl font-bold whitespace-pre text-[#ff5941] uppercase md:text-7xl"
+				class="relative z-10 flex h-[620px] w-full items-center justify-center text-2xl font-bold whitespace-pre text-[#ff5941] md:text-7xl"
 			>
-				Scroll down ↓
+				scroll down ↓
 			</div>
 
 			{#each cards as card, index (card.title)}

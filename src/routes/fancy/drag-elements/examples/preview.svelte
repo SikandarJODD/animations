@@ -10,7 +10,7 @@
 
 <div class="relative h-150 w-full overflow-hidden bg-[#eeeeee] text-neutral-900">
 	<h2
-		class="absolute top-1/2 left-1/2 w-full -translate-x-1/2 -translate-y-1/2 text-center text-xl uppercase sm:text-3xl"
+		class="absolute top-1/2 left-1/2 w-full -translate-x-1/2 -translate-y-1/2 text-center text-xl sm:text-3xl"
 	>
 		all your <span class="font-bold">memories.</span>
 	</h2>
