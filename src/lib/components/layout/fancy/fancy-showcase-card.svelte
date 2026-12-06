@@ -25,9 +25,9 @@
 	let updateRetry = () => (retry = (retry + 1) % 6);
 </script>
 
-<article class={cn("h-full", className)}>
-	<Frame.Root class="h-full w-full rounded-lg border bg-transparent p-0">
-		<Frame.Header class="flex shrink-0 flex-row items-center gap-1 border-b px-1 py-1">
+<article class={cn("min-w-0 overflow-hidden", className)}>
+	<Frame.Root class="w-full min-w-0 overflow-hidden">
+		<Frame.Header class="flex shrink-0 flex-row items-center gap-1 px-1 py-0.5">
 			<a
 				{href}
 				class="focus-visible:ring-ring flex min-w-0 flex-1 items-center justify-between rounded-sm px-2 py-1.5 outline-none focus-visible:ring-2"
@@ -60,7 +60,7 @@
 		</Frame.Header>
 		<Frame.Panel
 			class={cn(
-				"min-h-0 flex-1 overflow-hidden rounded-none border-0 bg-transparent p-0 shadow-none before:hidden",
+				"min-h-0 min-w-0 flex-1 overflow-hidden p-0",
 				previewClass
 			)}
 		>

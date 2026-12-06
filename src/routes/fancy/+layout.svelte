@@ -37,7 +37,7 @@
 
 <Sidebar.Provider>
 	<FancySidebar />
-	<Sidebar.Inset>
+	<Sidebar.Inset class="min-w-0 overflow-hidden">
 		{#if isOverviewPage}
 			{@render children()}
 		{:else}

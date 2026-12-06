@@ -49,7 +49,7 @@
 </script>
 
 <div
-	class="relative flex h-60 w-2xl items-center justify-center rounded-xl bg-white text-[#0015ff] md:h-100"
+	class="relative flex h-60 w-full items-center justify-center bg-white text-[#0015ff] md:h-100"
 >
 	<AnimatedPathText
 		path={rectPath}
