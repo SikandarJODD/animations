@@ -97,6 +97,12 @@ export const data: ComponentDoc = {
 					description: "One or more ImageTrailItem components to cycle through.",
 				},
 				{
+					name: "as",
+					type: "keyof SvelteHTMLElements",
+					default: '"div"',
+					description: "HTML element used for the trail container.",
+				},
+				{
 					name: "threshold",
 					type: "number",
 					default: "100",
@@ -120,10 +126,21 @@ export const data: ComponentDoc = {
 					description: "Timing options applied to the item animation.",
 				},
 				{
+					name: "trailElementAnimationKeyframes",
+					type: "{ x?: AnimationOptions; y?: AnimationOptions }",
+					description: "Independent motion settings for the item's horizontal and vertical travel.",
+				},
+				{
 					name: "repeatChildren",
 					type: "number",
 					default: "3",
 					description: "Number of times the supplied item sequence is repeated.",
+				},
+				{
+					name: "baseZIndex",
+					type: "number",
+					default: "0",
+					description: "Base z-index added to every generated trail item.",
 				},
 				{
 					name: "zIndexDirection",
@@ -131,6 +148,11 @@ export const data: ComponentDoc = {
 					default: '"new-on-top"',
 					description:
 						"Controls whether newer or older trail items appear above the others.",
+				},
+				{
+					name: "class",
+					type: "ClassValue",
+					description: "Classes merged onto the trail container.",
 				},
 			],
 		},
@@ -148,6 +170,11 @@ export const data: ComponentDoc = {
 					type: "keyof SvelteHTMLElements",
 					default: '"div"',
 					description: "HTML element used for the trail item wrapper.",
+				},
+				{
+					name: "class",
+					type: "ClassValue",
+					description: "Classes merged onto the trail item wrapper.",
 				},
 			],
 		},

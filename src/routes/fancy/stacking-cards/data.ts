@@ -72,6 +72,11 @@ export const data: ComponentDoc = {
 			name: "StackingCards",
 			props: [
 				{
+					name: "children",
+					type: "Snippet",
+					description: "StackingCardItem components rendered inside the scroll target.",
+				},
+				{
 					name: "totalCards",
 					type: "number",
 					required: true,
@@ -88,11 +93,21 @@ export const data: ComponentDoc = {
 					default: "0.03",
 					description: "Amount each earlier card scales down in the stack.",
 				},
+				{
+					name: "class",
+					type: "ClassValue",
+					description: "Classes merged onto the stacking container.",
+				},
 			],
 		},
 		{
 			name: "StackingCardItem",
 			props: [
+				{
+					name: "children",
+					type: "Snippet",
+					description: "Content rendered inside the animated card.",
+				},
 				{
 					name: "index",
 					type: "number",
@@ -103,6 +118,11 @@ export const data: ComponentDoc = {
 					name: "topPosition",
 					type: "string",
 					description: "Custom sticky top position for the card.",
+				},
+				{
+					name: "class",
+					type: "ClassValue",
+					description: "Classes merged onto the sticky card wrapper.",
 				},
 			],
 		},

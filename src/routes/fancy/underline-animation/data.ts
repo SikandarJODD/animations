@@ -41,7 +41,6 @@ export const installBlock: InstallComponentDocs = {
                 ├── center-underline.svelte
                 ├── comes-in-goes-out-underline.svelte
                 ├── goes-out-comes-in-underline.svelte
-                ├── goes-out-comes-in-underline.svelte
                 └── index.ts`,
 };
 

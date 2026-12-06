@@ -86,6 +86,22 @@ export const data: ComponentDoc = {
 	previewClass: "p-0",
 	installBlock,
 	originalDocsUrl: "https://www.fancycomponents.dev/docs/components/carousel/box-carousel",
+	usage: {
+		code: {
+			filename: "usage.svelte",
+			filecode: `<script lang="ts">
+	import { BoxCarousel, type CarouselItem } from "#lib/components/fancy/box-carousel/index.js";
+
+	const items: CarouselItem[] = [
+		{ id: "one", type: "image", src: "/images/one.jpg", alt: "First slide" },
+		{ id: "two", type: "image", src: "/images/two.jpg", alt: "Second slide" },
+	];
+</script>
+
+<BoxCarousel {items} width={480} height={320} enableDrag />`,
+			lang: "svelte",
+		},
+	},
 	examples,
 	seo,
 	props: [

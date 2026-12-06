@@ -162,6 +162,12 @@ export const data: ComponentDoc = {
 					type: "ClassValue",
 					description: "Classes merged onto the text wrapper.",
 				},
+				{
+					name: "ref",
+					type: "HTMLElement | null",
+					default: "null",
+					description: "Bindable reference to the rendered root element.",
+				},
 			],
 		},
 	],

@@ -114,6 +114,11 @@ export const data: ComponentDoc = {
 					type: "() => void",
 					description: "Called when an animation completes.",
 				},
+				{
+					name: "class",
+					type: "ClassValue",
+					description: "Classes merged onto the ticker span.",
+				},
 			],
 		},
 	],

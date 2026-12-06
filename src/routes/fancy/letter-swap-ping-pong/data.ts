@@ -5,18 +5,30 @@ import type { ComponentDoc, ComponentMeta, InstallComponentDocs } from "#lib/typ
 import type { SEO } from "#lib/types/seo.ts";
 import Preview from "./examples/preview.svelte";
 import PreviewCodeRaw from "./examples/preview.svelte?raw";
+import { FANCY_OG_IMAGES, FANCY_TITLE_TEMPLATE } from "../seo";
 
 export const meta: ComponentMeta = {
 	id: "letter-swap-ping-pong",
 	title: "Letter Swap Ping Pong",
-	description: "TODO: document Letter Swap Ping Pong.",
+	description:
+		"Swap letters vertically on hover, then return them to their original positions when the pointer leaves.",
 	category: "fancy",
+	badge: "new",
 };
 
 const seo: SEO = {
-	title: "Letter Swap Ping Pong",
-	description: "TODO: add an SEO description for Letter Swap Ping Pong.",
-	keywords: ["Svelte", "Letter Swap Ping Pong", "Fancy"],
+	title: "Letter Swap Ping Pong Component for Svelte",
+	description:
+		"Create staggered vertical letter-swap hover animations that reverse smoothly when the pointer leaves.",
+	titleTemplate: FANCY_TITLE_TEMPLATE,
+	images: FANCY_OG_IMAGES,
+	keywords: [
+		"Letter Swap Ping Pong",
+		"Svelte Text Animation",
+		"Svelte Hover Effect",
+		"Svelte 5",
+		"Motion SV",
+	],
 };
 
 const installBlock: InstallComponentDocs = {
@@ -38,6 +50,17 @@ export const data: ComponentDoc = {
 		hideLines: true,
 	},
 	installBlock,
+	usage: {
+		code: {
+			filename: "usage.svelte",
+			filecode: `<script lang="ts">
+	import { LetterSwapPingPong } from "#lib/components/fancy/letter-swap-ping-pong/index.js";
+</script>
+
+<LetterSwapPingPong label="Explore" staggerFrom="center" />`,
+			lang: "svelte",
+		},
+	},
 	examples: [],
 	seo,
 	props: [

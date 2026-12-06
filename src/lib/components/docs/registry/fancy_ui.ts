@@ -197,11 +197,27 @@ export const fancyUIComponents: FancyComponent[] = [
 		badge: "New",
 	},
 	{
+		id: "letter-swap-ping-pong",
+		name: "Letter Swap Ping Pong",
+		href: "/fancy/letter-swap-ping-pong",
+		category: "Components",
+		desc: "Swap letters vertically on hover, then return them when the pointer leaves.",
+		badge: "New",
+	},
+	{
 		id: "number-ticker",
 		name: "Number Ticker",
 		href: "/fancy/number-ticker",
 		category: "Components",
 		desc: "A component that animates a number from one value to another.",
+		badge: "New",
+	},
+	{
+		id: "random-letter-swap-ping-pong",
+		name: "Random Letter Swap Ping Pong",
+		href: "/fancy/random-letter-swap-ping-pong",
+		category: "Components",
+		desc: "Swap letters vertically in a randomized order and restore them in the same sequence.",
 		badge: "New",
 	},
 	{

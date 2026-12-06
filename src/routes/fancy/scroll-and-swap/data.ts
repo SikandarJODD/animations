@@ -99,6 +99,11 @@ export const data: ComponentDoc = {
 					type: "SpringOptions",
 					description: "Spring settings applied to the scroll progress.",
 				},
+				{
+					name: "class",
+					type: "ClassValue",
+					description: "Classes merged onto the wrapper.",
+				},
 			],
 		},
 	],

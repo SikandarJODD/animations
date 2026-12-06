@@ -103,16 +103,38 @@ export const data: ComponentDoc = {
 					description: "Repeats the text sequence.",
 				},
 				{
+					name: "class",
+					type: "ClassValue",
+					description: "Classes merged onto the typewriter wrapper.",
+				},
+				{
 					name: "showCursor",
 					type: "boolean",
 					default: "true",
 					description: "Shows the animated cursor.",
 				},
 				{
+					name: "hideCursorOnType",
+					type: "boolean",
+					default: "false",
+					description: "Hides the cursor while text is being typed or deleted.",
+				},
+				{
 					name: "cursorChar",
 					type: "string | Snippet",
 					default: '"|"',
 					description: "Character or snippet rendered as the cursor.",
+				},
+				{
+					name: "cursorAnimationVariants",
+					type: "Variants",
+					description: "Motion variants used to animate the cursor.",
+				},
+				{
+					name: "cursorClassName",
+					type: "ClassValue",
+					default: '"ml-1"',
+					description: "Classes applied directly to the cursor element.",
 				},
 			],
 		},

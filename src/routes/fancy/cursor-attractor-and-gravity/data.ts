@@ -251,6 +251,12 @@ export const data: ComponentDoc = {
 						"Matter.js friction, restitution, density, and other body options.",
 				},
 				{
+					name: "isDraggable",
+					type: "boolean",
+					default: "true",
+					description: "Allows the body to be repositioned with pointer dragging.",
+				},
+				{
 					name: "bodyType",
 					type: '"rectangle" | "circle" | "svg"',
 					default: '"rectangle"',
