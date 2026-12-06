@@ -6,6 +6,7 @@ import PolyDecompDTsRaw from "#lib/components/fancy/cursor-attractor-and-gravity
 import TypesTsRaw from "#lib/components/fancy/cursor-attractor-and-gravity/types.ts?raw";
 import UtilsCalculatePositionTsRaw from "#lib/components/fancy/cursor-attractor-and-gravity/utils/calculate-position.ts?raw";
 import UtilsSvgPathToVerticesTsRaw from "#lib/components/fancy/cursor-attractor-and-gravity/utils/svg-path-to-vertices.ts?raw";
+import UseMousePositionRaw from "#lib/hooks/use-mouse-position.svelte.ts?raw";
 
 import type { Example } from "#lib/types/examples.js";
 import type { SEO } from "#lib/types/seo.js";
@@ -72,7 +73,14 @@ const examples: Example[] = [
 ];
 
 const installBlock: InstallComponentDocs = {
-	packages: ["matter-js", "motion-sv", "poly-decomp", "runed"],
+	packages: [
+		"@types/matter-js",
+		"matter-js",
+		"motion-sv",
+		"poly-decomp",
+		"runed",
+		"svg-path-commander",
+	],
 	installCode: [
 		{
 			filename: "cursor-attractor-and-gravity.svelte",
@@ -99,21 +107,28 @@ const installBlock: InstallComponentDocs = {
 			filecode: UtilsSvgPathToVerticesTsRaw,
 			lang: "typescript",
 		},
+		{
+			filename: "use-mouse-position.svelte.ts",
+			filecode: UseMousePositionRaw,
+			lang: "typescript",
+		},
 	],
 	folderStructure: `src/
 └── lib/
-    └── components/
-        └── fancy/
-            └── cursor-attractor-and-gravity/
-                ├── utils/
-                │   ├── calculate-position.ts
-                │   └── svg-path-to-vertices.ts
-                ├── cursor-attractor-and-gravity.svelte
-                ├── gravity-context.svelte.ts
-                ├── index.ts
-                ├── matter-body.svelte
-                ├── poly-decomp.d.ts
-                └── types.ts`,
+    ├── components/
+    │   └── fancy/
+    │       └── cursor-attractor-and-gravity/
+    │           ├── utils/
+    │           │   ├── calculate-position.ts
+    │           │   └── svg-path-to-vertices.ts
+    │           ├── cursor-attractor-and-gravity.svelte
+    │           ├── gravity-context.svelte.ts
+    │           ├── index.ts
+    │           ├── matter-body.svelte
+    │           ├── poly-decomp.d.ts
+    │           └── types.ts
+    └── hooks/
+        └── use-mouse-position.svelte.ts`,
 };
 
 export const data: ComponentDoc = {

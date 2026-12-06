@@ -26,7 +26,7 @@ const seo: SEO = {
 };
 
 export const installBlock: InstallComponentDocs = {
-	packages: ["motion-sv"],
+	packages: ["motion-sv", "runed"],
 	installCode: [
 		{ filename: "center-underline.svelte", filecode: CenterUnderlineRaw, lang: "svelte", isExpand: true },
 		{ filename: "comes-in-goes-out-underline.svelte", filecode: ComesInGoesOutUnderlineRaw, lang: "svelte" },

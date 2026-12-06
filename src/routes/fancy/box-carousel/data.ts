@@ -88,5 +88,110 @@ export const data: ComponentDoc = {
 	originalDocsUrl: "https://www.fancycomponents.dev/docs/components/carousel/box-carousel",
 	examples,
 	seo,
-	props: [],
+	props: [
+		{
+			props: [
+				{
+					name: "items",
+					type: "CarouselItem[]",
+					required: true,
+					description: "Images or videos displayed by the carousel.",
+				},
+				{
+					name: "width",
+					type: "number",
+					required: true,
+					description: "Width of the carousel in pixels.",
+				},
+				{
+					name: "height",
+					type: "number",
+					required: true,
+					description: "Height of the carousel in pixels.",
+				},
+				{
+					name: "class",
+					type: "ClassValue",
+					description: "Classes merged onto the carousel container.",
+				},
+				{
+					name: "debug",
+					type: "boolean",
+					default: "false",
+					description: "Shows translucent, labelled faces instead of media.",
+				},
+				{
+					name: "perspective",
+					type: "number",
+					default: "600",
+					description: "Perspective depth in pixels.",
+				},
+				{
+					name: "direction",
+					type: '"top" | "bottom" | "left" | "right"',
+					default: '"left"',
+					description: "Direction in which the carousel rotates to the next item.",
+				},
+				{
+					name: "transition",
+					type: "ValueAnimationTransition<number>",
+					description: "Motion transition used for programmatic carousel rotations.",
+				},
+				{
+					name: "snapTransition",
+					type: "ValueAnimationTransition<number>",
+					description: "Motion transition used to settle the carousel after dragging.",
+				},
+				{
+					name: "dragSpring",
+					type: "SpringConfig",
+					description: "Spring settings applied while dragging the carousel.",
+				},
+				{
+					name: "autoPlay",
+					type: "boolean",
+					default: "false",
+					description: "Advances through the carousel automatically.",
+				},
+				{
+					name: "autoPlayInterval",
+					type: "number",
+					default: "3000",
+					description: "Time in milliseconds between automatic rotations.",
+				},
+				{
+					name: "onIndexChange",
+					type: "(index: number) => void",
+					description: "Called after the active item index changes.",
+				},
+				{
+					name: "enableDrag",
+					type: "boolean",
+					default: "true",
+					description: "Enables pointer and touch dragging.",
+				},
+				{
+					name: "dragSensitivity",
+					type: "number",
+					default: "0.5",
+					description: "Multiplier applied to pointer movement while dragging.",
+				},
+				{
+					name: "onkeydown",
+					type: "(event: KeyboardEvent) => void",
+					description: "Keyboard event handler forwarded from the carousel container.",
+				},
+				{
+					name: "onmousedown",
+					type: "(event: MouseEvent) => void",
+					description: "Mouse-down handler called alongside the drag interaction.",
+				},
+				{
+					name: "ontouchstart",
+					type: "(event: TouchEvent) => void",
+					description: "Touch-start handler called alongside the drag interaction.",
+				},
+			],
+		},
+	],
 };

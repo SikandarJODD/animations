@@ -20,7 +20,7 @@ const seo: SEO = {
 };
 
 const installBlock: InstallComponentDocs = {
-	packages: [],
+	packages: ["motion-sv", "runed"],
 	installCode: [
 		{ filename: "index.ts", filecode: IndexTsRaw, lang: "typescript", isExpand: true, },
 		{ filename: "random-letter-swap-ping-pong.svelte", filecode: RandomLetterSwapPingPongSvelteRaw, lang: "svelte", }
@@ -40,5 +40,38 @@ export const data: ComponentDoc = {
 	installBlock,
 	examples: [],
 	seo,
-	props: [],
+	props: [
+		{
+			props: [
+				{
+					name: "label",
+					type: "string",
+					required: true,
+					description: "Text split into individually animated letters.",
+				},
+				{
+					name: "reverse",
+					type: "boolean",
+					default: "true",
+					description: "Reverses the vertical direction of the letter swap.",
+				},
+				{
+					name: "transition",
+					type: "AnimationOptions",
+					description: "Motion transition used for both letter layers.",
+				},
+				{
+					name: "staggerDuration",
+					type: "number",
+					default: "0.02",
+					description: "Delay in seconds between letters in the shuffled order.",
+				},
+				{
+					name: "class",
+					type: "ClassValue",
+					description: "Classes merged onto the outer span.",
+				},
+			],
+		},
+	],
 };

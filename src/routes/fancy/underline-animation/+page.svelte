@@ -43,7 +43,7 @@
 			<Paragraph>
 				{data.description}
 			</Paragraph>
-			<PackageBadges packages={["motion-sv"]} />
+			<PackageBadges packages={installBlock.packages} />
 		</div>
 	</section>
 
