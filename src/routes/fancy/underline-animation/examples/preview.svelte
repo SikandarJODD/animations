@@ -8,7 +8,7 @@
 
 <div class="flex h-100 w-full flex-col items-center justify-center bg-white">
 	<div
-		class="font-overused-grotesk flex h-full flex-row items-start gap-8 py-20 text-sm text-[#0015ff] uppercase sm:text-lg md:text-xl lg:text-2xl"
+		class="font-overused-grotesk flex h-full flex-row items-start gap-8 py-20 text-sm text-[#0015ff] sm:text-lg md:text-xl lg:text-2xl"
 	>
 		<div>Contact</div>
 		<ul class="flex h-full flex-col gap-1">

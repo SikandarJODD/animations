@@ -1,6 +1,5 @@
 <script>
 	import { RandomLetterSwap } from "#lib/components/fancy/random-letter-swap/index.js";
-	import { RandomLetterSwapPingPong } from "#lib/components/fancy/random-letter-swap-ping-pong/index.js";
 </script>
 
 <div
@@ -14,12 +13,5 @@
 		<!-- reverse: false - Animate from bottom to top -->
 		<RandomLetterSwap label="Bottom To Top Animation" reverse={false} class="px-4 italic" />
 
-		<!-- Ping Pong  -->
-		<RandomLetterSwapPingPong label="Ping Pong Animation" class="text-blue-600" />
-		<RandomLetterSwapPingPong
-			label="Comes From The Bottom"
-			reverse={false}
-			class="text-blue-600 italic"
-		/>
 	</div>
 </div>

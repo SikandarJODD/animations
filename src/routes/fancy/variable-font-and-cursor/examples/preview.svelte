@@ -8,7 +8,7 @@
 
 <div
 	bind:this={containerRef}
-	class="bg-background relative flex h-dvh w-dvw cursor-none items-center justify-center overflow-hidden rounded-lg p-24 font-sans"
+	class="bg-background relative flex h-150 w-full cursor-none items-center justify-center overflow-hidden p-12 font-sans md:p-24"
 >
 	<VariableFontAndCursor
 		class="text-5xl text-[#f97316] sm:text-7xl md:text-9xl"
@@ -31,11 +31,11 @@
 	</div>
 
 	<div
-		class="bg-foreground/20 dark:bg-foreground absolute top-0 h-screen w-px -translate-x-1/2"
+		class="bg-foreground/20 dark:bg-foreground absolute top-0 h-full w-px -translate-x-1/2"
 		style:left={`${mousePosition.x}px`}
 	></div>
 	<div
-		class="bg-foreground/20 dark:bg-foreground absolute left-0 h-px w-screen -translate-y-1/2"
+		class="bg-foreground/20 dark:bg-foreground absolute left-0 h-px w-full -translate-y-1/2"
 		style:top={`${mousePosition.y}px`}
 	></div>
 	<div

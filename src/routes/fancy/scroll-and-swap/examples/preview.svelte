@@ -81,8 +81,8 @@
 	bind:this={container}
 	class="relative h-[620px] w-full overflow-auto overscroll-contain rounded-lg bg-blue-500 p-4 text-white"
 >
-	<div class="relative flex min-h-[200vh] items-start justify-center pt-80 uppercase">
-		<p class="absolute top-4 left-4 text-xl font-bold">Scroll slowly</p>
+	<div class="relative flex min-h-[200vh] items-start justify-center pt-80">
+		<p class="absolute top-4 left-4 text-xl font-bold">scroll slowly</p>
 		{#if container}
 			<div
 				class="flex flex-col items-center justify-center text-3xl leading-none font-bold md:text-4xl xl:text-5xl"

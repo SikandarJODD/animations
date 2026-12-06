@@ -13,9 +13,18 @@
 	import ParallaxFloatingPreview from "../../../../routes/fancy/parallax-floating/examples/preview.svelte";
 	import PixelateFilterPreview from "../../../../routes/fancy/pixelate-svg-filter/examples/preview.svelte";
 	import PixelTrailPreview from "../../../../routes/fancy/pixel-trail/examples/preview.svelte";
+	import RandomLetterSwapPreview from "../../../../routes/fancy/random-letter-swap/examples/preview.svelte";
+	import RandomLetterSwapPingPongPreview from "../../../../routes/fancy/random-letter-swap-ping-pong/examples/preview.svelte";
+	import ScrambleHoverPreview from "../../../../routes/fancy/scramble-hover/examples/preview.svelte";
+	import ScrambleInPreview from "../../../../routes/fancy/scramble-in/examples/preview.svelte";
+	import ScrollAndSwapPreview from "../../../../routes/fancy/scroll-and-swap/examples/preview.svelte";
 	import StackingCardsPreview from "../../../../routes/fancy/stacking-cards/examples/preview.svelte";
 	import TextAlongPathPreview from "../../../../routes/fancy/text-along-path/examples/preview.svelte";
 	import TextHighlighterPreview from "../../../../routes/fancy/text-highlighter/examples/preview.svelte";
+	import TypewriterPreview from "../../../../routes/fancy/typewriter/examples/preview.svelte";
+	import UnderlineAnimationPreview from "../../../../routes/fancy/underline-animation/examples/preview.svelte";
+	import UnderlineToBackgroundPreview from "../../../../routes/fancy/underline-to-background/examples/preview.svelte";
+	import VariableFontAndCursorPreview from "../../../../routes/fancy/variable-font-and-cursor/examples/preview.svelte";
 	import VariableFontProximityPreview from "../../../../routes/fancy/variable-font-cursor-proximity/examples/preview.svelte";
 	import VerticalCutRevealPreview from "../../../../routes/fancy/vertical-cut-reveal/examples/preview.svelte";
 </script>
@@ -169,5 +178,77 @@
 		class="mb-4 inline-block w-full break-inside-avoid align-top"
 	>
 		<VariableFontProximityPreview />
+	</FancyShowcaseCard>
+
+	<FancyShowcaseCard
+		title="Scroll and swap"
+		href="/fancy/scroll-and-swap"
+		class="mb-4 inline-block w-full break-inside-avoid align-top"
+	>
+		<ScrollAndSwapPreview />
+	</FancyShowcaseCard>
+
+	<FancyShowcaseCard
+		title="Underline to background"
+		href="/fancy/underline-to-background"
+		class="mb-4 inline-block w-full break-inside-avoid align-top"
+	>
+		<UnderlineToBackgroundPreview />
+	</FancyShowcaseCard>
+
+	<FancyShowcaseCard
+		title="Typewriter"
+		href="/fancy/typewriter"
+		class="mb-4 inline-block w-full break-inside-avoid align-top"
+	>
+		<TypewriterPreview />
+	</FancyShowcaseCard>
+
+	<FancyShowcaseCard
+		title="Variable font and cursor"
+		href="/fancy/variable-font-and-cursor"
+		class="mb-4 inline-block w-full break-inside-avoid align-top"
+	>
+		<VariableFontAndCursorPreview />
+	</FancyShowcaseCard>
+
+	<FancyShowcaseCard
+		title="Random letter swap"
+		href="/fancy/random-letter-swap"
+		class="mb-4 inline-block w-full break-inside-avoid align-top"
+	>
+		<RandomLetterSwapPreview />
+	</FancyShowcaseCard>
+
+	<FancyShowcaseCard
+		title="Random letter swap ping pong"
+		href="/fancy/random-letter-swap-ping-pong"
+		class="mb-4 inline-block w-full break-inside-avoid align-top"
+	>
+		<RandomLetterSwapPingPongPreview />
+	</FancyShowcaseCard>
+
+	<FancyShowcaseCard
+		title="Scramble hover"
+		href="/fancy/scramble-hover"
+		class="mb-4 inline-block w-full break-inside-avoid align-top"
+	>
+		<ScrambleHoverPreview />
+	</FancyShowcaseCard>
+
+	<FancyShowcaseCard
+		title="Scramble in"
+		href="/fancy/scramble-in"
+		class="mb-4 inline-block w-full break-inside-avoid align-top"
+	>
+		<ScrambleInPreview />
+	</FancyShowcaseCard>
+
+	<FancyShowcaseCard
+		title="Underline animation"
+		href="/fancy/underline-animation"
+		class="mb-4 inline-block w-full break-inside-avoid align-top"
+	>
+		<UnderlineAnimationPreview />
 	</FancyShowcaseCard>
 </section>
