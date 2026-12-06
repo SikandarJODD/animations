@@ -13,15 +13,15 @@
 		<div>Contact</div>
 		<ul class="flex h-full flex-col gap-1">
 			<li>
-				<CenterUnderline as="a" href="#linkedin">LinkedIn</CenterUnderline>
+				<CenterUnderline as="a" href="https://www.linkedin.com">LinkedIn</CenterUnderline>
 			</li>
 			<li>
-				<ComesInGoesOutUnderline as="a" href="#instagram" direction="right">
+				<ComesInGoesOutUnderline as="a" href="https://www.instagram.com" direction="right">
 					Instagram
 				</ComesInGoesOutUnderline>
 			</li>
 			<li>
-				<ComesInGoesOutUnderline as="a" href="#x" direction="left">
+				<ComesInGoesOutUnderline as="a" href="https://x.com" direction="left">
 					X (Twitter)
 				</ComesInGoesOutUnderline>
 			</li>

@@ -1,15 +1,9 @@
 <script lang="ts">
-	import {
-		Bodies,
-		Body,
-		Common,
-		Engine,
-		Events,
-		Render,
-		Runner,
-		World,
+	import Matter, {
 		type IChamferableBodyDefinition,
 		type IBodyRenderOptions,
+		type Render as MatterRender,
+		type Runner as MatterRunner,
 		type Vector,
 	} from "matter-js";
 	import { useAnimationFrame, useReducedMotion } from "motion-sv";
@@ -24,6 +18,8 @@
 	import type { GravityProps, RegisteredMatterBody } from "./types.js";
 	import { calculatePosition } from "./utils/calculate-position.js";
 	import { parsePathToVertices } from "./utils/svg-path-to-vertices.js";
+
+	const { Bodies, Body, Common, Engine, Events, Render, Runner, World } = Matter;
 
 	let {
 		children,
@@ -42,8 +38,8 @@
 	let container = $state<HTMLDivElement | null>(null);
 	let resizeCount = $state(0);
 	let engine = Engine.create();
-	let renderer: Render | null = null;
-	let runner: Runner | null = null;
+	let renderer: MatterRender | null = null;
+	let runner: MatterRunner | null = null;
 	let mounted = false;
 	let initialized = false;
 	let running = false;
