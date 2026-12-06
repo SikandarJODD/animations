@@ -1,6 +1,5 @@
 <script>
 	import { LetterSwap } from "#lib/components/fancy/letter-swap/index.js";
-	import { LetterSwapPingPong } from "#lib/components/fancy/letter-swap-ping-pong/index.js";
 </script>
 
 <div
@@ -10,12 +9,5 @@
 		<LetterSwap label="Hover me chief!" reverse={true} class="italic" />
 		<LetterSwap label="Awesome!" reverse={false} class="font-bold" />
 		<LetterSwap label="Good day!" staggerFrom="center" class="mono" />
-		<LetterSwapPingPong
-			label="More text?"
-			staggerFrom="center"
-			reverse={false}
-			class="font-overused-grotesk font-bold"
-		/>
-		<LetterSwapPingPong label="oh, seriously?!" staggerFrom="last" />
 	</div>
 </div>

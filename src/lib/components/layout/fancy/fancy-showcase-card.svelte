@@ -3,7 +3,7 @@
 	import * as Frame from "#lib/components/ui/frame/index.js";
 	import { Button } from "#lib/components/ui/button/index.js";
 	import { cn } from "#lib/utils.js";
-	import { mode } from "mode-watcher";
+	import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";
 
 	interface FancyShowcaseCardProps {
 		title: string;
@@ -22,32 +22,27 @@
 	}: FancyShowcaseCardProps = $props();
 
 	let retry = $state(0);
-	let updateRetry = () => {
-		// random retry logic to trigger remount
-		if (retry > 5) {
-			retry = 0;
-		} else {
-			retry++;
-		}
-	};
+	let updateRetry = () => (retry = (retry + 1) % 6);
 </script>
 
-<article class={cn("group h-full", className)}>
-	<Frame.Root class="w-full">
-		<Frame.Header class="flex flex-row items-center justify-between px-2 py-1.5">
-			<Frame.Title class="font-figtree font-medium">{title}</Frame.Title>
-			<div class="flex items-center gap-1">
-				<Button
-					{href}
-					class="font-figtree rounded-full"
-					variant={mode.current === "light" ? "outline" : "secondary"}
-					size="sm">Visit</Button
-				>
+<article class={cn("min-w-0 overflow-hidden", className)}>
+	<Frame.Root class="w-full min-w-0 overflow-hidden">
+		<Frame.Header class="flex shrink-0 flex-row items-center gap-1 px-1 py-0.5">
+			<a
+				{href}
+				class="focus-visible:ring-ring flex min-w-0 flex-1 items-center justify-between rounded-sm px-2 py-1.5 outline-none focus-visible:ring-2"
+			>
+				<Frame.Title class="font-figtree truncate font-medium">{title}</Frame.Title>
+				<ArrowUpRight class="text-muted-foreground size-4 shrink-0" />
+			</a>
+			<div class="shrink-0">
 				<Button
 					onclick={updateRetry}
-					class="group cursor-pointer rounded-full"
-					variant={mode.current === "light" ? "outline" : "secondary"}
+					class="cursor-pointer rounded-sm shadow-none"
+					variant="ghost"
 					size="icon-sm"
+					aria-label={`Restart ${title} preview`}
+					title="Restart preview"
 				>
 					<svg
 						xmlns="http://www.w3.org/2000/svg"
@@ -63,7 +58,12 @@
 				</Button>
 			</div>
 		</Frame.Header>
-		<Frame.Panel class="h-full min-h-80 w-full overflow-hidden rounded-xl p-0">
+		<Frame.Panel
+			class={cn(
+				"min-h-0 min-w-0 flex-1 overflow-hidden p-0",
+				previewClass
+			)}
+		>
 			{#key retry}
 				{@render children?.()}
 			{/key}

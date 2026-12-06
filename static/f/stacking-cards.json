@@ -29,7 +29,7 @@
 			"target": "fancy/stacking-cards/stacking-card-item.svelte"
 		},
 		{
-			"content": "import StackingCards from \"./stacking-cards.svelte\";\nimport StackignCardItem from \"./stacking-card-item.svelte\";\n\nexport { StackingCards, StackignCardItem };\n",
+			"content": "import StackingCards from \"./stacking-cards.svelte\";\nimport StackingCardItem from \"./stacking-card-item.svelte\";\n\n// Keep the misspelled export as a backwards-compatible alias.\nconst StackignCardItem = StackingCardItem;\n\nexport { StackingCardItem, StackingCards, StackignCardItem };\n",
 			"type": "registry:file",
 			"target": "fancy/stacking-cards/index.ts"
 		}

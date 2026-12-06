@@ -10,22 +10,22 @@
 <div>
 	<main class="min-h-[calc(100dvh-9rem)] overflow-hidden">
 		<GridPattern
-			width={45}
-			height={45}
+			width={40}
+			height={40}
 			strokeDashArray="4 2"
-			class={cn("mask-[radial-gradient(800px_circle_at_top_center,white,transparent)]")}
+			class={cn("mask-[radial-gradient(900px_circle_at_top_center,white,transparent)]")}
 		/>
 		<section>
 			<div class="pt-10 sm:pt-14 md:pt-24 lg:pt-32">
 				<div class="mx-auto max-w-7xl px-4 sm:px-6">
-					<div class="text-center sm:mx-auto lg:mt-0 lg:mr-auto">
+					<div class="text-center sm:mx-auto lg:mt-0">
 						<div class="mt-0">
 							<a
-								href="/magic/docs/components/animated-background"
+								href="/fancy"
 								class="hover:bg-muted dark:hover:border-t-border bg-muted dark:bg-muted/60 group mx-auto flex w-fit max-w-full items-center gap-1.5 rounded-full border p-1 pl-2.5 backdrop-blur-xs transition-colors duration-300 sm:gap-2 sm:pl-3 dark:border-t-white/5 dark:shadow-zinc-950"
 							>
 								<span
-									class="text-foreground flex min-w-0 items-center gap-1.5 text-[11px] sm:text-xs"
+									class="text-foreground flex min-w-0 items-center gap-2 text-[11px] sm:text-sm"
 								>
 									<svg
 										xmlns="http://www.w3.org/2000/svg"
@@ -46,8 +46,8 @@
 											stroke-linejoin="round"
 										></path>
 									</svg>
-									<span class="font-mono leading-snug text-balance">
-										New Animated Background Component!
+									<span class="font-allo text-balance">
+										19 New Fancy Components
 									</span>
 								</span>
 								<div
@@ -141,14 +141,14 @@
 							</div>
 							<h1
 								id="svelte-animations"
-								class="text-primary text-3xl leading-tight sm:text-4xl xl:text-6xl/tight"
+								class="text-primary font-allo text-3xl leading-tight sm:text-4xl xl:text-7xl"
 							>
 								Svelte Animations
 							</h1>
 						</div>
 						<p
 							id="svelte-animations-desc"
-							class="text-muted-foreground mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-balance sm:text-base md:mt-8 md:text-lg"
+							class="text-muted-foreground font-allo allo-friendly mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-balance sm:text-base md:mt-8 md:text-lg"
 						>
 							<span class="text-primary/80 font-mono">100+</span> free and open-source animated
 							components and effects.

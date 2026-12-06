@@ -408,5 +408,336 @@
 			]
 		},
 		"relativeUrl": "vertical-cut-reveal.json"
+	},
+	{
+		"name": "box-carousel",
+		"title": "Box Carousel",
+		"type": "registry:block",
+		"author": "SikandarJODD",
+		"description": "Display image and video items on a draggable 3D box carousel with autoplay and imperative controls.",
+		"dependencies": [
+			"motion-sv",
+			"runed"
+		],
+		"registryDependencies": [],
+		"meta": {
+			"categories": [
+				"media",
+				"carousel",
+				"3d",
+				"drag",
+				"marketing",
+				"high-motion"
+			]
+		},
+		"relativeUrl": "box-carousel.json"
+	},
+	{
+		"name": "breathing-text",
+		"title": "Breathing Text",
+		"type": "registry:block",
+		"author": "SikandarJODD",
+		"description": "Animate variable-font settings across individual characters with a repeating staggered breathing effect.",
+		"dependencies": [
+			"motion-sv",
+			"runed"
+		],
+		"registryDependencies": [],
+		"meta": {
+			"categories": [
+				"text",
+				"variable-font",
+				"automatic",
+				"stagger",
+				"medium-motion"
+			]
+		},
+		"relativeUrl": "breathing-text.json"
+	},
+	{
+		"name": "circling-elements",
+		"title": "Circling Elements",
+		"type": "registry:block",
+		"author": "SikandarJODD",
+		"description": "Arrange snippets around a configurable radius and animate them in a continuous circular orbit.",
+		"dependencies": [
+			"motion-sv"
+		],
+		"registryDependencies": [],
+		"meta": {
+			"categories": [
+				"layout",
+				"orbit",
+				"decoration",
+				"automatic",
+				"high-motion"
+			]
+		},
+		"relativeUrl": "circling-elements.json"
+	},
+	{
+		"name": "cursor-attractor-and-gravity",
+		"title": "Cursor Attractor And Gravity",
+		"type": "registry:block",
+		"author": "SikandarJODD",
+		"description": "Simulate draggable DOM bodies with gravity, cursor forces, attractors, collisions, and custom SVG shapes.",
+		"dependencies": [
+			"@types/matter-js",
+			"matter-js",
+			"motion-sv",
+			"poly-decomp",
+			"runed",
+			"svg-path-commander"
+		],
+		"registryDependencies": [],
+		"meta": {
+			"categories": [
+				"cursor",
+				"physics",
+				"drag",
+				"interactive",
+				"high-motion"
+			]
+		},
+		"relativeUrl": "cursor-attractor-and-gravity.json"
+	},
+	{
+		"name": "drag-elements",
+		"title": "Drag Elements",
+		"type": "registry:block",
+		"author": "SikandarJODD",
+		"description": "Render a collection of freely draggable elements with configurable constraints, momentum, and stacking order.",
+		"dependencies": [
+			"motion-sv",
+			"runed"
+		],
+		"registryDependencies": [],
+		"meta": {
+			"categories": [
+				"drag",
+				"interaction",
+				"layout",
+				"physics",
+				"high-motion"
+			]
+		},
+		"relativeUrl": "drag-elements.json"
+	},
+	{
+		"name": "float",
+		"title": "Float",
+		"type": "registry:block",
+		"author": "SikandarJODD",
+		"description": "Apply continuous three-dimensional translation and rotation to content with configurable speed and range.",
+		"dependencies": [
+			"motion-sv",
+			"runed"
+		],
+		"registryDependencies": [],
+		"meta": {
+			"categories": [
+				"layout",
+				"3d",
+				"float",
+				"decoration",
+				"automatic",
+				"medium-motion"
+			]
+		},
+		"relativeUrl": "float.json"
+	},
+	{
+		"name": "gooey-svg-filter",
+		"title": "Gooey SVG Filter",
+		"type": "registry:block",
+		"author": "SikandarJODD",
+		"description": "Define a reusable SVG filter that blends overlapping elements into a configurable gooey effect.",
+		"registryDependencies": [],
+		"meta": {
+			"categories": [
+				"svg",
+				"filter",
+				"gooey",
+				"decoration",
+				"subtle"
+			]
+		},
+		"relativeUrl": "gooey-svg-filter.json"
+	},
+	{
+		"name": "image-trail",
+		"title": "Image Trail",
+		"type": "registry:block",
+		"author": "SikandarJODD",
+		"description": "Reveal and animate a configurable sequence of image elements along pointer movement.",
+		"dependencies": [
+			"motion-sv",
+			"runed"
+		],
+		"registryDependencies": [],
+		"meta": {
+			"categories": [
+				"media",
+				"cursor",
+				"trail",
+				"interaction",
+				"high-motion"
+			]
+		},
+		"relativeUrl": "image-trail.json"
+	},
+	{
+		"name": "number-ticker",
+		"title": "Number Ticker",
+		"type": "registry:block",
+		"author": "SikandarJODD",
+		"description": "Animate a numeric value from a starting point to a target with configurable transitions and controls.",
+		"dependencies": [
+			"motion-sv",
+			"runed"
+		],
+		"registryDependencies": [],
+		"meta": {
+			"categories": [
+				"text",
+				"number",
+				"counter",
+				"automatic",
+				"medium-motion"
+			]
+		},
+		"relativeUrl": "number-ticker.json"
+	},
+	{
+		"name": "typewriter",
+		"title": "Typewriter",
+		"type": "registry:block",
+		"author": "SikandarJODD",
+		"description": "Type, pause, and delete one or more text strings with an optional animated cursor.",
+		"dependencies": [
+			"motion-sv",
+			"runed"
+		],
+		"registryDependencies": [],
+		"meta": {
+			"categories": [
+				"text",
+				"typewriter",
+				"automatic",
+				"marketing",
+				"medium-motion"
+			]
+		},
+		"relativeUrl": "typewriter.json"
+	},
+	{
+		"name": "underline-animation",
+		"title": "Underline Animation",
+		"type": "registry:block",
+		"author": "SikandarJODD",
+		"description": "Add animated underlines to text with centered, incoming, and outgoing hover motion styles.",
+		"dependencies": [
+			"motion-sv",
+			"runed"
+		],
+		"registryDependencies": [],
+		"meta": {
+			"categories": [
+				"text",
+				"underline",
+				"hover",
+				"marketing",
+				"subtle"
+			]
+		},
+		"relativeUrl": "underline-animation.json"
+	},
+	{
+		"name": "variable-font-and-cursor",
+		"title": "Variable Font And Cursor",
+		"type": "registry:block",
+		"author": "SikandarJODD",
+		"description": "Map horizontal and vertical cursor position to two configurable variable-font axes.",
+		"dependencies": [
+			"motion-sv"
+		],
+		"registryDependencies": [],
+		"meta": {
+			"categories": [
+				"text",
+				"variable-font",
+				"cursor",
+				"interaction",
+				"medium-motion"
+			]
+		},
+		"relativeUrl": "variable-font-and-cursor.json"
+	},
+	{
+		"name": "variable-font-cursor-proximity",
+		"title": "Variable Font Cursor Proximity",
+		"type": "registry:block",
+		"author": "SikandarJODD",
+		"description": "Adjust each character's variable-font settings according to its distance from the cursor.",
+		"dependencies": [
+			"motion-sv",
+			"runed"
+		],
+		"registryDependencies": [],
+		"meta": {
+			"categories": [
+				"text",
+				"variable-font",
+				"cursor",
+				"proximity",
+				"interaction",
+				"high-motion"
+			]
+		},
+		"relativeUrl": "variable-font-cursor-proximity.json"
+	},
+	{
+		"name": "variable-font-hover-by-letter",
+		"title": "Variable Font Hover By Letter",
+		"type": "registry:block",
+		"author": "SikandarJODD",
+		"description": "Transition variable-font settings letter by letter in a configurable stagger order on hover.",
+		"dependencies": [
+			"motion-sv",
+			"runed"
+		],
+		"registryDependencies": [],
+		"meta": {
+			"categories": [
+				"text",
+				"variable-font",
+				"hover",
+				"stagger",
+				"medium-motion"
+			]
+		},
+		"relativeUrl": "variable-font-hover-by-letter.json"
+	},
+	{
+		"name": "variable-font-hover-by-random-letter",
+		"title": "Variable Font Hover By Random Letter",
+		"type": "registry:block",
+		"author": "SikandarJODD",
+		"description": "Transition variable-font settings across letters in a randomized order on hover.",
+		"dependencies": [
+			"motion-sv",
+			"runed"
+		],
+		"registryDependencies": [],
+		"meta": {
+			"categories": [
+				"text",
+				"variable-font",
+				"hover",
+				"randomized",
+				"medium-motion"
+			]
+		},
+		"relativeUrl": "variable-font-hover-by-random-letter.json"
 	}
 ]

@@ -17,7 +17,7 @@
 	const words = "Weekly goodies delivered straight to your inbox —".split(" ");
 </script>
 
-<div class="flex h-dvh w-dvw flex-col items-center justify-center bg-[#f5f5f5]">
+<div class="flex h-150 w-full flex-col items-center justify-center bg-[#f5f5f5]">
 	<motion.h2
 		class="p-12 text-xl text-[#0015ff] md:p-24"
 		initial="hidden"

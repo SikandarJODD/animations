@@ -9,6 +9,28 @@
 @import "shadcn-svelte/tailwind.css";
 @import "@fontsource-variable/inter";
 
+@font-face {
+	font-family: "Allo";
+	src: url("/fonts/webfonts/AlloVariable.woff2") format("woff2");
+	font-style: normal;
+	font-weight: 100 900;
+	font-display: swap;
+}
+
+@custom-variant dark (&:is(.dark *));
+
+@utility allo-sharp {
+	font-variation-settings: "ROND" 0;
+}
+
+@utility allo-friendly {
+	font-variation-settings: "ROND" 50;
+}
+
+@utility allo-round {
+	font-variation-settings: "ROND" 100;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 :root {
@@ -160,6 +182,7 @@
 	--font-mono: "Geist Mono Variable", monospace;
 	--font-figtree: "Figtree Variable", sans-serif;
 	--font-cursive: "Shantell Sans Variable", cursive;
+	--font-allo: "Allo", sans-serif;
 
 	/* Svelte Magic UI */
 	--animate-gradient: gradient 8s linear infinite;
@@ -182,6 +205,10 @@
 	--animate-grid: grid 15s linear infinite;
 	--animate-shiny-text: shiny-text var(--duration) infinite;
 	--animate-background-gradient: background-gradient;
+
+	/* Fancy Components */
+	--animate-circling: circling;
+
 	--radius-2xl: calc(var(--radius) * 1.8);
 	--radius-3xl: calc(var(--radius) * 2.2);
 	--radius-4xl: calc(var(--radius) * 2.6);
@@ -284,7 +311,16 @@
 		transform: translateY(calc(-100% - var(--gap)));
 	}
 }
-
+@keyframes circling {
+	0% {
+		transform: rotate(calc(var(--offset) * 1deg)) translate(calc(var(--radius) * 1px), 0)
+			rotate(calc(var(--offset) * -1deg));
+	}
+	100% {
+		transform: rotate(calc(360deg + (var(--offset) * 1deg)))
+			translate(calc(var(--radius) * 1px), 0) rotate(calc(-360deg + (var(--offset) * -1deg)));
+	}
+}
 @keyframes blink-cursor {
 	0%,
 	49% {

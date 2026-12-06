@@ -1,0 +1,47 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "circling-elements",
+	"title": "Circling Elements",
+	"type": "registry:block",
+	"author": "SikandarJODD",
+	"description": "Arrange snippets around a configurable radius and animate them in a continuous circular orbit.",
+	"dependencies": [
+		"motion-sv"
+	],
+	"meta": {
+		"categories": [
+			"layout",
+			"orbit",
+			"decoration",
+			"automatic",
+			"high-motion"
+		]
+	},
+	"css": {
+		"@keyframes circling": {
+			"0%": {
+				"transform": "rotate(calc(var(--offset) * 1deg)) translate(calc(var(--radius) * 1px), 0) rotate(calc(var(--offset) * -1deg))"
+			},
+			"100%": {
+				"transform": "rotate(calc(360deg + (var(--offset) * 1deg))) translate(calc(var(--radius) * 1px), 0) rotate(calc(-360deg + (var(--offset) * -1deg)))"
+			}
+		}
+	},
+	"cssVars": {
+		"theme": {
+			"animate-circling": "circling"
+		}
+	},
+	"files": [
+		{
+			"content": "<script lang=\"ts\">\n\timport { motion } from \"motion-sv\";\n\timport type { Snippet } from \"svelte\";\n\timport type { ClassValue, HTMLAttributes } from \"svelte/elements\";\n\n\timport { cn } from \"#lib/utils.js\";\n\n\texport interface CirclingElementsProps extends HTMLAttributes<HTMLDivElement> {\n\t\titems: Snippet[];\n\t\tradius?: number;\n\t\tduration?: number;\n\t\teasing?: string;\n\t\tdirection?: \"normal\" | \"reverse\";\n\t\tclass?: ClassValue;\n\t\tpauseOnHover?: boolean;\n\t}\n\n\tlet {\n\t\titems,\n\t\tradius = 100,\n\t\tduration = 10,\n\t\teasing = \"linear\",\n\t\tdirection = \"normal\",\n\t\tclass: className,\n\t\tpauseOnHover = false,\n\t\t...props\n\t}: CirclingElementsProps = $props();\n\n\t// Pass snippets in this array; its length automatically determines the spacing between items.\n\tlet itemCount = $derived(items.length);\n</script>\n\n<div class={cn(\"group/circling relative z-0\", className)} {...props}>\n\t{#each items as item, index}\n\t\t{@const offset = itemCount === 0 ? 0 : (index * 360) / itemCount}\n\t\t<motion.div\n\t\t\tstyle={{\n\t\t\t\t\"--radius\": String(radius),\n\t\t\t\t\"--offset\": String(offset),\n\t\t\t\tanimationName: \"circling\",\n\t\t\t\tanimationDuration: `${duration}s`,\n\t\t\t\tanimationTimingFunction: easing,\n\t\t\t\tanimationIterationCount: \"infinite\",\n\t\t\t\tanimationDirection: direction,\n\t\t\t}}\n\t\t\tclass={cn(\n\t\t\t\t\"animate-circling absolute -translate-x-1/2 -translate-y-1/2 transform-gpu\",\n\t\t\t\tpauseOnHover && \"group-hover/circling:![animation-play-state:paused]\"\n\t\t\t)}\n\t\t>\n\t\t\t{@render item()}\n\t\t</motion.div>\n\t{/each}\n</div>\n",
+			"type": "registry:component",
+			"target": "fancy/circling-elements/circling-elements.svelte"
+		},
+		{
+			"content": "export { default as CirclingElements } from \"./circling-elements.svelte\";\nexport type { CirclingElementsProps } from \"./circling-elements.svelte\";\n",
+			"type": "registry:file",
+			"target": "fancy/circling-elements/index.ts"
+		}
+	]
+}

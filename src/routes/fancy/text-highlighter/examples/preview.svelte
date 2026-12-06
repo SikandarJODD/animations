@@ -27,7 +27,7 @@
 	});
 </script>
 
-<div class="relative h-80 w-dvw rounded-xl bg-[#fefefe] p-0 md:h-150">
+<div class="relative h-80 w-full bg-[#fefefe] p-0 md:h-150">
 	<div
 		class="pointer-events-none absolute bottom-0 left-0 isolate h-64 w-full bg-gradient-to-t from-[#fefefe] from-10% via-[#fefefe]/50 via-50% to-transparent"
 	></div>

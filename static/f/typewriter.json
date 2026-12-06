@@ -1,0 +1,33 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "typewriter",
+	"title": "Typewriter",
+	"type": "registry:block",
+	"author": "SikandarJODD",
+	"description": "Type, pause, and delete one or more text strings with an optional animated cursor.",
+	"dependencies": [
+		"motion-sv",
+		"runed"
+	],
+	"meta": {
+		"categories": [
+			"text",
+			"typewriter",
+			"automatic",
+			"marketing",
+			"medium-motion"
+		]
+	},
+	"files": [
+		{
+			"content": "<script lang=\"ts\">\n\timport { motion, type Variants } from \"motion-sv\";\n\timport { watch } from \"runed\";\n\timport type { Snippet } from \"svelte\";\n\timport type { ClassValue, HTMLAttributes, SvelteHTMLElements } from \"svelte/elements\";\n\n\timport { cn } from \"#lib/utils.js\";\n\n\ttype ElementType = keyof SvelteHTMLElements;\n\ttype CursorContent = string | Snippet;\n\n\tinterface TypewriterProps extends HTMLAttributes<HTMLElement> {\n\t\t/** Text or array of texts to type out. */\n\t\ttext: string | string[];\n\t\t/** HTML tag to render the component as. */\n\t\tas?: ElementType;\n\t\t/** Speed of typing in milliseconds. */\n\t\tspeed?: number;\n\t\t/** Initial delay before typing starts in milliseconds. */\n\t\tinitialDelay?: number;\n\t\t/** Time to wait between typing and deleting in milliseconds. */\n\t\twaitTime?: number;\n\t\t/** Speed of deleting characters in milliseconds. */\n\t\tdeleteSpeed?: number;\n\t\t/** Whether to loop through the text array. */\n\t\tloop?: boolean;\n\t\tclass?: ClassValue;\n\t\t/** Whether to show the cursor. */\n\t\tshowCursor?: boolean;\n\t\t/** Whether to hide the cursor while typing or deleting. */\n\t\thideCursorOnType?: boolean;\n\t\t/** Character or snippet to render as the cursor. */\n\t\tcursorChar?: CursorContent;\n\t\t/** Motion variants used to animate the cursor. */\n\t\tcursorAnimationVariants?: Variants;\n\t\tcursorClassName?: ClassValue;\n\t}\n\n\tconst defaultCursorAnimationVariants = {\n\t\tinitial: { opacity: 0 },\n\t\tanimate: {\n\t\t\topacity: 1,\n\t\t\ttransition: {\n\t\t\t\tduration: 0.01,\n\t\t\t\trepeat: Infinity,\n\t\t\t\trepeatDelay: 0.4,\n\t\t\t\trepeatType: \"reverse\",\n\t\t\t},\n\t\t},\n\t} satisfies Variants;\n\n\tlet {\n\t\ttext,\n\t\tas = \"div\",\n\t\tspeed = 50,\n\t\tinitialDelay = 0,\n\t\twaitTime = 2000,\n\t\tdeleteSpeed = 30,\n\t\tloop = true,\n\t\tclass: className,\n\t\tshowCursor = true,\n\t\thideCursorOnType = false,\n\t\tcursorChar = \"|\",\n\t\tcursorAnimationVariants = defaultCursorAnimationVariants,\n\t\tcursorClassName = \"ml-1\",\n\t\t...props\n\t}: TypewriterProps = $props();\n\n\tlet displayText = $state(\"\");\n\tlet currentIndex = $state(0);\n\tlet isDeleting = $state(false);\n\tlet currentTextIndex = $state(0);\n\n\tlet texts = $derived(Array.isArray(text) ? text : [text]);\n\tlet currentText = $derived(texts[currentTextIndex] ?? \"\");\n\tlet cursorHidden = $derived(\n\t\thideCursorOnType && (currentIndex < currentText.length || isDeleting)\n\t);\n\n\twatch(\n\t\t[\n\t\t\t() => currentIndex,\n\t\t\t() => displayText,\n\t\t\t() => isDeleting,\n\t\t\t() => speed,\n\t\t\t() => deleteSpeed,\n\t\t\t() => waitTime,\n\t\t\t() => texts,\n\t\t\t() => currentTextIndex,\n\t\t\t() => loop,\n\t\t\t() => initialDelay,\n\t\t],\n\t\t() => {\n\t\t\tlet timeout: ReturnType<typeof setTimeout> | undefined;\n\t\t\tconst activeText = texts[currentTextIndex] ?? \"\";\n\n\t\t\tconst startTyping = () => {\n\t\t\t\tif (isDeleting) {\n\t\t\t\t\tif (displayText === \"\") {\n\t\t\t\t\t\tisDeleting = false;\n\n\t\t\t\t\t\tif (currentTextIndex === texts.length - 1 && !loop) {\n\t\t\t\t\t\t\treturn;\n\t\t\t\t\t\t}\n\n\t\t\t\t\t\tcurrentTextIndex = (currentTextIndex + 1) % texts.length;\n\t\t\t\t\t\tcurrentIndex = 0;\n\t\t\t\t\t\ttimeout = setTimeout(() => {}, waitTime);\n\t\t\t\t\t} else {\n\t\t\t\t\t\ttimeout = setTimeout(() => {\n\t\t\t\t\t\t\tdisplayText = displayText.slice(0, -1);\n\t\t\t\t\t\t}, deleteSpeed);\n\t\t\t\t\t}\n\n\t\t\t\t\treturn;\n\t\t\t\t}\n\n\t\t\t\tif (currentIndex < activeText.length) {\n\t\t\t\t\ttimeout = setTimeout(() => {\n\t\t\t\t\t\tdisplayText += activeText[currentIndex];\n\t\t\t\t\t\tcurrentIndex += 1;\n\t\t\t\t\t}, speed);\n\t\t\t\t} else if (texts.length > 1) {\n\t\t\t\t\ttimeout = setTimeout(() => {\n\t\t\t\t\t\tisDeleting = true;\n\t\t\t\t\t}, waitTime);\n\t\t\t\t}\n\t\t\t};\n\n\t\t\tif (currentIndex === 0 && !isDeleting && displayText === \"\") {\n\t\t\t\ttimeout = setTimeout(startTyping, initialDelay);\n\t\t\t} else {\n\t\t\t\tstartTyping();\n\t\t\t}\n\n\t\t\treturn () => {\n\t\t\t\tif (timeout !== undefined) {\n\t\t\t\t\tclearTimeout(timeout);\n\t\t\t\t}\n\t\t\t};\n\t\t}\n\t);\n</script>\n\n<svelte:element\n\tthis={as}\n\tclass={cn(\"inline whitespace-pre-wrap tracking-tight\", className)}\n\t{...props}\n>\n\t<span>{displayText}</span>\n\t{#if showCursor}\n\t\t<motion.span\n\t\t\tvariants={cursorAnimationVariants}\n\t\t\tclass={cn(cursorClassName, cursorHidden && \"hidden\")}\n\t\t\tinitial=\"initial\"\n\t\t\tanimate=\"animate\"\n\t\t>\n\t\t\t{#if typeof cursorChar === \"string\"}\n\t\t\t\t{cursorChar}\n\t\t\t{:else}\n\t\t\t\t{@render cursorChar()}\n\t\t\t{/if}\n\t\t</motion.span>\n\t{/if}\n</svelte:element>\n",
+			"type": "registry:component",
+			"target": "fancy/typewriter/typewriter.svelte"
+		},
+		{
+			"content": "import Typewriter from \"./typewriter.svelte\";\nexport { Typewriter };\n",
+			"type": "registry:file",
+			"target": "fancy/typewriter/index.ts"
+		}
+	]
+}

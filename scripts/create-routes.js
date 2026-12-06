@@ -423,7 +423,7 @@ function getRouteInfo(sourceRelativePath, routeSlug) {
 
 function renderPageSvelte(installPathPrefix) {
 	return `<script lang="ts">
-\timport ComponentDocPage from "#lib/components/docs/base/ComponentDocPage.svelte";
+\timport ComponentDocPage from "#lib/components/docs/base/component-doc-page.svelte";
 \timport { data } from "./data";
 </script>
 

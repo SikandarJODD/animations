@@ -8,14 +8,14 @@ Built with [motion-sv](https://github.com/hanielu/motion-svelte), Tailwind CSS a
 ## New Stuff
 
 - `21` New Spell UI animation components
-- `10` New Fancy Components
-- Now shipping `88` total components across both libraries
+- `19` New Fancy Components
+- Now shipping `125` total components across all three libraries
 
 ## What's Included
 
-1. `Svelte Magic UI` - `57` animation components
-2. `Svelte Spell UI` - `21` animation components
-3. `Svelte Fancy Components` - `10` Unique Animation Components
+1. `Svelte Magic UI` - `68` animation components
+2. `Svelte Spell UI` - `23` animation components
+3. `Svelte Fancy Components` - `34` unique animation components
 
 Browse the library:
 

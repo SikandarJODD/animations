@@ -29,6 +29,9 @@ importers:
       '@shikijs/themes':
         specifier: ^3.21.0
         version: 3.23.0
+      '@types/matter-js':
+        specifier: ^0.20.2
+        version: 0.20.2
       cn:
         specifier: ^0.5.2
         version: 0.5.2
@@ -44,6 +47,9 @@ importers:
       lenis:
         specifier: ^1.3.23
         version: 1.3.27(react@19.3.1)
+      matter-js:
+        specifier: ^0.20.0
+        version: 0.20.0
       mode-watcher:
         specifier: ^1.1.0
         version: 1.1.0(svelte@5.57.3)
@@ -59,6 +65,9 @@ importers:
       piri:
         specifier: ^1.3.2
         version: 1.3.2
+      poly-decomp:
+        specifier: ^0.3.0
+        version: 0.3.0
       qrcode:
         specifier: ^1.5.4
         version: 1.5.4
@@ -86,6 +95,9 @@ importers:
       svelte-toolbelt:
         specifier: ^0.13.0
         version: 0.13.0(@sveltejs/kit@3.1.1(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.3)(vite@8.3.6(jiti@2.7.0)))(svelte@5.57.3)(typescript@6.0.3)(vite@8.3.6(jiti@2.7.0)))(svelte@5.57.3)
+      svg-path-commander:
+        specifier: ^2.3.5
+        version: 2.3.5
     devDependencies:
       '@fontsource-variable/inter':
         specifier: ^5.3.0
@@ -517,11 +529,17 @@ packages:
     peerDependencies:
       vite: ^5.2.0 || ^6 || ^7 || ^8
 
+  '@thednp/dommatrix@3.1.4':
+    resolution: {integrity: sha512-vNI1uA4My/z4Z7btrPsQ9mEV/ZC1bzl2ZdXPIHZiY3U6fHREKDFdNA97Z9VE57dzavgG9FHQZ5EKkpLBbwGx7g==}
+
   '@types/estree@1.0.10':
     resolution: {integrity: sha512-lTyOMnOcmRBzdCv6/4zUZCrEhV0xrqQiUZBZtVcbmLHBXKLnN8q89v/wKRF/Q0HbwVsqbIG3o5HDoFl9sduM+g==}
 
   '@types/hast@3.0.5':
     resolution: {integrity: sha512-rp/ezSWaD1m44dPKICGhiskI13nVr7qTloFwDa/IYkhhf5nzwP+zIQcIJh3WIFSBOy/H1PzB40jPjMDksN4F+g==}
+
+  '@types/matter-js@0.20.2':
+    resolution: {integrity: sha512-3PPKy3QxvZ89h9+wdBV2488I1JLVs7DEpIkPvgO8JC1mUdiVSO37ZIvVctOTD7hIq8OAL2gJ3ugGSuUip6DhCw==}
 
   '@types/mdast@4.0.4':
     resolution: {integrity: sha512-kGaNbPh1k7AFzgpud/gMdvIm5xuECykRR+JnWKQno9TAXVa6WIVCGTPvYGekIDL4uwCZQSYbUxNBSb1aUo79oA==}
@@ -964,6 +982,9 @@ packages:
   magic-string@1.4.5:
     resolution: {integrity: sha512-oLLC2+YvQUfAa+vxoufE/yc1icb87M9iXIRqAoR/2EhE/8cb3SF/+Gi0c2By1B+5Vz2e2vQtUvHiu1+63Znh+w==}
 
+  matter-js@0.20.0:
+    resolution: {integrity: sha512-iC9fYR7zVT3HppNnsFsp9XOoQdQN2tUyfaKg4CHLH8bN+j6GT4Gw7IH2rP0tflAebrHFw730RR3DkVSZRX8hwA==}
+
   mdast-util-to-hast@13.2.1:
     resolution: {integrity: sha512-cctsq2wp5vTsLIcaymblUriiTcZd0CwWtCbLvrOzYCDZoWyMNV8sZ7krj09FSnsiJi3WVsHLM4k6Dq/yaPyCXA==}
 
@@ -1104,6 +1125,9 @@ packages:
   pngjs@5.0.0:
     resolution: {integrity: sha512-40QW5YalBNfQo5yRYmiw7Yz6TKKVr3h6970B2YE+3fQpsWcrbj1PzJgxeJ19DRQjhMbKPIuMY8rFaXc8moolVw==}
     engines: {node: '>=10.13.0'}
+
+  poly-decomp@0.3.0:
+    resolution: {integrity: sha512-hWeBxGzPYiybmI4548Fca7Up/0k1qS5+79cVHI9+H33dKya5YNb9hxl0ZnDaDgvrZSuYFBhkCK/HOnqN7gefkQ==}
 
   postcss@8.5.32:
     resolution: {integrity: sha512-LJlKCCAUFKOuZxipUdYw1NzIITEsPcgyOG9LkvRJvuKj/bRzbuRY0ARXvL0pWGpsZvn8jku+LMep2eU0seHp8g==}
@@ -1367,6 +1391,9 @@ packages:
   svelte@5.57.3:
     resolution: {integrity: sha512-5mAftM3SoDV9X0zdF386F9p2pv8iKOwi/KfBS1XnBAkVCKFzVOLHUoa8iGWAt4buoicLmyWVRpuuD5wplXOQsg==}
     engines: {node: '>=18'}
+
+  svg-path-commander@2.3.5:
+    resolution: {integrity: sha512-7m3Swcr3wAWX5lG6loUZFSb4k5NNdxAj5HhKpgtBV52A9YJZQBbi4TYxtob0sWFZ4wl6vZFladdjxUPzIOl5JA==}
 
   symbol-tree@3.2.4:
     resolution: {integrity: sha512-9QNk5KwDF+Bvz+PyObkmSYjI5ksVUYtjW7AU22r2NKcfLJcXp96hkDWU3+XndOsUb+AQ9QhfzfCT2O+CNWT5Tw==}
@@ -1887,11 +1914,15 @@ snapshots:
       tailwindcss: 4.3.5
       vite: 8.3.6(jiti@2.7.0)
 
+  '@thednp/dommatrix@3.1.4': {}
+
   '@types/estree@1.0.10': {}
 
   '@types/hast@3.0.5':
     dependencies:
       '@types/unist': 3.0.3
+
+  '@types/matter-js@0.20.2': {}
 
   '@types/mdast@4.0.4':
     dependencies:
@@ -2279,6 +2310,8 @@ snapshots:
     dependencies:
       '@jridgewell/sourcemap-codec': 1.6.0
 
+  matter-js@0.20.0: {}
+
   mdast-util-to-hast@13.2.1:
     dependencies:
       '@types/hast': 3.0.5
@@ -2406,6 +2439,8 @@ snapshots:
   piri@1.3.2: {}
 
   pngjs@5.0.0: {}
+
+  poly-decomp@0.3.0: {}
 
   postcss@8.5.32:
     dependencies:
@@ -2656,6 +2691,10 @@ snapshots:
       zimmerframe: 1.1.5
     transitivePeerDependencies:
       - '@typescript-eslint/types'
+
+  svg-path-commander@2.3.5:
+    dependencies:
+      '@thednp/dommatrix': 3.1.4
 
   symbol-tree@3.2.4: {}
 
