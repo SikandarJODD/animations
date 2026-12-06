@@ -372,6 +372,7 @@ function renderPropsSection(propsTables) {
 function buildMarkdown(componentId, componentData, examples, groupConfig) {
 	const previewBlocks = toCodeBlocks(componentData.previewCode);
 	const propsTables = componentData.props ?? [];
+	const usageBlocks = toCodeBlocks(componentData.usage?.code);
 	const usageText = buildUsageText(componentId, propsTables, groupConfig);
 	const installLines = getRegistryInstallLines(
 		componentId,
@@ -409,7 +410,12 @@ function buildMarkdown(componentId, componentData, examples, groupConfig) {
 		});
 	}
 
-	lines.push("## Usage", "", usageText, "");
+	lines.push(
+		"## Usage",
+		"",
+		usageBlocks.length > 0 ? renderCodeBlockGroup(usageBlocks) : usageText,
+		""
+	);
 
 	if (componentData.installBlock?.tailwind) {
 		lines.push(

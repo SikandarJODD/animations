@@ -312,8 +312,38 @@ Display images and autoplaying videos together in the same rotating carousel.
 
 ## Usage
 
-Import `BoxCarousel` from `#lib/components/fancy/box-carousel` and pass the props you need for your use case.
+```svelte
+<script lang="ts">
+	import { BoxCarousel, type CarouselItem } from "#lib/components/fancy/box-carousel/index.js";
+
+	const items: CarouselItem[] = [
+		{ id: "one", type: "image", src: "/images/one.jpg", alt: "First slide" },
+		{ id: "two", type: "image", src: "/images/two.jpg", alt: "Second slide" },
+	];
+</script>
+
+<BoxCarousel {items} width={480} height={320} enableDrag />
+```
 
 ## Props
 
-No documented props.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `CarouselItem[]` | `required` | Images or videos displayed by the carousel. |
+| `width` | `number` | `required` | Width of the carousel in pixels. |
+| `height` | `number` | `required` | Height of the carousel in pixels. |
+| `class` | `ClassValue` | `-` | Classes merged onto the carousel container. |
+| `debug` | `boolean` | `false` | Shows translucent, labelled faces instead of media. |
+| `perspective` | `number` | `600` | Perspective depth in pixels. |
+| `direction` | `"top" \| "bottom" \| "left" \| "right"` | `"left"` | Direction in which the carousel rotates to the next item. |
+| `transition` | `ValueAnimationTransition<number>` | `-` | Motion transition used for programmatic carousel rotations. |
+| `snapTransition` | `ValueAnimationTransition<number>` | `-` | Motion transition used to settle the carousel after dragging. |
+| `dragSpring` | `SpringConfig` | `-` | Spring settings applied while dragging the carousel. |
+| `autoPlay` | `boolean` | `false` | Advances through the carousel automatically. |
+| `autoPlayInterval` | `number` | `3000` | Time in milliseconds between automatic rotations. |
+| `onIndexChange` | `(index: number) => void` | `-` | Called after the active item index changes. |
+| `enableDrag` | `boolean` | `true` | Enables pointer and touch dragging. |
+| `dragSensitivity` | `number` | `0.5` | Multiplier applied to pointer movement while dragging. |
+| `onkeydown` | `(event: KeyboardEvent) => void` | `-` | Keyboard event handler forwarded from the carousel container. |
+| `onmousedown` | `(event: MouseEvent) => void` | `-` | Mouse-down handler called alongside the drag interaction. |
+| `ontouchstart` | `(event: TouchEvent) => void` | `-` | Touch-start handler called alongside the drag interaction. |
