@@ -21,7 +21,7 @@
 					<div class="text-center sm:mx-auto lg:mt-0 lg:mr-auto">
 						<div class="mt-0">
 							<a
-								href="/magic/docs/components/animated-background"
+								href="/fancy"
 								class="hover:bg-muted dark:hover:border-t-border bg-muted dark:bg-muted/60 group mx-auto flex w-fit max-w-full items-center gap-1.5 rounded-full border p-1 pl-2.5 backdrop-blur-xs transition-colors duration-300 sm:gap-2 sm:pl-3 dark:border-t-white/5 dark:shadow-zinc-950"
 							>
 								<span
@@ -47,7 +47,7 @@
 										></path>
 									</svg>
 									<span class="font-mono leading-snug text-balance">
-										New Animated Background Component!
+										19 New Fancy Components
 									</span>
 								</span>
 								<div
