@@ -9,6 +9,28 @@
 @import "shadcn-svelte/tailwind.css";
 @import "@fontsource-variable/inter";
 
+@font-face {
+	font-family: "Allo";
+	src: url("/fonts/webfonts/AlloVariable.woff2") format("woff2");
+	font-style: normal;
+	font-weight: 100 900;
+	font-display: swap;
+}
+
+@custom-variant dark (&:is(.dark *));
+
+@utility allo-sharp {
+	font-variation-settings: "ROND" 0;
+}
+
+@utility allo-friendly {
+	font-variation-settings: "ROND" 50;
+}
+
+@utility allo-round {
+	font-variation-settings: "ROND" 100;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 :root {
@@ -160,6 +182,7 @@
 	--font-mono: "Geist Mono Variable", monospace;
 	--font-figtree: "Figtree Variable", sans-serif;
 	--font-cursive: "Shantell Sans Variable", cursive;
+	--font-allo: "Allo", sans-serif;
 
 	/* Svelte Magic UI */
 	--animate-gradient: gradient 8s linear infinite;

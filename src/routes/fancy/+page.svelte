@@ -93,7 +93,10 @@
 	<section
 		class="mx-auto flex min-h-80 w-full max-w-7xl flex-col items-center justify-center px-4 py-14 text-center sm:px-6 lg:px-8"
 	>
-		<H1 id="overview" class="text-3xl leading-16 font-semibold sm:text-5xl md:text-6xl">
+		<H1
+			id="overview"
+			class="font-allo text-3xl leading-16 font-semibold sm:text-5xl md:text-6xl"
+		>
 			Svelte Fancy Components
 		</H1>
 		<Paragraph

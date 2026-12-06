@@ -2,6 +2,7 @@
 	import FancyShowcaseCard from "./fancy-showcase-card.svelte";
 	import AnimatedGradientPreview from "../../../../routes/fancy/animated-gradient-svg/examples/preview.svelte";
 	import BoxCarouselPreview from "../../../../routes/fancy/box-carousel/examples/preview.svelte";
+	import BreathingTextPreview from "../../../../routes/fancy/breathing-text/examples/preview.svelte";
 	import CirclingElementsPreview from "../../../../routes/fancy/circling-elements/examples/preview.svelte";
 	import CursorAttractorPreview from "../../../../routes/fancy/cursor-attractor-and-gravity/examples/preview.svelte";
 	import DragElementsPreview from "../../../../routes/fancy/drag-elements/examples/preview.svelte";
@@ -9,7 +10,10 @@
 	import GooeyFilterPreview from "../../../../routes/fancy/gooey-svg-filter/examples/preview.svelte";
 	import ImageTrailPreview from "../../../../routes/fancy/image-trail/examples/preview.svelte";
 	import Letter3DSwapPreview from "../../../../routes/fancy/letter-3d-swap/examples/preview.svelte";
+	import LetterSwapPreview from "../../../../routes/fancy/letter-swap/examples/preview.svelte";
+	import LetterSwapPingPongPreview from "../../../../routes/fancy/letter-swap-ping-pong/examples/preview.svelte";
 	import MediaBetweenTextPreview from "../../../../routes/fancy/media-between-text/examples/preview.svelte";
+	import NumberTickerPreview from "../../../../routes/fancy/number-ticker/examples/preview.svelte";
 	import ParallaxFloatingPreview from "../../../../routes/fancy/parallax-floating/examples/preview.svelte";
 	import PixelateFilterPreview from "../../../../routes/fancy/pixelate-svg-filter/examples/preview.svelte";
 	import PixelTrailPreview from "../../../../routes/fancy/pixel-trail/examples/preview.svelte";
@@ -250,5 +254,37 @@
 		class="mb-4 inline-block w-full break-inside-avoid align-top"
 	>
 		<UnderlineAnimationPreview />
+	</FancyShowcaseCard>
+
+	<FancyShowcaseCard
+		title="Number ticker"
+		href="/fancy/number-ticker"
+		class="mb-4 inline-block w-full break-inside-avoid align-top"
+	>
+		<NumberTickerPreview />
+	</FancyShowcaseCard>
+
+	<FancyShowcaseCard
+		title="Breathing text"
+		href="/fancy/breathing-text"
+		class="mb-4 inline-block w-full break-inside-avoid align-top"
+	>
+		<BreathingTextPreview />
+	</FancyShowcaseCard>
+
+	<FancyShowcaseCard
+		title="Letter swap"
+		href="/fancy/letter-swap"
+		class="mb-4 inline-block w-full break-inside-avoid align-top"
+	>
+		<LetterSwapPreview />
+	</FancyShowcaseCard>
+
+	<FancyShowcaseCard
+		title="Letter swap ping pong"
+		href="/fancy/letter-swap-ping-pong"
+		class="mb-4 inline-block w-full break-inside-avoid align-top"
+	>
+		<LetterSwapPingPongPreview />
 	</FancyShowcaseCard>
 </section>

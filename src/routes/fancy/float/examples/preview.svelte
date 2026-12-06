@@ -15,7 +15,7 @@
 		animate={{ opacity: 1, y: 0 }}
 		transition={{ duration: reducedMotion.current ? 0 : 0.25, delay: 0.5, ease: "easeOut" }}
 	>
-		<Float>
+		<Float amplitude={[5, 14, 10]} rotationRange={[3, 3, 2]}>
 			<a
 				href={album.link}
 				class="block size-32 overflow-hidden shadow-2xl motion-safe:transition-transform motion-safe:duration-200 motion-safe:hover:scale-105 sm:size-40 md:size-48"
