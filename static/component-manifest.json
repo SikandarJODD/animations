@@ -1826,6 +1826,278 @@
 				"marketing",
 				"high-motion"
 			]
+		},
+		{
+			"name": "box-carousel",
+			"title": "Box Carousel",
+			"description": "Display image and video items on a draggable 3D box carousel with autoplay and imperative controls.",
+			"documentationUrl": "https://sv-animations.vercel.app/fancy/box-carousel",
+			"registryUrl": "https://sv-animations.vercel.app/f/box-carousel.json",
+			"dependencies": [
+				"motion-sv",
+				"runed"
+			],
+			"categories": [
+				"media",
+				"carousel",
+				"3d",
+				"drag",
+				"marketing",
+				"high-motion"
+			]
+		},
+		{
+			"name": "breathing-text",
+			"title": "Breathing Text",
+			"description": "Animate variable-font settings across individual characters with a repeating staggered breathing effect.",
+			"documentationUrl": "https://sv-animations.vercel.app/fancy/breathing-text",
+			"registryUrl": "https://sv-animations.vercel.app/f/breathing-text.json",
+			"dependencies": [
+				"motion-sv",
+				"runed"
+			],
+			"categories": [
+				"text",
+				"variable-font",
+				"automatic",
+				"stagger",
+				"medium-motion"
+			]
+		},
+		{
+			"name": "circling-elements",
+			"title": "Circling Elements",
+			"description": "Arrange snippets around a configurable radius and animate them in a continuous circular orbit.",
+			"documentationUrl": "https://sv-animations.vercel.app/fancy/circling-elements",
+			"registryUrl": "https://sv-animations.vercel.app/f/circling-elements.json",
+			"dependencies": [
+				"motion-sv"
+			],
+			"categories": [
+				"layout",
+				"orbit",
+				"decoration",
+				"automatic",
+				"high-motion"
+			]
+		},
+		{
+			"name": "cursor-attractor-and-gravity",
+			"title": "Cursor Attractor And Gravity",
+			"description": "Simulate draggable DOM bodies with gravity, cursor forces, attractors, collisions, and custom SVG shapes.",
+			"documentationUrl": "https://sv-animations.vercel.app/fancy/cursor-attractor-and-gravity",
+			"registryUrl": "https://sv-animations.vercel.app/f/cursor-attractor-and-gravity.json",
+			"dependencies": [
+				"@types/matter-js",
+				"matter-js",
+				"motion-sv",
+				"poly-decomp",
+				"runed",
+				"svg-path-commander"
+			],
+			"categories": [
+				"cursor",
+				"physics",
+				"drag",
+				"interactive",
+				"high-motion"
+			]
+		},
+		{
+			"name": "drag-elements",
+			"title": "Drag Elements",
+			"description": "Render a collection of freely draggable elements with configurable constraints, momentum, and stacking order.",
+			"documentationUrl": "https://sv-animations.vercel.app/fancy/drag-elements",
+			"registryUrl": "https://sv-animations.vercel.app/f/drag-elements.json",
+			"dependencies": [
+				"motion-sv",
+				"runed"
+			],
+			"categories": [
+				"drag",
+				"interaction",
+				"layout",
+				"physics",
+				"high-motion"
+			]
+		},
+		{
+			"name": "float",
+			"title": "Float",
+			"description": "Apply continuous three-dimensional translation and rotation to content with configurable speed and range.",
+			"documentationUrl": "https://sv-animations.vercel.app/fancy/float",
+			"registryUrl": "https://sv-animations.vercel.app/f/float.json",
+			"dependencies": [
+				"motion-sv",
+				"runed"
+			],
+			"categories": [
+				"layout",
+				"3d",
+				"float",
+				"decoration",
+				"automatic",
+				"medium-motion"
+			]
+		},
+		{
+			"name": "gooey-svg-filter",
+			"title": "Gooey SVG Filter",
+			"description": "Define a reusable SVG filter that blends overlapping elements into a configurable gooey effect.",
+			"documentationUrl": "https://sv-animations.vercel.app/fancy/gooey-svg-filter",
+			"registryUrl": "https://sv-animations.vercel.app/f/gooey-svg-filter.json",
+			"dependencies": [],
+			"categories": [
+				"svg",
+				"filter",
+				"gooey",
+				"decoration",
+				"subtle"
+			]
+		},
+		{
+			"name": "image-trail",
+			"title": "Image Trail",
+			"description": "Reveal and animate a configurable sequence of image elements along pointer movement.",
+			"documentationUrl": "https://sv-animations.vercel.app/fancy/image-trail",
+			"registryUrl": "https://sv-animations.vercel.app/f/image-trail.json",
+			"dependencies": [
+				"motion-sv",
+				"runed"
+			],
+			"categories": [
+				"media",
+				"cursor",
+				"trail",
+				"interaction",
+				"high-motion"
+			]
+		},
+		{
+			"name": "number-ticker",
+			"title": "Number Ticker",
+			"description": "Animate a numeric value from a starting point to a target with configurable transitions and controls.",
+			"documentationUrl": "https://sv-animations.vercel.app/fancy/number-ticker",
+			"registryUrl": "https://sv-animations.vercel.app/f/number-ticker.json",
+			"dependencies": [
+				"motion-sv",
+				"runed"
+			],
+			"categories": [
+				"text",
+				"number",
+				"counter",
+				"automatic",
+				"medium-motion"
+			]
+		},
+		{
+			"name": "typewriter",
+			"title": "Typewriter",
+			"description": "Type, pause, and delete one or more text strings with an optional animated cursor.",
+			"documentationUrl": "https://sv-animations.vercel.app/fancy/typewriter",
+			"registryUrl": "https://sv-animations.vercel.app/f/typewriter.json",
+			"dependencies": [
+				"motion-sv",
+				"runed"
+			],
+			"categories": [
+				"text",
+				"typewriter",
+				"automatic",
+				"marketing",
+				"medium-motion"
+			]
+		},
+		{
+			"name": "underline-animation",
+			"title": "Underline Animation",
+			"description": "Add animated underlines to text with centered, incoming, and outgoing hover motion styles.",
+			"documentationUrl": "https://sv-animations.vercel.app/fancy/underline-animation",
+			"registryUrl": "https://sv-animations.vercel.app/f/underline-animation.json",
+			"dependencies": [
+				"motion-sv",
+				"runed"
+			],
+			"categories": [
+				"text",
+				"underline",
+				"hover",
+				"marketing",
+				"subtle"
+			]
+		},
+		{
+			"name": "variable-font-and-cursor",
+			"title": "Variable Font And Cursor",
+			"description": "Map horizontal and vertical cursor position to two configurable variable-font axes.",
+			"documentationUrl": "https://sv-animations.vercel.app/fancy/variable-font-and-cursor",
+			"registryUrl": "https://sv-animations.vercel.app/f/variable-font-and-cursor.json",
+			"dependencies": [
+				"motion-sv"
+			],
+			"categories": [
+				"text",
+				"variable-font",
+				"cursor",
+				"interaction",
+				"medium-motion"
+			]
+		},
+		{
+			"name": "variable-font-cursor-proximity",
+			"title": "Variable Font Cursor Proximity",
+			"description": "Adjust each character's variable-font settings according to its distance from the cursor.",
+			"documentationUrl": "https://sv-animations.vercel.app/fancy/variable-font-cursor-proximity",
+			"registryUrl": "https://sv-animations.vercel.app/f/variable-font-cursor-proximity.json",
+			"dependencies": [
+				"motion-sv",
+				"runed"
+			],
+			"categories": [
+				"text",
+				"variable-font",
+				"cursor",
+				"proximity",
+				"interaction",
+				"high-motion"
+			]
+		},
+		{
+			"name": "variable-font-hover-by-letter",
+			"title": "Variable Font Hover By Letter",
+			"description": "Transition variable-font settings letter by letter in a configurable stagger order on hover.",
+			"documentationUrl": "https://sv-animations.vercel.app/fancy/variable-font-hover-by-letter",
+			"registryUrl": "https://sv-animations.vercel.app/f/variable-font-hover-by-letter.json",
+			"dependencies": [
+				"motion-sv",
+				"runed"
+			],
+			"categories": [
+				"text",
+				"variable-font",
+				"hover",
+				"stagger",
+				"medium-motion"
+			]
+		},
+		{
+			"name": "variable-font-hover-by-random-letter",
+			"title": "Variable Font Hover By Random Letter",
+			"description": "Transition variable-font settings across letters in a randomized order on hover.",
+			"documentationUrl": "https://sv-animations.vercel.app/fancy/variable-font-hover-by-random-letter",
+			"registryUrl": "https://sv-animations.vercel.app/f/variable-font-hover-by-random-letter.json",
+			"dependencies": [
+				"motion-sv",
+				"runed"
+			],
+			"categories": [
+				"text",
+				"variable-font",
+				"hover",
+				"randomized",
+				"medium-motion"
+			]
 		}
 	]
 }
