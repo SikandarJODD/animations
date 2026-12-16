@@ -47,6 +47,7 @@
 		"hover:bg-muted dark:data-active:bg-muted h-8 flex-none cursor-pointer rounded-full border-none bg-transparent px-3 text-sm shadow-none! transition-none data-active:bg-neutral-200/60";
 
 	let activeTab = $state("cli");
+	let registryUrl = $derived(new URL(installUrl, seo_config.url).href);
 	let docsUrl = $derived(
 		new URL(`${page.url.pathname.replace(/\/$/, "")}/llms.txt`, seo_config.url).href
 	);
@@ -84,7 +85,7 @@ Summarize its features, installation, and basic usage.`);
 		</Tabs.List>
 
 		<Tabs.Content value="cli" class="mt-0">
-			<PMCommand command="execute" args={["shadcn-svelte@latest", "add", installUrl]} />
+			<PMCommand command="execute" args={["shadcn-svelte@latest", "add", registryUrl]} />
 		</Tabs.Content>
 
 		<Tabs.Content value="manual" class="mt-2" data-toc-ignore="true">
