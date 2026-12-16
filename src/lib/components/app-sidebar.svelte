@@ -86,11 +86,13 @@
 							<Sidebar.MenuItem>
 								<Sidebar.MenuButton
 									isActive={page.url.pathname === item.url}
-									class="scroll-mt-10 scroll-mb-40"
+									class="h-auto min-h-8 scroll-mt-10 scroll-mb-40 py-1.5"
 								>
 									{#snippet child({ props })}
 										<a href={item.url} {...props}>
-											{item.title}
+											<span class="min-w-0 flex-1 whitespace-normal!"
+												>{item.title}</span
+											>
 											{#if item.badge}
 												<Badge
 													variant="secondary"
@@ -101,7 +103,7 @@
 															" border-yellow-500/30 bg-yellow-500/20 text-[10px] text-yellow-600 dark:bg-yellow-500/20 dark:text-yellow-400",
 														item.badge === "Updated" &&
 															"border-cyan-500/30 bg-cyan-500/20  text-[10px] text-cyan-600 dark:bg-cyan-500/15 dark:text-cyan-400",
-														"ml-auto px-1.5 py-0 text-[10px]",
+														"ml-auto shrink-0 px-1.5 py-0 text-[10px]",
 													]}
 												>
 													{item.badge}

@@ -5,7 +5,15 @@
 	import ArrowRight from "@lucide/svelte/icons/arrow-right";
 	import GridPattern from "../magic/grid-pattern/grid-pattern.svelte";
 	import Badge from "../spell/badge/badge.svelte";
+
+	let viewportWidth = $state<number>();
+	let viewportHeight = $state<number>();
+	let viewportProps = $derived(
+		viewportWidth && viewportHeight ? `viewport=${viewportWidth}x${viewportHeight}` : undefined
+	);
 </script>
+
+<svelte:window bind:innerWidth={viewportWidth} bind:innerHeight={viewportHeight} />
 
 <div>
 	<main class="min-h-[calc(100dvh-9rem)] overflow-hidden">
@@ -186,6 +194,8 @@
 						>
 							<Button
 								href="/magic"
+								data-s-event="Hero Magic UI"
+								data-s-event-props={viewportProps}
 								size="lg"
 								class="rounded-full bg-fuchsia-500 px-5 text-base text-fuchsia-50 transition-none duration-0 hover:bg-fuchsia-600 dark:bg-fuchsia-400 dark:text-fuchsia-950 dark:hover:bg-fuchsia-500"
 							>
@@ -193,6 +203,8 @@
 							</Button>
 							<Button
 								href="/spell"
+								data-s-event="Hero Spell UI"
+								data-s-event-props={viewportProps}
 								size="lg"
 								class="rounded-full bg-amber-500 px-5 text-base text-amber-100  transition-all transition-none duration-300 hover:bg-amber-500/90 dark:bg-amber-500 dark:text-amber-800 dark:hover:bg-amber-500/90"
 							>
@@ -200,6 +212,8 @@
 							</Button>
 							<Button
 								href="/fancy"
+								data-s-event="Hero Fancy Components"
+								data-s-event-props={viewportProps}
 								size="lg"
 								class="relative rounded-full bg-emerald-400 pr-5 pl-4 text-base text-emerald-50 transition-none duration-0 hover:bg-emerald-500 dark:bg-emerald-500 dark:text-emerald-900 dark:hover:bg-emerald-600"
 							>
