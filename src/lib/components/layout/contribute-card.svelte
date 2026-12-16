@@ -11,10 +11,10 @@
 	<h2 class="text-xs font-medium">Contribute</h2>
 
 	<nav class="mt-3">
-		<ul class="space-y-1.5">
+		<ul class="space-y-1.5 text-xs">
 			<li>
 				<a
-					class="text-muted-foreground hover:text-foreground inline-flex items-center gap-2.5 text-xs transition-colors"
+					class="text-muted-foreground hover:text-foreground inline-flex items-center gap-2.5 transition-colors"
 					href={`${githubBase}/issues/new?template=bug_report.md`}
 					target="_blank"
 					rel="noreferrer"
@@ -25,7 +25,7 @@
 			</li>
 			<li>
 				<a
-					class="text-muted-foreground hover:text-foreground inline-flex items-center gap-2.5 text-xs transition-colors"
+					class="text-muted-foreground hover:text-foreground inline-flex items-center gap-2.5 transition-colors"
 					href={`${githubBase}/issues/new?template=feature_request.md`}
 					target="_blank"
 					rel="noreferrer"
@@ -36,7 +36,7 @@
 			</li>
 			<li>
 				<a
-					class="text-muted-foreground hover:text-foreground inline-flex items-center gap-2.5 text-xs transition-colors"
+					class="text-muted-foreground hover:text-foreground inline-flex items-center gap-2.5 transition-colors"
 					href="https://x.com/Sikandar_Bhide"
 					target="_blank"
 					rel="noreferrer"
