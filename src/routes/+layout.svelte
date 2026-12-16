@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { page } from "$app/state";
 	import "./layout.css";
 	import favicon from "#lib/assets/favicon.svg";
 	import { Header } from "#lib/components/main/header/index.js";
@@ -22,6 +23,8 @@
 <ModeWatcher defaultMode="system" />
 
 <main class="w-full">
-	<Header />
+	{#if page.url.pathname !== "/demo"}
+		<Header />
+	{/if}
 	{@render children()}
 </main>
