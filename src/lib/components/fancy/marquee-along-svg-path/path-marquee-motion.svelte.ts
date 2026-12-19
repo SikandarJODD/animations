@@ -30,7 +30,7 @@ export interface PathMarqueeMotionOptions {
 
 const FRAME_MS = 1000 / 60;
 const DRAG_THRESHOLD = 4;
-const RELEASE_TIMEOUT = 80;
+const DRAG_DECAY_WHILE_HELD = 0.9;
 
 export function wrapProgress(progress: number) {
 	return ((progress % 100) + 100) % 100;
@@ -39,9 +39,9 @@ export function wrapProgress(progress: number) {
 /*
  *  Hover --------> speed spring ---+
  *  Scroll -------> speed and sign -+--> shared offset (0-100%)
- *  Drag release -> fading velocity-+             |
+ *  Drag ---------> fading velocity-+             |
  *                                                v
- *  Active drag ---------------------------> move the items
+ *                                          move the items
  */
 export function createPathMarqueeMotion(
 	getRoot: () => HTMLElement | undefined,
@@ -127,7 +127,10 @@ export function createPathMarqueeMotion(
 
 	// Advance by elapsed time so high-refresh screens run at the same speed.
 	function advance({ delta }: FrameData) {
-		if (dragging) return;
+		if (dragging) {
+			applyDragMomentum(delta, DRAG_DECAY_WHILE_HELD);
+			return;
+		}
 
 		const options = getOptions();
 		const velocity = scrollSpring.get();
@@ -138,11 +141,14 @@ export function createPathMarqueeMotion(
 		const boost = options.useScrollVelocity ? 1 + Math.abs(velocity) / 200 : 1;
 		const automatic =
 			(direction * options.baseVelocity * hoverSpring.get() * boost * delta) / 1000;
+		const decay = Math.max(0, Math.min(options.dragVelocityDecay, 1));
+		applyDragMomentum(delta, decay, automatic);
+	}
+
+	function applyDragMomentum(delta: number, decay: number, automatic = 0) {
 		moveBy(automatic + momentum * delta);
-		if (momentum) {
-			const decay = Math.max(0, Math.min(options.dragVelocityDecay, 1));
-			momentum = Math.abs(momentum) > 0.001 ? momentum * decay ** (delta / FRAME_MS) : 0;
-		}
+		momentum *= decay ** (delta / FRAME_MS);
+		if (Math.abs(momentum) < 0.001) momentum = 0;
 	}
 
 	function startDrag(event: PointerEvent & { currentTarget: HTMLElement }) {
@@ -171,24 +177,20 @@ export function createPathMarqueeMotion(
 
 		const options = getOptions();
 		const distance = dx * options.dragSensitivity;
-		momentum = distance / Math.max(event.timeStamp - pointer.time, 1);
+		if (dx) momentum = distance / Math.max(event.timeStamp - pointer.time, 1);
 		pointer.x = event.clientX;
 		pointer.time = event.timeStamp;
 
 		if (options.dragAwareDirection && distance) direction = Math.sign(distance);
-		moveBy(distance);
+		if (!canAnimate()) moveBy(distance);
 	}
 
 	function endDrag(event?: PointerEvent) {
 		if (!pointer || (event && event.pointerId !== pointer.id)) return;
 		if (event?.type === "pointerleave" && dragging) return;
 
-		const { id, target, time } = pointer;
-		const shouldGlide =
-			event?.type === "pointerup" &&
-			dragging &&
-			canAnimate() &&
-			event.timeStamp - time < RELEASE_TIMEOUT;
+		const { id, target } = pointer;
+		const shouldGlide = event?.type === "pointerup" && dragging && canAnimate();
 
 		pointer = undefined;
 		dragging = false;
