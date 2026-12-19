@@ -323,6 +323,30 @@
 		"relativeUrl": "text-along-path.json"
 	},
 	{
+		"name": "marquee-along-svg-path",
+		"title": "Marquee Along SVG Path",
+		"type": "registry:block",
+		"author": "SikandarJODD",
+		"description": "A component that scrolls html elements along an SVG path.",
+		"dependencies": [
+			"motion-sv",
+			"runed",
+			"svg-path-commander"
+		],
+		"registryDependencies": [],
+		"meta": {
+			"categories": [
+				"media",
+				"svg",
+				"path",
+				"scroll",
+				"drag",
+				"high-motion"
+			]
+		},
+		"relativeUrl": "marquee-along-svg-path.json"
+	},
+	{
 		"name": "text-highlighter",
 		"title": "Text Highlighter",
 		"type": "registry:block",
