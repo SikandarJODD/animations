@@ -1,5 +1,6 @@
 <script lang="ts">
 	import * as Frame from "#lib/components/ui/frame/index.js";
+	import shield from "./coreload-shield.svg";
 </script>
 
 <a
@@ -22,12 +23,47 @@
 				</svg>
 				<span>Sponsored by <strong class="font-semibold">coreload</strong></span>
 			</span>
-			<span class="mt-2 block text-sm leading-snug font-medium"
-				>2× faster CI. Up to 14× cheaper than GitHub.</span
-			>
+			<span class="mt-2 block text-sm leading-snug font-medium">
+				2× faster CI. Up to 14× cheaper than <span class="block">GitHub.</span>
+			</span>
+			<span class="absolute right-1 bottom-1">
+				<span
+					class="security-label flex h-5 items-center gap-1 rounded-full bg-[#e4f4e9] pl-2 text-[11px] leading-none text-[#235b42] transition-[clip-path] duration-180 ease-out motion-reduce:transition-none dark:bg-[#202f27] dark:text-[#a9d9bc]"
+				>
+					<span>SOC 2 Type 1</span>
+					<span
+						class="grid size-5 shrink-0 place-items-center rounded-full border border-[#b6dbc7] dark:border-[#365444]"
+						aria-hidden="true"
+					>
+						<span
+							style:mask-image={`url("${shield}")`}
+							class="size-3 bg-current mask-contain mask-no-repeat"
+						></span>
+					</span>
+				</span>
+			</span>
 		</Frame.Panel>
-		<Frame.Footer class="px-3 py-2 text-xs leading-snug text-[#a83d18] dark:text-[#ff7f4d]">
-			#1 Linux x64 speed on RunnersBench
+		<Frame.Footer class="px-3 py-2">
+			<span
+				class="block text-xs leading-snug font-semibold text-[#a83d18] dark:text-[#ff7f4d]"
+			>
+				#1 on RunnersBench
+			</span>
+			<span class="mt-1 block text-xs leading-snug text-[#75432f] dark:text-[#b4b4be]">
+				Linux x64 · fastest &amp; lowest pay-as-you-go cost
+			</span>
 		</Frame.Footer>
 	</Frame.Root>
 </a>
+
+<style>
+	.security-label {
+		clip-path: inset(0 round 999px);
+	}
+
+	@media (hover: hover) {
+		a:not(:hover, :focus-visible) .security-label {
+			clip-path: inset(0 0 0 calc(100% - 1.25rem) round 999px);
+		}
+	}
+</style>
