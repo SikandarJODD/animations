@@ -1,30 +1,36 @@
 <script lang="ts">
 	import GlyphMatrix from "#lib/components/magic/glyph-matrix/glyph-matrix.svelte";
+	import { github_repo } from "#lib/config/repo.js";
 	import { mode } from "mode-watcher";
+	import { MediaQuery } from "svelte/reactivity";
+
+	const isDesktop = new MediaQuery("(min-width: 1250px)");
 </script>
 
 <a
-	href="https://github.com/SikandarJODD/animations"
+	href={github_repo.url}
 	target="_blank"
 	rel="noreferrer"
-	class="border-border bg-muted/50 dark:bg-muted/40 relative flex min-h-10 w-full items-center overflow-hidden rounded-lg border px-3 dark:border-transparent"
+	class="border-border bg-muted/50 dark:bg-muted/40 relative hidden min-h-10 w-full items-center overflow-hidden rounded-lg border px-3 min-[1250px]:flex dark:border-transparent"
 >
-	<div
-		aria-hidden="true"
-		class="pointer-events-none absolute inset-0 mask-[linear-gradient(to_right,transparent_30%,black)] opacity-85"
-	>
-		<GlyphMatrix
-			pattern="rain"
-			hover={false}
-			glyphs="01"
-			cellSize={9}
-			mutationRate={0.015}
-			interval={160}
-			fadeBottom={0}
-			boost={0.9}
-			color={mode.current === "dark" ? "oklch(0.765 0.177 163.223)" : "oklch(0.64 0 0)"}
-		/>
-	</div>
+	{#if isDesktop.current}
+		<div
+			aria-hidden="true"
+			class="pointer-events-none absolute inset-0 mask-[linear-gradient(to_right,transparent_30%,black)] opacity-85"
+		>
+			<GlyphMatrix
+				pattern="rain"
+				hover={false}
+				glyphs="01"
+				cellSize={9}
+				mutationRate={0.015}
+				interval={160}
+				fadeBottom={0}
+				boost={0.9}
+				color={mode.current === "dark" ? "oklch(0.765 0.177 163.223)" : "oklch(0.64 0 0)"}
+			/>
+		</div>
+	{/if}
 	<span class="relative flex items-center gap-2 text-sm font-medium">
 		<svg
 			xmlns="http://www.w3.org/2000/svg"
