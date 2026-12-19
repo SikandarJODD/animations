@@ -28,11 +28,11 @@
 			</span>
 			<span class="absolute right-1 bottom-1">
 				<span
-					class="security-label flex h-5 items-center gap-1 rounded-full bg-[#e4f4e9] pl-2 text-[11px] leading-none text-[#235b42] transition-[clip-path] duration-180 ease-out motion-reduce:transition-none dark:bg-[#202f27] dark:text-[#a9d9bc]"
+					class="security-label flex h-5 items-center gap-1 rounded-full bg-[#dff5e9] pl-2 text-[11px] leading-none text-[#17563f] dark:bg-[#202f27] dark:text-[#a9d9bc]"
 				>
 					<span>SOC 2 Type 1</span>
 					<span
-						class="grid size-5 shrink-0 place-items-center rounded-full border border-[#b6dbc7] dark:border-[#365444]"
+						class="grid size-5 shrink-0 place-items-center rounded-full border border-[#80c7a4] bg-[#c7eed9] text-[#08704d] dark:border-[#365444] dark:bg-transparent dark:text-inherit"
 						aria-hidden="true"
 					>
 						<span
@@ -61,9 +61,23 @@
 		clip-path: inset(0 round 999px);
 	}
 
-	@media (hover: hover) {
+	@media (hover: hover) and (pointer: fine) {
 		a:not(:hover, :focus-visible) .security-label {
 			clip-path: inset(0 0 0 calc(100% - 1.25rem) round 999px);
+		}
+	}
+
+	@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+		.security-label {
+			transition: clip-path 125ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+		}
+
+		a:hover .security-label {
+			transition: clip-path 170ms cubic-bezier(0.23, 1, 0.32, 1);
+		}
+
+		a:focus-visible .security-label {
+			transition: none;
 		}
 	}
 </style>
