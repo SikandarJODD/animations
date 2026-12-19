@@ -1,5 +1,6 @@
 <script lang="ts">
 	import * as NavigationMenu from "#lib/components/ui/navigation-menu/index.js";
+	import { Badge } from "#lib/components/spell/badge/index.js";
 	import { ArrowUpRightIcon, PackageIcon } from "@lucide/svelte";
 	import LinkItem from "./link-item.svelte";
 	import { navs, projectItems, withUtm } from "./nav-links";
@@ -60,6 +61,11 @@
 										class="flex items-center gap-1.5 text-sm leading-none font-medium"
 									>
 										<span class="truncate">{project.title}</span>
+										{#if project.badge}
+											<Badge variant={project.badgeVariant} size="sm" class="shrink-0">
+												{project.badge}
+											</Badge>
+										{/if}
 										{#if project.accent === "amber"}
 											<PackageIcon
 												aria-label="Library"

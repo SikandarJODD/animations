@@ -18,8 +18,8 @@
 </script>
 
 <Frame.Root class="w-full rounded-xl p-0.5">
-	<Frame.Header class="flex-row items-center justify-between gap-2 py-0 pr-1 pl-4">
-		<div class="flex min-w-0 items-center gap-1.5">
+	<Frame.Header class="flex-row items-center justify-between gap-2 py-0 pr-1 pl-2">
+		<div class="flex min-w-0 items-center gap-1">
 			{#if code.lang === "svelte"}
 				<Svelte />
 			{:else if code.lang === "typescript"}
@@ -33,7 +33,7 @@
 			{:else}
 				<Svelte />
 			{/if}
-			<Frame.Title class="text-primary truncate font-mono text-xs font-medium">
+			<Frame.Title class="text-primary truncate font-mono text-xs font-normal">
 				{code.filename}
 			</Frame.Title>
 		</div>

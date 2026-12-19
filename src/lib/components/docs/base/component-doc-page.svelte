@@ -1,5 +1,5 @@
 <script lang="ts" module>
-	import type { Component } from "svelte";
+	import type { Component, Snippet } from "svelte";
 	import type { SEO } from "#lib/types/seo.js";
 	import type { Example } from "#lib/types/examples.js";
 	import type { PropsTable, UsageCode } from "#lib/types/structure.js";
@@ -19,6 +19,7 @@
 		installFolderStructure?: string;
 		installTailwindCode?: CodeBlock;
 		usage?: UsageCode;
+		usageGuide?: Snippet;
 		examples?: Example[];
 		additionalExamples?: Example[];
 		propsTables?: PropsTable[];
@@ -62,6 +63,7 @@
 		installFolderStructure,
 		installTailwindCode,
 		usage,
+		usageGuide,
 		examples = [],
 		additionalExamples = [],
 		propsTables = [],
@@ -178,7 +180,7 @@
 			<H2 id="usage">Usage</H2>
 			<div class="mt-4 space-y-4">
 				{#if Array.isArray(usage.code)}
-					{#each usage.code as codeBlock}
+					{#each usage.code as codeBlock (codeBlock)}
 						<Code.Snippet code={codeBlock} />
 					{/each}
 				{:else}
@@ -187,6 +189,8 @@
 			</div>
 		</section>
 	{/if}
+
+	{@render usageGuide?.()}
 
 	{#if examples.length > 0}
 		<section>

@@ -1,4 +1,6 @@
 import type { Component } from "svelte";
+import December19_26 from "./content/december-19-26.svelte";
+import December6_26 from "./content/december-6-26.svelte";
 import November13_26 from "./content/november-13-26.svelte";
 import August23_26 from "./content/August23-26.svelte";
 import June15_26 from "./content/June15-26.svelte";
@@ -14,6 +16,14 @@ export type ChangelogEntry = {
 };
 
 export const changelogEntries: ChangelogEntry[] = [
+	{
+		id: "2026-12-19",
+		component: December19_26,
+	},
+	{
+		id: "2026-12-06",
+		component: December6_26,
+	},
 	{
 		id: "2026-11-13",
 		component: November13_26,

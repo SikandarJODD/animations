@@ -374,6 +374,8 @@ function buildMarkdown(componentId, componentData, examples, groupConfig) {
 	const propsTables = componentData.props ?? [];
 	const usageBlocks = toCodeBlocks(componentData.usage?.code);
 	const usageText = buildUsageText(componentId, propsTables, groupConfig);
+	const guide = componentData.guide ?? [];
+	const usageLines = [usageBlocks.length > 0 ? renderCodeBlockGroup(usageBlocks) : usageText, ""];
 	const installLines = getRegistryInstallLines(
 		componentId,
 		groupConfig,
@@ -394,9 +396,23 @@ function buildMarkdown(componentId, componentData, examples, groupConfig) {
 		"",
 		renderCodeBlockGroup(previewBlocks),
 		"",
-		"## Examples",
-		"",
 	];
+
+	if (guide.length > 0) {
+		lines.push("## Usage", "");
+		if (usageBlocks.length > 0) lines.push(...usageLines);
+		for (const [index, section] of guide.entries()) {
+			lines.push(`### ${index + 1}. ${section.title}`, "");
+			for (const paragraph of section.paragraphs) {
+				lines.push(paragraph, "");
+			}
+			if (section.code) {
+				lines.push(renderCodeFence(section.code), "");
+			}
+		}
+	}
+
+	lines.push("## Examples", "");
 
 	if (examples.length === 0) {
 		lines.push("No examples documented.", "");
@@ -410,12 +426,7 @@ function buildMarkdown(componentId, componentData, examples, groupConfig) {
 		});
 	}
 
-	lines.push(
-		"## Usage",
-		"",
-		usageBlocks.length > 0 ? renderCodeBlockGroup(usageBlocks) : usageText,
-		""
-	);
+	if (guide.length === 0) lines.push("## Usage", "", ...usageLines);
 
 	if (componentData.installBlock?.tailwind) {
 		lines.push(

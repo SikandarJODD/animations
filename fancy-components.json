@@ -396,6 +396,43 @@
 			"dependencies": ["motion-sv"]
 		},
 		{
+			"name": "marquee-along-svg-path",
+			"type": "registry:block",
+			"title": "Marquee Along SVG Path",
+			"author": "SikandarJODD",
+			"description": "A component that scrolls html elements along an SVG path.",
+			"meta": { "categories": ["media", "svg", "path", "scroll", "drag", "high-motion"] },
+			"files": [
+				{
+					"path": "./src/lib/components/fancy/marquee-along-svg-path/marquee-along-svg-path.svelte",
+					"type": "registry:component",
+					"target": "fancy/marquee-along-svg-path/marquee-along-svg-path.svelte"
+				},
+				{
+					"path": "./src/lib/components/fancy/marquee-along-svg-path/path-marquee-item.svelte",
+					"type": "registry:component",
+					"target": "fancy/marquee-along-svg-path/path-marquee-item.svelte"
+				},
+				{
+					"path": "./src/lib/components/fancy/marquee-along-svg-path/path-marquee-layout.ts",
+					"type": "registry:file",
+					"target": "fancy/marquee-along-svg-path/path-marquee-layout.ts"
+				},
+				{
+					"path": "./src/lib/components/fancy/marquee-along-svg-path/path-marquee-motion.svelte.ts",
+					"type": "registry:file",
+					"target": "fancy/marquee-along-svg-path/path-marquee-motion.svelte.ts"
+				},
+				{
+					"path": "./src/lib/components/fancy/marquee-along-svg-path/index.ts",
+					"type": "registry:file",
+					"target": "fancy/marquee-along-svg-path/index.ts"
+				}
+			],
+			"registryDependencies": [],
+			"dependencies": ["motion-sv", "runed", "svg-path-commander"]
+		},
+		{
 			"name": "text-highlighter",
 			"type": "registry:block",
 			"title": "Text Highlighter",

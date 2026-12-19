@@ -26,4 +26,6 @@ export type ProjectItemType = {
 	github: string;
 	slug: string;
 	accent?: "amber";
+	badge?: string;
+	badgeVariant?: BadgeVariant;
 };

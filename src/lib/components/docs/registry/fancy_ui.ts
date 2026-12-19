@@ -76,6 +76,14 @@ export const fancyUIComponents: FancyComponent[] = [
 		desc: "Render animated text that loops or tracks scroll progress along any SVG path.",
 	},
 	{
+		id: "marquee-along-svg-path",
+		name: "Marquee Along SVG Path",
+		href: "/fancy/marquee-along-svg-path",
+		category: "Components",
+		desc: "A component that scrolls html elements along an SVG path.",
+		badge: "New",
+	},
+	{
 		id: "text-highlighter",
 		name: "Text Highlighter",
 		href: "/fancy/text-highlighter",

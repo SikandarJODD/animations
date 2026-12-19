@@ -40,6 +40,16 @@ const navs: NavType[] = [
 
 const projectItems: ProjectItemType[] = [
 	{
+		title: "Svelte Form Builder",
+		description:
+			"Drag and drop fields. Get shadcn-svelte form code with remote functions or Superforms.",
+		url: "https://forms.bhide.dev",
+		github: "https://github.com/SikandarJODD/form-builder",
+		slug: "svelte-form-builder",
+		badge: "New",
+		badgeVariant: "emerald",
+	},
+	{
 		title: "Svelte Chan Components",
 		description:
 			"Includes Slide to Unlock, GitHub Contributions, Timescale, Status Button, and more.",
