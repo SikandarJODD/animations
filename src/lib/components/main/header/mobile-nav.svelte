@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { Button } from "#lib/components/ui/button/index.js";
+	import { Badge } from "#lib/components/spell/badge/index.js";
 	import * as Accordion from "#lib/components/ui/accordion/index.js";
 	import { LightSwitch } from "#lib/components/ui/light-switch/index.js";
 	import { Portal, PortalBackdrop } from "#lib/components/ui/portal/index.js";
@@ -108,13 +109,18 @@
 							<div class="flex flex-col pl-4">
 								{#each projectItems as project (project.url)}
 									<a
-										class="text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-ring rounded-md px-3 py-1.5 text-sm transition-colors focus-visible:ring-2 focus-visible:outline-none"
+										class="text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-ring flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm transition-colors focus-visible:ring-2 focus-visible:outline-none"
 										href={withUtm(project.url, `mobile-navbar-${project.slug}`)}
 										target="_blank"
 										rel="noopener noreferrer"
 										onclick={() => (open = false)}
 									>
-										{project.title}
+										<span>{project.title}</span>
+										{#if project.badge}
+											<Badge variant={project.badgeVariant} size="sm" class="shrink-0">
+												{project.badge}
+											</Badge>
+										{/if}
 									</a>
 								{/each}
 							</div>
