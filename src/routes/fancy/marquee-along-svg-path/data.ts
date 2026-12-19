@@ -6,12 +6,17 @@ import PathMarqueeMotionSvelteTsRaw from "#lib/components/fancy/marquee-along-sv
 import type { SEO } from "#lib/types/seo.js";
 import type { ComponentDoc, ComponentMeta, InstallComponentDocs } from "#lib/types/structure.js";
 import { FANCY_OG_IMAGES, FANCY_TITLE_TEMPLATE } from "../seo.js";
-import ClosedLoop from "./examples/closed-loop.svelte";
-import ClosedLoopRaw from "./examples/closed-loop.svelte?raw";
+import ChangeSpeed from "./examples/change-speed.svelte";
+import ChangeSpeedRaw from "./examples/change-speed.svelte?raw";
+import MorphThePath from "./examples/morph-the-path.svelte";
+import MorphThePathRaw from "./examples/morph-the-path.svelte?raw";
 import Preview from "./examples/preview.svelte";
 import PreviewCodeRaw from "./examples/preview.svelte?raw";
-import ScrollSpeed from "./examples/scroll-speed.svelte";
-import ScrollSpeedRaw from "./examples/scroll-speed.svelte?raw";
+import ScaleImages from "./examples/scale-images.svelte";
+import ScaleImagesRaw from "./examples/scale-images.svelte?raw";
+import ShowPath from "./examples/show-path.svelte";
+import ShowPathRaw from "./examples/show-path.svelte?raw";
+import { guide, originalDocsUrl } from "./guide";
 
 export const meta: ComponentMeta = {
 	id: "marquee-along-svg-path",
@@ -71,43 +76,73 @@ export const data: ComponentDoc = {
 	...meta,
 	seo,
 	preview: Preview,
-	previewClass: "p-0",
+	previewClass: "h-80 min-h-0 p-0 sm:h-112",
 	previewCode: {
 		filename: "preview.svelte",
 		filecode: PreviewCodeRaw,
 		lang: "svelte",
 		hideLines: true,
+		highlight: [[30, 31]],
 	},
 	installBlock,
-	usage: {
-		code: {
-			filename: "usage.svelte",
-			lang: "svelte",
-			filecode: `<script lang="ts">
-	import { MarqueeAlongSvgPath } from "#lib/components/fancy/marquee-along-svg-path/index.js";
-
-	const items = ["Svelte", "Motion", "SVG"];
-	const path = "M20 70 Q160 10 300 70";
-</script>
-
-<MarqueeAlongSvgPath {items} {path} viewBox="0 0 320 100" height={120} repeat={1}>
-	{#snippet children(item)}
-		<span>{item}</span>
-	{/snippet}
-</MarqueeAlongSvgPath>`,
-		},
-	},
+	originalDocsUrl,
+	guide,
 	examples: [
 		{
-			name: "Closed loop",
-			preview: ClosedLoop,
-			code: { filename: "closed-loop.svelte", filecode: ClosedLoopRaw, lang: "svelte" },
+			name: "Show the path",
+			description: "Turn on Show path to see the line the shapes follow.",
+			preview: ShowPath,
+			previewClass: "p-0",
+			showRetry: false,
+			code: {
+				filename: "show-path.svelte",
+				filecode: ShowPathRaw,
+				lang: "svelte",
+				hideLines: true,
+				highlight: [39, 60],
+			},
 		},
 		{
-			name: "Scroll speed",
-			description: "Scroll the page to change the speed and direction.",
-			preview: ScrollSpeed,
-			code: { filename: "scroll-speed.svelte", filecode: ScrollSpeedRaw, lang: "svelte" },
+			name: "Change the speed",
+			description: "Move the slider to change the speed. Zero pauses the shapes.",
+			preview: ChangeSpeed,
+			previewClass: "p-0",
+			showRetry: false,
+			code: {
+				filename: "change-speed.svelte",
+				filecode: ChangeSpeedRaw,
+				lang: "svelte",
+				hideLines: true,
+				highlight: [39, 64],
+			},
+		},
+		{
+			name: "Scale the shapes",
+			description: "Turn on Scale shapes to shrink the pieces while the path stays in place.",
+			preview: ScaleImages,
+			previewClass: "p-0",
+			showRetry: false,
+			code: {
+				filename: "scale-images.svelte",
+				filecode: ScaleImagesRaw,
+				lang: "svelte",
+				hideLines: true,
+				highlight: [40, 61],
+			},
+		},
+		{
+			name: "Morph the path",
+			description: "Pick a path and watch the shapes follow it as the curve changes.",
+			preview: MorphThePath,
+			previewClass: "p-0",
+			showRetry: false,
+			code: {
+				filename: "morph-the-path.svelte",
+				filecode: MorphThePathRaw,
+				lang: "svelte",
+				hideLines: true,
+				highlight: [74, 79, 94],
+			},
 		},
 	],
 	props: [

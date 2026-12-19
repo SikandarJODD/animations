@@ -21,7 +21,7 @@
 	];
 </script>
 
-<div class="h-64 w-full overflow-hidden bg-zinc-50 sm:h-80 dark:bg-zinc-950">
+<div class="h-full min-h-64 w-full overflow-hidden bg-zinc-50 dark:bg-zinc-950">
 	<MarqueeAlongSvgPath
 		items={imageIds}
 		{path}

@@ -45,6 +45,12 @@ export type UsageCode = {
 	code: CodeBlock | CodeBlock[];
 };
 
+export type ComponentGuideSection = {
+	title: string;
+	paragraphs: string[];
+	code?: CodeBlock;
+};
+
 export type ComponentDoc = ComponentMeta & {
 	preview?: Component;
 	previewCode?: CodeBlock | CodeBlock[];
@@ -52,6 +58,7 @@ export type ComponentDoc = ComponentMeta & {
 	originalDocsUrl?: string;
 	view?: View;
 	usage?: UsageCode;
+	guide?: ComponentGuideSection[];
 	installBlock?: InstallComponentDocs;
 	examples?: Example[];
 	additionalExamples?: Example[];
