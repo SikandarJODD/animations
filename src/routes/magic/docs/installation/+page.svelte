@@ -110,6 +110,7 @@
 						"add",
 						"https://sv-animations.vercel.app/r/morphing-text.json",
 					]}
+					installComponent="morphing-text"
 					class="my-4"
 				/>
 			</Step>

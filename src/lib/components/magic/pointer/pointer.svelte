@@ -33,7 +33,7 @@
 				const handleMouseMove = (e: MouseEvent) => {
 					// console.log("Mouse move event:", e);
 					// console.log("Mouse coordinates:", e.clientX, e.clientY);
-					console.log(x, y);
+					// console.log(x, y);
 					x.set(e.clientX);
 					y.set(e.clientY);
 					isActive = true;

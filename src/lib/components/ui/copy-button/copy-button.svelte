@@ -5,6 +5,7 @@
 	import CheckIcon from "@lucide/svelte/icons/check";
 	import CopyIcon from "@lucide/svelte/icons/copy";
 	import XIcon from "@lucide/svelte/icons/x";
+	import { event } from "onedollarstats";
 	import { scale } from "svelte/transition";
 	import type { CopyButtonProps } from "./types";
 
@@ -16,6 +17,7 @@
 		variant = "ghost",
 		size = "icon",
 		onCopy,
+		copySuccessEvent,
 		title,
 		class: className,
 		tabindex = -1,
@@ -37,14 +39,16 @@
 	bind:ref
 	{variant}
 	{size}
-	data-s-event={title}
+	data-s-event={copySuccessEvent ? undefined : title}
 	{tabindex}
 	class={cn("flex items-center gap-2", className)}
 	type="button"
 	name="copy"
 	onclick={async () => {
+		const successEvent = copySuccessEvent;
 		const status = await clipboard.copy(text);
 
+		if (status === "success" && successEvent) void event(successEvent);
 		onCopy?.(status);
 	}}
 >

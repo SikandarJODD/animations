@@ -10,6 +10,7 @@
 	import { cmdOrCtrl } from "#lib/hooks/is-mac.js";
 	import { UseClipboard } from "#lib/hooks/use-clipboard.svelte.js";
 	import { cn } from "#lib/utils.js";
+	import { event } from "onedollarstats";
 	import { slide } from "svelte/transition";
 	import {
 		fancyUIComponents,
@@ -42,7 +43,7 @@
 		}
 
 		e.preventDefault();
-		if (!e.repeat) copyInstallCommand();
+		if (!e.repeat) void copyInstallCommand();
 	}
 
 	type SearchDoc = {
@@ -102,7 +103,7 @@
 		).flatMap(([prefix, suffix, components]) =>
 			components.map(
 				({ id, href }) =>
-					[id + suffix, { href, registryPath: `/${prefix}/${id}.json` }] as const
+					[id + suffix, { id, href, registryPath: `/${prefix}/${id}.json` }] as const
 			)
 		)
 	);
@@ -115,10 +116,15 @@
 	);
 	const copyStatus = $derived(copiedCommand === installCommand ? clipboard.status : undefined);
 
-	function copyInstallCommand() {
-		if (!installCommand) return;
-		copiedCommand = installCommand;
-		void clipboard.copy(installCommand);
+	async function copyInstallCommand() {
+		const componentId = selectedComponent?.id;
+		const command = installCommand;
+		if (!componentId || !command) return;
+
+		copiedCommand = command;
+		if ((await clipboard.copy(command)) === "success") {
+			void event(`install: ${componentId}`);
+		}
 	}
 
 	function handleFooterKeydown(e: KeyboardEvent) {

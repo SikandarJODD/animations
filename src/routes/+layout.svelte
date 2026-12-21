@@ -4,9 +4,14 @@
 	import favicon from "#lib/assets/favicon.svg";
 	import { Header } from "#lib/components/main/header/index.js";
 	import { ModeWatcher, toggleMode } from "mode-watcher";
+	import { configure } from "onedollarstats";
 	import { activeElement, PressedKeys } from "runed";
+	import { onMount } from "svelte";
 
 	let { children } = $props();
+
+	onMount(() => configure());
+
 	let keys = new PressedKeys();
 	keys.onKeys(["d"], () => {
 		if (

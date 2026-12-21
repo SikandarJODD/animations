@@ -52,11 +52,11 @@
 		new URL(`${page.url.pathname.replace(/\/$/, "")}/llms.txt`, seo_config.url).href
 	);
 	let componentUrl = $derived(new URL(page.url.pathname, seo_config.url).href);
+	let componentId = $derived(
+		(new URL(registryUrl).pathname.split("/").pop() ?? "").replace(/\.json$/, "")
+	);
 	let componentName = $derived(
-		(new URL(registryUrl).pathname.split("/").pop() ?? "")
-			.replace(/\.json$/, "")
-			.replaceAll("-", " ")
-			.replace(/\b\w/g, (letter) => letter.toUpperCase())
+		componentId.replaceAll("-", " ").replace(/\b\w/g, (letter) => letter.toUpperCase())
 	);
 	let aiPrompt = $derived(`Install ${componentName} using the shadcn-svelte CLI.
 
@@ -93,7 +93,11 @@ Summarize its features, installation, and basic usage.`);
 		</Tabs.List>
 
 		<Tabs.Content value="cli" class="mt-0">
-			<PMCommand command="execute" args={["shadcn-svelte@latest", "add", registryUrl]} />
+			<PMCommand
+				command="execute"
+				args={["shadcn-svelte@latest", "add", registryUrl]}
+				installComponent={componentId}
+			/>
 		</Tabs.Content>
 
 		<Tabs.Content value="manual" class="mt-2" data-toc-ignore="true">
