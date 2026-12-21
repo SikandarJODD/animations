@@ -10,7 +10,13 @@
 
 	let { children } = $props();
 
-	onMount(() => configure());
+	onMount(() => {
+		configure({
+			hostname: "https://sv-animations.vercel.app",
+			autocollect: true,
+			// devmode: true,
+		});
+	});
 
 	let keys = new PressedKeys();
 	keys.onKeys(["d"], () => {

@@ -131,7 +131,7 @@
 
 <svelte:window onkeydown={handleArrowNavigation} />
 
-<div class={["flex items-center gap-2", className].filter(Boolean).join(" ")}>
+<div class={["flex items-center gap-1", className].filter(Boolean).join(" ")}>
 	<ButtonGroup.Root>
 		<CopyMarkdown {llmsTxtUrl} />
 		<ButtonGroup.Separator />
