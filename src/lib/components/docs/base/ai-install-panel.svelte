@@ -6,6 +6,9 @@
 	import * as Code from "#lib/components/ui/code/index.js";
 	import { ChatGPT, Claude, Codex } from "#lib/components/icons/index.js";
 	import { providers } from "#lib/components/ui/open-in-chat/index.js";
+	import { TextMorph } from "torph/svelte";
+	import { ripple } from "torph/plugins/ripple";
+	import CopyCheck from "#lib/components/icons/copy-check.svelte";
 
 	let { prompt, openPrompt }: { prompt: string; openPrompt: string } = $props();
 
@@ -34,12 +37,11 @@
 	<div class="flex flex-wrap gap-2">
 		<Button class="rounded-full px-3.5 shadow-none" variant="outline" onclick={copyPrompt}>
 			{#if copied}
-				<Check />
-				Copied
+				<CopyCheck class="text-emerald-500" />
 			{:else}
-				<Copy />
-				Copy Prompt
+				<Copy class="text-muted-foreground" />
 			{/if}
+			<TextMorph plugins={[ripple()]} text={copied ? "Copied!" : "Copy prompt"} />
 		</Button>
 
 		<Button class="rounded-full shadow-none" variant="outline" href={codexUrl}>

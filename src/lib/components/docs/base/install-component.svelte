@@ -52,13 +52,21 @@
 		new URL(`${page.url.pathname.replace(/\/$/, "")}/llms.txt`, seo_config.url).href
 	);
 	let componentUrl = $derived(new URL(page.url.pathname, seo_config.url).href);
-	let aiPrompt = $derived(`Install and integrate the Svelte component documented below.
-${docsUrl}
+	let componentName = $derived(
+		(new URL(registryUrl).pathname.split("/").pop() ?? "")
+			.replace(/\.json$/, "")
+			.replaceAll("-", " ")
+			.replace(/\b\w/g, (letter) => letter.toUpperCase())
+	);
+	let aiPrompt = $derived(`Install ${componentName} using the shadcn-svelte CLI.
 
-Follow the guide's installation and usage instructions.
-Match the project's existing structure, imports, and styles.
-Keep changes scoped to the component and verify it works.
-Reply with a short bullet list of completed changes.`);
+pnpm dlx shadcn-svelte@latest add ${registryUrl}
+
+Use the project's package manager to run the equivalent command. Keep the registry URL as shown.
+
+Use the installed component where requested. Follow the project's import and styling conventions, verify it renders, and summarize the changes in a few bullets.
+
+For usage examples and more details, see ${docsUrl}`);
 	let aiOpenPrompt = $derived(`Review this Svelte component:
 ${componentUrl}
 

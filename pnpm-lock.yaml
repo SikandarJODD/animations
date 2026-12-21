@@ -153,6 +153,9 @@ importers:
       tailwindcss:
         specifier: ^4.3.5
         version: 4.3.5
+      torph:
+        specifier: ^0.2.0
+        version: 0.2.0(react@19.3.1)(svelte@5.57.3)
       tw-animate-css:
         specifier: ^1.4.0
         version: 1.4.0
@@ -1438,6 +1441,23 @@ packages:
   tldts@6.1.86:
     resolution: {integrity: sha512-WMi/OQ2axVTf/ykqCQgXiIct+mSQDFdH2fkwhPwgEwvJ1kSzZRiinb0zF2Xb8u4+OqPChmyI6MEu4EezNJz+FQ==}
     hasBin: true
+
+  torph@0.2.0:
+    resolution: {integrity: sha512-SrSo3Af8U2RlrO9JXxWyYqGIDQshBTtRH6oeLI33HvUW24fNkEI5vnGvVPDkY2nJtL7noSA7P9G+n4mXrr18lQ==}
+    peerDependencies:
+      react: '>=18'
+      react-dom: '>=18'
+      svelte: '>=5'
+      vue: '>=3'
+    peerDependenciesMeta:
+      react:
+        optional: true
+      react-dom:
+        optional: true
+      svelte:
+        optional: true
+      vue:
+        optional: true
 
   totalist@3.0.1:
     resolution: {integrity: sha512-sf4i37nQ2LBx4m3wB74y+ubopq6W/dIzXg0FDGjsYnZHVa1Da8FH853wlL2gtUhg+xJXjfk3kUZS3BRoQeoQBQ==}
@@ -2731,6 +2751,11 @@ snapshots:
   tldts@6.1.86:
     dependencies:
       tldts-core: 6.1.86
+
+  torph@0.2.0(react@19.3.1)(svelte@5.57.3):
+    optionalDependencies:
+      react: 19.3.1
+      svelte: 5.57.3
 
   totalist@3.0.1: {}
 

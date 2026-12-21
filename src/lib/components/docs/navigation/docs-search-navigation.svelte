@@ -19,8 +19,8 @@
 		type SpellComponent,
 	} from "../registry";
 
-	let open = $state(true);
-	let selectedValue = $state("animated-list");
+	let open = $state(false);
+	let selectedValue = $state("");
 	let copiedCommand = $state("");
 	const clipboard = new UseClipboard({ delay: 1500 });
 
