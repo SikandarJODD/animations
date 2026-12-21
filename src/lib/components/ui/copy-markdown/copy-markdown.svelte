@@ -1,4 +1,5 @@
 <script lang="ts">
+	import CopyCheck from "#lib/components/icons/copy-check.svelte";
 	import { Button, type ButtonSize } from "#lib/components/ui/button/index.js";
 	import { Check, Copy } from "@lucide/svelte";
 	import { toast } from "svelte-sonner";
@@ -41,7 +42,7 @@
 	{size}
 >
 	{#if copied}
-		<Check class="size-3.5" />
+		<CopyCheck class="size-3.5 text-emerald-500" />
 	{:else}
 		<Copy class="size-3.5" />
 	{/if}

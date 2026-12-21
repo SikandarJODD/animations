@@ -18,6 +18,11 @@
 	}: Props = $props();
 </script>
 
-<DropdownMenu.Content {align} {preventScroll} class={cn("w-[240px]", className)} {...restProps}>
+<DropdownMenu.Content
+	{align}
+	{preventScroll}
+	class={cn("w-[240px] border shadow-none", className)}
+	{...restProps}
+>
 	{@render children?.()}
 </DropdownMenu.Content>

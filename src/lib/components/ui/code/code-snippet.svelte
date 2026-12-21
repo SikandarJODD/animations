@@ -5,8 +5,13 @@
 	import HighlightedCode from "./highlighted-code.svelte";
 	import CodeBlockOverflow from "./code-block-overflow.svelte";
 	import type { CodeBlock as CodeBlockData } from "./types.js";
+	import { cn } from "#lib/utils.js";
 
-	let { code }: { code: CodeBlockData } = $props();
+	let {
+		code,
+		wrap = false,
+		contentClass,
+	}: { code: CodeBlockData; wrap?: boolean; contentClass?: string } = $props();
 </script>
 
 <div class="w-full">
@@ -26,6 +31,8 @@
 						lang={code.lang}
 						highlight={code.highlight}
 						hideLines
+						{wrap}
+						class={contentClass}
 					/>
 				</Root>
 			</CodeBlockOverflow>
@@ -46,7 +53,8 @@
 					lang={code.lang}
 					highlight={code.highlight}
 					hideLines
-					class="bg-background"
+					{wrap}
+					class={cn("bg-background", contentClass)}
 				/>
 			</Root>
 		{/if}

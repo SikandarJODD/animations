@@ -9,6 +9,7 @@ export type CopyButtonPropsWithoutHTML = Pick<ButtonPropsWithoutHTML, "size" | "
 	icon?: Snippet<[]>;
 	animationDuration?: number;
 	onCopy?: (status: UseClipboard["status"]) => void;
+	copySuccessEvent?: string;
 	title?: string;
 	children?: Snippet;
 };
