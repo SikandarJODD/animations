@@ -73,6 +73,8 @@
 	</div>
 
 	<Code.Snippet
+		wrap
+		contentClass="no-scrollbar pr-14"
 		code={{
 			filename: "AI prompt",
 			filecode: prompt,

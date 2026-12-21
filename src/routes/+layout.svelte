@@ -12,6 +12,7 @@
 
 	onMount(() => {
 		configure({
+			collectorUrl: "https://collector.onedollarstats.com/events",
 			hostname: "https://sv-animations.vercel.app",
 			autocollect: true,
 			// devmode: true,
