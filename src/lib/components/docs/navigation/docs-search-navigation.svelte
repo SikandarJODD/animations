@@ -1,10 +1,16 @@
 <script lang="ts">
+	import { MiddleTruncation } from "#lib/components/chan/middle-truncation/index.js";
+	import BrokenCircle from "#lib/components/icons/broken-circle.svelte";
+	import CopyCheck from "#lib/components/icons/copy-check.svelte";
 	import Badge from "#lib/components/spell/badge/badge.svelte";
 	import Button from "#lib/components/ui/button/button.svelte";
 	import * as Command from "#lib/components/ui/command/index.js";
 	import * as Kbd from "#lib/components/ui/kbd/index.js";
+	import { seo_config } from "#lib/config/seo.js";
 	import { cmdOrCtrl } from "#lib/hooks/is-mac.js";
+	import { UseClipboard } from "#lib/hooks/use-clipboard.svelte.js";
 	import { cn } from "#lib/utils.js";
+	import { slide } from "svelte/transition";
 	import {
 		fancyUIComponents,
 		magicUISidebarGroups,
@@ -13,13 +19,30 @@
 		type SpellComponent,
 	} from "../registry";
 
-	let open = $state(false);
+	let open = $state(true);
+	let selectedValue = $state("animated-list");
+	let copiedCommand = $state("");
+	const clipboard = new UseClipboard({ delay: 1500 });
 
 	function handleKeydown(e: KeyboardEvent) {
 		if (e.key === "k" && (e.metaKey || e.ctrlKey)) {
 			e.preventDefault();
 			open = !open;
 		}
+
+		if (!open || !installCommand || e.key !== "c" || !(e.metaKey || e.ctrlKey)) return;
+
+		const target = e.target;
+		if (
+			((target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) &&
+				target.selectionStart !== target.selectionEnd) ||
+			window.getSelection()?.toString()
+		) {
+			return;
+		}
+
+		e.preventDefault();
+		if (!e.repeat) copyInstallCommand();
 	}
 
 	type SearchDoc = {
@@ -68,6 +91,40 @@
 	const fancyComponents: FancyComponent[] = fancyUIComponents.filter(
 		(component) => component.category !== "Overview" && component.id !== "introduction"
 	);
+
+	const installTargets = new Map(
+		(
+			[
+				["r", "", magicUISidebarGroups.flatMap((group) => group.items)],
+				["s", "spell", spellComponents],
+				["f", "fancy", fancyComponents],
+			] as const
+		).flatMap(([prefix, suffix, components]) =>
+			components.map(
+				({ id, href }) =>
+					[id + suffix, { href, registryPath: `/${prefix}/${id}.json` }] as const
+			)
+		)
+	);
+
+	const selectedComponent = $derived(installTargets.get(selectedValue));
+	const installCommand = $derived(
+		selectedComponent
+			? `pnpm dlx shadcn-svelte@latest add ${new URL(selectedComponent.registryPath, seo_config.url).href}`
+			: ""
+	);
+	const copyStatus = $derived(copiedCommand === installCommand ? clipboard.status : undefined);
+
+	function copyInstallCommand() {
+		if (!installCommand) return;
+		copiedCommand = installCommand;
+		void clipboard.copy(installCommand);
+	}
+
+	function handleFooterKeydown(e: KeyboardEvent) {
+		// Keep Enter on a focused footer control from activating the selected result.
+		if (e.key === "Enter") e.stopPropagation();
+	}
 
 	import { MediaQuery } from "svelte/reactivity";
 
@@ -130,9 +187,11 @@
 	</Button>
 </div>
 
-<Command.Dialog bind:open class="-translate-y-30">
-	<Command.Input placeholder="Search components, documentation..." />
-	<Command.List>
+<Command.Dialog bind:open bind:value={selectedValue} class="-translate-y-30">
+	<div class="px-1 pt-1">
+		<Command.Input placeholder="Search components, documentation..." />
+	</div>
+	<Command.List class="px-1 pt-1">
 		<Command.Empty>No results found.</Command.Empty>
 		<Command.Group heading="Documentation">
 			{#each docs as doc (doc.id)}
@@ -180,26 +239,7 @@
 						onclick={() => (open = false)}
 						href={component.href}
 					>
-						<svg
-							xmlns="http://www.w3.org/2000/svg"
-							width="16"
-							height="16"
-							viewBox="0 0 24 24"
-							fill="none"
-							role="img"
-							color="currentColor"
-						>
-							<circle opacity="0.2" cx="12" cy="12" r="10" fill="currentColor"
-							></circle>
-							<circle
-								cx="12"
-								cy="12"
-								r="10"
-								stroke="currentColor"
-								stroke-width="1.5"
-								stroke-linejoin="round"
-							></circle>
-						</svg>
+						<BrokenCircle />
 						{component.name}
 					</Command.LinkItem>
 				{/each}
@@ -214,26 +254,7 @@
 					class="justify-between gap-3"
 				>
 					<span class="flex items-center gap-2">
-						<svg
-							xmlns="http://www.w3.org/2000/svg"
-							width="16"
-							height="16"
-							viewBox="0 0 24 24"
-							fill="none"
-							role="img"
-							color="currentColor"
-						>
-							<circle opacity="0.2" cx="12" cy="12" r="10" fill="currentColor"
-							></circle>
-							<circle
-								cx="12"
-								cy="12"
-								r="10"
-								stroke="currentColor"
-								stroke-width="1.5"
-								stroke-linejoin="round"
-							></circle>
-						</svg>
+						<BrokenCircle />
 						<span>{component.name}</span>
 					</span>
 					<Badge variant="secondary" class="rounded-full">Spell</Badge>
@@ -249,38 +270,58 @@
 					class="justify-between gap-3"
 				>
 					<span class="flex items-center gap-2">
-						<svg
-							xmlns="http://www.w3.org/2000/svg"
-							width="16"
-							height="16"
-							viewBox="0 0 24 24"
-							fill="none"
-							role="img"
-							color="currentColor"
-						>
-							<circle opacity="0.2" cx="12" cy="12" r="10" fill="currentColor"
-							></circle>
-							<!-- <path
-								d="M8.5 12.5L11 15L16 9"
-								stroke="currentColor"
-								stroke-width="1.5"
-								stroke-linecap="round"
-								stroke-linejoin="round"
-							></path> -->
-							<circle
-								cx="12"
-								cy="12"
-								r="10"
-								stroke="currentColor"
-								stroke-width="1.5"
-								stroke-linejoin="round"
-							></circle>
-						</svg>
+						<BrokenCircle />
 						<span>{component.name}</span>
 					</span>
-					<!-- <Badge variant="orange" class="rounded-full">Fancy</Badge> -->
 				</Command.LinkItem>
 			{/each}
 		</Command.Group>
 	</Command.List>
+	{#if selectedComponent}
+		<div
+			class="bg-muted/30 text-muted-foreground flex items-center gap-2 rounded-b-lg border-t px-3 pt-2 pb-2 text-xs"
+		>
+			<a
+				href={selectedComponent.href}
+				onclick={() => (open = false)}
+				onkeydown={handleFooterKeydown}
+				class="hover:text-foreground flex shrink-0 items-center gap-1.5 rounded-sm"
+			>
+				<Kbd.Root aria-hidden="true">↵</Kbd.Root>
+				Go to page
+			</a>
+			<button
+				type="button"
+				onclick={copyInstallCommand}
+				onkeydown={handleFooterKeydown}
+				aria-label="Copy installation command"
+				class="hover:text-foreground flex min-w-0 flex-1 items-center gap-1.5 border-l pl-2 text-left"
+			>
+				<Kbd.Group class="shrink-0 gap-1" aria-hidden="true">
+					<Kbd.Root>{cmdOrCtrl}</Kbd.Root>
+					<Kbd.Root>C</Kbd.Root>
+				</Kbd.Group>
+				<code class="min-w-0 flex-1">
+					<MiddleTruncation text={installCommand} minEnd={8} ellipsis="…" />
+				</code>
+			</button>
+			{#if copyStatus}
+				<span
+					in:slide={{ axis: "x", duration: 180 }}
+					out:slide={{ axis: "x", duration: 150 }}
+					role="status"
+					class={copyStatus
+						? "flex shrink-0 items-center gap-1.5 rounded-xl bg-emerald-50 py-0.5 pr-2 pl-0.5 text-xs text-emerald-500 dark:bg-emerald-800/10"
+						: "sr-only"}
+				>
+					{#if copyStatus === "success"}
+						<CopyCheck class="size-3.5 shrink-0 text-emerald-500" />
+						Copied
+					{:else if copyStatus === "failure"}
+						Copy failed
+					{/if}
+				</span>
+			{/if}
+		</div>
+	{/if}
 </Command.Dialog>
