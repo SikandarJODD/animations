@@ -43,7 +43,7 @@
 				target="_blank"
 				rel="noopener noreferrer"
 				variant="secondary"
-				class="rounded-full px-3"
+				class="border-secondary rounded-full px-3"
 			>
 				Support my work
 			</Button>

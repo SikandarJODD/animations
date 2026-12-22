@@ -88,10 +88,15 @@
 		"Backgrounds",
 		"Other",
 	];
-	const flowCardClass =
-		"h-80 sm:col-span-2 lg:h-[32rem] max-sm:[&_[data-testid=flow-contents]_ul]:gap-6";
+	const showcaseGrid = "@min-[40rem]/showcase:grid-cols-2 @min-[60rem]/showcase:grid-cols-3";
+	const flowPreviewClass =
+		"[&_[data-slot=frame-panel]>div>div]:px-2! [&_[data-testid=flow-contents]_ul]:gap-3 @min-[24rem]/preview:[&_[data-testid=flow-contents]_ul]:gap-16";
 	const lensCardClass =
-		"h-[32rem] sm:col-span-2 lg:col-span-1 [&_[data-slot=frame-panel]]:px-4 [&_[data-slot=card]]:w-full [&_[data-slot=card-footer]]:flex-wrap [&_img]:h-52 [&_img]:w-full [&_img]:object-cover";
+		"h-auto min-h-[26rem] @min-[40rem]/showcase:col-span-2 @min-[60rem]/showcase:col-span-1 @min-[60rem]/showcase:min-h-[32rem] [&_[data-slot=frame-panel]]:p-3 [&_[data-slot=card]]:w-full [&_[data-slot=card-footer]]:flex-wrap [&_[data-slot=card-footer]]:gap-2 [&_[data-slot=card-footer]]:space-x-0 [&_img]:h-[clamp(8rem,55cqw,13rem)] [&_img]:w-full [&_img]:object-cover";
+	const shineBorderCardClass =
+		"h-auto min-h-96 @min-[40rem]/showcase:col-span-2 @min-[60rem]/showcase:col-span-1 [&_[data-slot=frame-panel]]:p-3";
+	const animatedBackgroundClass =
+		"[&_[data-slot=frame-panel]>div>div]:flex-wrap [&_[data-slot=frame-panel]>div>div]:justify-center";
 </script>
 
 {#snippet card(id: keyof typeof previews, className?: string)}
@@ -102,9 +107,12 @@
 {/snippet}
 
 {#snippet panel(title: string, className: string, content: Snippet)}
-	<Tabs.Content value={title}>
+	<Tabs.Content value={title} class="min-w-0">
 		<Frame.Panel
-			class={cn("border-none p-px shadow-none outline-none before:shadow-none!", className)}
+			class={cn(
+				"grid min-w-0 grid-cols-1 gap-2 border-none p-px shadow-none outline-none before:shadow-none!",
+				className
+			)}
 		>
 			{@render content()}
 		</Frame.Panel>
@@ -112,97 +120,133 @@
 {/snippet}
 
 {#snippet patternCards()}
-	<div class="col-span-full grid gap-2 sm:grid-cols-2">
+	<div class="col-span-full grid min-w-0 grid-cols-1 gap-2 @min-[40rem]/showcase:grid-cols-2">
 		{@render card("striped-pattern", "h-[22rem]")}
 		{@render card("ripple", "h-[22rem]")}
 	</div>
 {/snippet}
 
 {#snippet allCards()}
-	{@render card("orbiting-circles", "lg:row-span-2 lg:h-auto")}
-	{@render card("dia-text-reveal", "lg:h-auto")}
-	{@render card("aurora-text", "lg:h-auto")}
-	{@render card("glyph-matrix", "lg:row-span-2 lg:h-auto")}
-	{@render card("animated-background", "lg:h-auto")}
-	{@render card("hyper-text", "lg:h-auto")}
-	{@render card("animated-shiny-text", "sm:col-span-2 lg:col-span-1 lg:h-auto")}
-	{@render card("border-beam", "h-88 sm:col-span-2 lg:h-96")}
 	{@render card(
-		"shine-border",
-		"h-104 sm:col-span-2 lg:col-span-1 lg:h-96 [&_[data-slot=frame-panel]]:px-4"
+		"orbiting-circles",
+		"@min-[60rem]/showcase:row-span-2 @min-[60rem]/showcase:h-auto"
 	)}
-	{@render card("magic-card", "h-88 sm:col-span-2 lg:h-96")}
-	{@render card("glare-hover", "lg:h-auto")}
-	{@render card("line-shadow-text", "lg:h-auto")}
-	{@render card("pixel-image", "h-80 lg:col-span-2 lg:row-span-2 lg:h-auto")}
-	{@render card("backlight", "lg:h-auto")}
-	<div class="col-span-full grid items-start gap-2 sm:grid-cols-2 lg:grid-cols-3">
-		{@render card("flow", flowCardClass)}
+	{@render card("dia-text-reveal", "@min-[60rem]/showcase:h-auto")}
+	{@render card("aurora-text", "@min-[60rem]/showcase:h-auto")}
+	{@render card("glyph-matrix", "@min-[60rem]/showcase:row-span-2 @min-[60rem]/showcase:h-auto")}
+	{@render card(
+		"animated-background",
+		cn("@min-[60rem]/showcase:h-auto", animatedBackgroundClass)
+	)}
+	{@render card("hyper-text", "@min-[60rem]/showcase:h-auto")}
+	{@render card(
+		"animated-shiny-text",
+		"@min-[40rem]/showcase:col-span-2 @min-[60rem]/showcase:col-span-1 @min-[60rem]/showcase:h-auto"
+	)}
+	{@render card(
+		"border-beam",
+		"h-88 @min-[40rem]/showcase:col-span-2 @min-[60rem]/showcase:h-96"
+	)}
+	{@render card("shine-border", shineBorderCardClass)}
+	{@render card("magic-card", "h-88 @min-[40rem]/showcase:col-span-2 @min-[60rem]/showcase:h-96")}
+	{@render card("glare-hover", "@min-[60rem]/showcase:h-auto")}
+	{@render card("line-shadow-text", "@min-[60rem]/showcase:h-auto")}
+	{@render card(
+		"pixel-image",
+		"h-80 @min-[60rem]/showcase:col-span-2 @min-[60rem]/showcase:row-span-2 @min-[60rem]/showcase:h-auto"
+	)}
+	{@render card("backlight", "@min-[60rem]/showcase:h-auto")}
+	<div class={cn("col-span-full grid min-w-0 grid-cols-1 items-start gap-2", showcaseGrid)}>
+		{@render card(
+			"flow",
+			cn(
+				"h-80 @min-[40rem]/showcase:col-span-2 @min-[60rem]/showcase:h-[32rem]",
+				flowPreviewClass
+			)
+		)}
 		{@render card("lens", lensCardClass)}
-		{@render card("marquee", "h-80 sm:col-span-full")}
+		{@render card("marquee", "h-80 @min-[40rem]/showcase:col-span-full")}
 		{@render patternCards()}
 	</div>
 {/snippet}
 
 {#snippet componentCards()}
-	{@render card("orbiting-circles", "h-80 sm:col-span-2")}
+	{@render card("orbiting-circles", "h-80 @min-[40rem]/showcase:col-span-2")}
 	{@render card(
 		"glyph-matrix",
-		"h-80 lg:col-start-3 lg:row-start-1 lg:row-span-2 lg:h-auto lg:min-h-0 [&_[data-slot=frame-panel]>div>div]:h-full"
+		"h-80 @min-[60rem]/showcase:col-start-3 @min-[60rem]/showcase:row-start-1 @min-[60rem]/showcase:row-span-2 @min-[60rem]/showcase:h-auto @min-[60rem]/showcase:min-h-0 [&_[data-slot=frame-panel]>div>div]:h-full"
 	)}
+	{@render card("flow", cn("h-80", flowPreviewClass))}
 	{@render card(
-		"flow",
-		"h-80 [&_[data-testid=flow-contents]_ul]:gap-4 [&_[data-slot=frame-panel]>div>div]:px-2!"
+		"animated-background",
+		cn(
+			"h-64 @min-[40rem]/showcase:col-span-2 @min-[60rem]/showcase:col-span-1 @min-[60rem]/showcase:h-80",
+			animatedBackgroundClass
+		)
 	)}
-	{@render card("animated-background", "h-64 sm:col-span-2 lg:col-span-1 lg:h-80")}
 	{@render card("lens", lensCardClass)}
-	{@render card("marquee", "h-80 sm:col-span-2 lg:h-[32rem]")}
+	{@render card(
+		"marquee",
+		"h-80 @min-[40rem]/showcase:col-span-2 @min-[60rem]/showcase:h-[32rem]"
+	)}
 {/snippet}
 
 {#snippet textCards()}
-	{@render card("dia-text-reveal", "lg:col-span-2")}
+	{@render card("dia-text-reveal", "@min-[60rem]/showcase:col-span-2")}
 	{@render card("aurora-text")}
-	{@render card("animated-shiny-text", "lg:h-52")}
-	{@render card("hyper-text", "lg:h-52")}
-	{@render card("line-shadow-text", "sm:col-span-2 lg:col-span-1 lg:h-52")}
-	{@render card("animated-gradient-text", "h-80 lg:col-span-2")}
+	{@render card("animated-shiny-text", "@min-[60rem]/showcase:h-52")}
+	{@render card("hyper-text", "@min-[60rem]/showcase:h-52")}
+	{@render card(
+		"line-shadow-text",
+		"@min-[40rem]/showcase:col-span-2 @min-[60rem]/showcase:col-span-1 @min-[60rem]/showcase:h-52"
+	)}
+	{@render card("animated-gradient-text", "h-80 @min-[60rem]/showcase:col-span-2")}
 	{@render card(
 		"sparkles-text",
-		"h-80 text-center [&_[data-slot=frame-panel]>div>div]:px-4 [&_[data-slot=frame-panel]>div>div]:text-4xl"
+		"h-80 text-center [&_[data-slot=frame-panel]>div>div]:px-3 [&_[data-slot=frame-panel]>div>div]:text-[clamp(1.5rem,10cqw,2.25rem)]"
 	)}
 	{@render card(
 		"video-text",
-		"h-80 sm:col-span-2 lg:row-span-2 lg:h-full [&_[data-slot=frame-panel]>div>div]:h-full"
+		"h-80 @min-[40rem]/showcase:col-span-2 @min-[60rem]/showcase:row-span-2 @min-[60rem]/showcase:h-full [&_[data-slot=frame-panel]>div>div]:h-full"
 	)}
 	{@render card("text-animate", "h-56")}
 	{@render card("morphing-text", "h-56")}
 {/snippet}
 
 {#snippet specialEffectCards()}
-	{@render card("border-beam", "h-88 sm:col-span-2 lg:h-auto")}
 	{@render card(
-		"shine-border",
-		"h-auto min-h-[30rem] sm:col-span-2 lg:col-span-1 [&_[data-slot=frame-panel]]:p-5 sm:[&_[data-slot=frame-panel]]:p-6"
+		"border-beam",
+		"h-88 @min-[40rem]/showcase:col-span-2 @min-[60rem]/showcase:h-auto"
 	)}
-	{@render card("magic-card", "h-88 sm:col-span-2 lg:h-96")}
-	{@render card("glare-hover", "h-56 sm:col-span-2 lg:col-span-1 lg:h-auto")}
-	{@render card("animated-beam", "h-88 sm:col-span-2")}
+	{@render card("shine-border", cn(shineBorderCardClass, "min-h-[30rem]"))}
+	{@render card("magic-card", "h-88 @min-[40rem]/showcase:col-span-2 @min-[60rem]/showcase:h-96")}
+	{@render card(
+		"glare-hover",
+		"h-56 @min-[40rem]/showcase:col-span-2 @min-[60rem]/showcase:col-span-1 @min-[60rem]/showcase:h-auto"
+	)}
+	{@render card("animated-beam", "h-88 @min-[40rem]/showcase:col-span-2")}
 	{@render card(
 		"animated-theme-toggler",
-		"h-64 sm:col-span-2 lg:col-span-1 lg:h-88 [&_button]:grid [&_button]:size-14 [&_button]:cursor-pointer [&_button]:place-items-center [&_button]:rounded-full [&_button]:border [&_button]:bg-muted"
+		"h-64 @min-[40rem]/showcase:col-span-2 @min-[60rem]/showcase:col-span-1 @min-[60rem]/showcase:h-88 [&_button]:grid [&_button]:size-14 [&_button]:cursor-pointer [&_button]:place-items-center [&_button]:rounded-full [&_button]:border [&_button]:bg-muted"
 	)}
 	{@render card(
 		"meteors",
-		"h-96 sm:col-span-full [&_[data-slot=frame-panel]>div>div]:h-full [&_[data-slot=frame-panel]>div>div]:max-w-none [&_[data-slot=frame-panel]>div>div]:border-0"
+		"h-96 @min-[40rem]/showcase:col-span-full [&_[data-slot=frame-panel]>div>div]:h-full [&_[data-slot=frame-panel]>div>div]:max-w-none [&_[data-slot=frame-panel]>div>div]:border-0"
 	)}
 {/snippet}
 
 {#snippet otherCards()}
-	{@render card("dither-shader", "h-88 sm:col-span-2 lg:row-span-2 lg:h-full")}
+	{@render card(
+		"dither-shader",
+		"h-88 @min-[40rem]/showcase:col-span-2 @min-[60rem]/showcase:row-span-2 @min-[60rem]/showcase:h-full"
+	)}
 	{@render card("animated-circular-progress-bar", "h-80")}
-	{@render card("pulsating-button", "h-64 sm:h-80 lg:h-64")}
-	{@render card("typing-animation", "h-72 lg:col-span-2")}
-	{@render card("number-ticker", "h-72")}
+	{@render card("pulsating-button", "h-64 @min-[40rem]/showcase:h-80 @min-[60rem]/showcase:h-64")}
+	{@render card("typing-animation", "h-72 @min-[60rem]/showcase:col-span-2")}
+	{@render card(
+		"number-ticker",
+		"h-72 [&_[data-slot=frame-panel]>div>span]:text-[clamp(3rem,25cqw,6rem)]"
+	)}
 {/snippet}
 
 {#snippet buttonCards()}
@@ -216,17 +260,17 @@
 	<MagicBackgroundCards />
 {/snippet}
 
-<section id="showcase" class="px-1" aria-label="magic component showcase">
-	<Frame.Root class="dark:bg-background min-h-[calc(100vh-3.8rem)] border bg-white p-1.5">
-		<Tabs.Root value="All" class="gap-1">
+<section id="showcase" class="@container/showcase px-1" aria-label="Magic component showcase">
+	<Frame.Root class="dark:bg-background min-h-[calc(100svh-3.8rem)] border bg-white p-1.5">
+		<Tabs.Root value="All" class="min-w-0 gap-1">
 			<Tabs.List
-				aria-label="component categories"
+				aria-label="Component categories"
 				class="w-full flex-wrap justify-start gap-1 bg-transparent p-0 group-data-horizontal/tabs:h-auto"
 			>
 				{#each tabs as title (title)}
 					<Tabs.Trigger
 						value={title}
-						class="dark:data-active:bg-secondary hover:bg-secondary border-secondary h-8 flex-none cursor-pointer rounded-full border px-3 text-[13px]! data-active:border-transparent! data-active:bg-neutral-200/60"
+						class="dark:data-active:bg-secondary hover:bg-secondary border-secondary h-auto min-h-9 max-w-full flex-none cursor-pointer rounded-full border px-2.5 text-[13px]! whitespace-normal data-active:border-transparent! data-active:bg-neutral-200/60 @min-[40rem]/showcase:min-h-8 @min-[40rem]/showcase:px-3"
 					>
 						{title}
 					</Tabs.Trigger>
@@ -235,32 +279,24 @@
 
 			{@render panel(
 				"All",
-				"grid gap-2 sm:grid-cols-2 lg:auto-rows-[minmax(13rem,auto)] lg:grid-cols-3",
+				cn(showcaseGrid, "@min-[60rem]/showcase:auto-rows-[minmax(13rem,auto)]"),
 				allCards
 			)}
 
 			{@render panel(
 				"Components",
-				"grid gap-2 sm:grid-cols-2 lg:grid-cols-3 lg:grid-rows-[20rem_20rem_auto]",
+				cn(showcaseGrid, "@min-[60rem]/showcase:grid-rows-[20rem_20rem_auto]"),
 				componentCards
 			)}
 
-			{@render panel(
-				"Text Animations",
-				"grid gap-2 sm:grid-cols-2 lg:grid-cols-3",
-				textCards
-			)}
+			{@render panel("Text Animations", showcaseGrid, textCards)}
 
-			{@render panel(
-				"Special Effects",
-				"grid gap-2 sm:grid-cols-2 lg:grid-cols-3",
-				specialEffectCards
-			)}
+			{@render panel("Special Effects", showcaseGrid, specialEffectCards)}
 
-			{@render panel("Other", "grid gap-2 sm:grid-cols-2 lg:grid-cols-3", otherCards)}
-			{@render panel("Buttons", "grid gap-2 sm:grid-cols-2 lg:grid-cols-3", buttonCards)}
+			{@render panel("Other", showcaseGrid, otherCards)}
+			{@render panel("Buttons", showcaseGrid, buttonCards)}
 
-			{@render panel("Backgrounds", "grid gap-2", backgroundCards)}
+			{@render panel("Backgrounds", "", backgroundCards)}
 		</Tabs.Root>
 	</Frame.Root>
 </section>

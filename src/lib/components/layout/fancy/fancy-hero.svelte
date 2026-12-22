@@ -51,7 +51,7 @@
 					target="_blank"
 					rel="noopener noreferrer"
 					variant="secondary"
-					class="rounded-full px-4"
+					class="border-secondary rounded-full px-4"
 				>
 					Support my Work
 				</Button>

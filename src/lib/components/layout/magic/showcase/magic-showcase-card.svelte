@@ -18,13 +18,13 @@
 	} = $props();
 </script>
 
-<article class={cn("min-w-0", (Preview || children) && "h-72", className)}>
-	<Frame.Root class="h-full gap-0.5">
+<article class={cn("flex min-w-0 flex-col", (Preview || children) && "h-72", className)}>
+	<Frame.Root class="min-h-0 flex-auto gap-0.5">
 		{#if Preview || children || item.desc}
-			<Frame.Panel class="flex min-h-0 flex-1 flex-col overflow-hidden p-0">
+			<Frame.Panel class="flex min-h-0 flex-auto flex-col overflow-hidden p-0">
 				{#if Preview || children}
 					<div
-						class="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden lowercase [&>div]:max-h-full [&>div]:min-h-0"
+						class="@container/preview relative flex min-h-0 min-w-0 flex-auto items-center justify-center overflow-hidden lowercase [&>*]:max-w-full [&>div]:max-h-full [&>div]:min-h-0"
 					>
 						{#if Preview}
 							<Preview />
@@ -37,16 +37,18 @@
 				{/if}
 			</Frame.Panel>
 		{/if}
-		<Frame.Footer class="mt-auto p-0">
+		<Frame.Footer class="mt-auto shrink-0 p-0">
 			<a
 				href={item.href}
-				class="group hover:bg-muted text-muted-foreground flex items-center justify-between gap-2 px-2 pt-1.5 pb-1 text-sm font-medium capitalize"
+				class="group hover:bg-muted text-muted-foreground flex min-h-9 items-center justify-between gap-2 px-2 py-1 text-sm font-medium capitalize"
 			>
-				<span class="group-hover:text-primary transition-all duration-150">{item.name}</span
+				<span
+					class="group-hover:text-primary min-w-0 wrap-anywhere transition-all duration-150"
+					>{item.name}</span
 				>
 				<svg
 					xmlns="http://www.w3.org/2000/svg"
-					class="group-hover:text-primary transition-all duration-200"
+					class="group-hover:text-primary shrink-0 transition-all duration-200"
 					width="1em"
 					height="1em"
 					viewBox="0 0 24 24"

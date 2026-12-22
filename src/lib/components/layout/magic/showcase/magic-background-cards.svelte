@@ -66,13 +66,15 @@
 	<RetroGridPreview />
 {/snippet}
 
-<div class="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-	{@render background("animated-grid-pattern", animatedGrid, "lg:col-span-2")}
+<div
+	class="grid min-w-0 grid-cols-1 gap-2 @min-[40rem]/showcase:grid-cols-2 @min-[60rem]/showcase:grid-cols-3"
+>
+	{@render background("animated-grid-pattern", animatedGrid, "@min-[60rem]/showcase:col-span-2")}
 	{@render background("dot-pattern", dots)}
 	{@render background("noise-texture", noise)}
-	{@render background("flickering-grid", flicker, "lg:col-span-2")}
-	{@render background("light-rays", rays, "h-[30rem] lg:col-span-2")}
+	{@render background("flickering-grid", flicker, "@min-[60rem]/showcase:col-span-2")}
+	{@render background("light-rays", rays, "h-[30rem] @min-[60rem]/showcase:col-span-2")}
 	{@render background("grid-pattern", grid, "h-[30rem]")}
 	{@render background("hexagon-pattern", hexagons, "h-[30rem]")}
-	{@render background("retro-grid", retro, "h-[30rem] lg:col-span-2")}
+	{@render background("retro-grid", retro, "h-[30rem] @min-[60rem]/showcase:col-span-2")}
 </div>

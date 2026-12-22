@@ -88,7 +88,7 @@
 />
 <JsonLd schema={jsonLd} />
 
-<div class="w-full">
+<div class="min-w-0 flex-1">
 	<NewMagicHero />
 	<!-- <MagicOverviewHero /> -->
 	<MagicOverviewShowcase />
