@@ -1,6 +1,6 @@
 export type FancyBadgeType = "Beta" | "New" | "Updated";
 
-export type FancyCategory = "Overview" | "Components";
+export type FancyCategory = "Getting Started" | "Components";
 
 export interface FancyComponent {
 	id: string;
@@ -16,14 +16,14 @@ export const fancyUIComponents: FancyComponent[] = [
 		id: "overview",
 		name: "Overview",
 		href: "/fancy",
-		category: "Overview",
+		category: "Getting Started",
 		desc: "A landing page for Svelte Fancy Components with a minimal introduction and collection overview.",
 	},
 	{
 		id: "introduction",
 		name: "Introduction",
 		href: "/fancy/introduction",
-		category: "Overview",
+		category: "Getting Started",
 		desc: "Learn what Svelte Fancy Components is, why it exists, and where the original work comes from.",
 	},
 	{
@@ -294,7 +294,7 @@ export const fancyUIComponents: FancyComponent[] = [
 	},
 ];
 
-const fancyUICategoryOrder: FancyCategory[] = ["Overview", "Components"];
+const fancyUICategoryOrder: FancyCategory[] = ["Getting Started", "Components"];
 
 export const fancyUISidebarGroups = fancyUICategoryOrder
 	.map((title) => ({

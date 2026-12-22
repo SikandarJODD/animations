@@ -6,6 +6,7 @@
 	import * as Sidebar from "#lib/components/ui/sidebar/index.js";
 	import type { ComponentProps } from "svelte";
 	import BhideSvelteCard from "./main/bhide-svelte-card.svelte";
+	import SidebarCategories from "./docs/base/sidebar-categories.svelte";
 	import SidebarResourceLinks from "./docs/base/sidebar-resource-links.svelte";
 
 	let { ref = $bindable(null), ...restProps }: ComponentProps<typeof Sidebar.Root> = $props();
@@ -13,6 +14,7 @@
 
 <Sidebar.Root {...restProps} bind:ref class="pt-14">
 	<Sidebar.Content class="scroll-fade scroll-fade-effect-y pb-6 [--bottom-mask-height:96px]">
+		<SidebarCategories />
 		{#each fancyUISidebarGroups as group (group.title)}
 			{#if group.items.length}
 				<Sidebar.Group>

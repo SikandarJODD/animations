@@ -7,6 +7,7 @@
 	import { watch } from "runed";
 	import type { ComponentProps } from "svelte";
 	import BhideSvelteCard from "./main/bhide-svelte-card.svelte";
+	import SidebarCategories from "./docs/base/sidebar-categories.svelte";
 	import SidebarResourceLinks from "./docs/base/sidebar-resource-links.svelte";
 
 	let { ref = $bindable(null), ...restProps }: ComponentProps<typeof Sidebar.Root> = $props();
@@ -32,6 +33,7 @@
 
 <Sidebar.Root class="pt-14" {...restProps} bind:ref>
 	<Sidebar.Content bind:ref={contentRef} class="scroll-fade">
+		<SidebarCategories />
 		{#each spellUISidebarGroups as group (group.title)}
 			{#if group.items.length}
 				<Sidebar.Group>
@@ -42,7 +44,7 @@
 								<Sidebar.MenuItem>
 									<Sidebar.MenuButton
 										isActive={page.url.pathname === item.href}
-										class="scroll-mt-10 scroll-mb-40"
+										class="scroll-mt-10 scroll-mb-40 text-[13px]"
 									>
 										{#snippet child({ props })}
 											<a href={item.href} {...props}>
