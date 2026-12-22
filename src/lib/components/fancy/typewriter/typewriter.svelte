@@ -144,7 +144,7 @@
 
 <svelte:element
 	this={as}
-	class={cn("inline whitespace-pre-wrap tracking-tight", className)}
+	class={cn("inline tracking-tight whitespace-pre-wrap", className)}
 	{...props}
 >
 	<span>{displayText}</span>

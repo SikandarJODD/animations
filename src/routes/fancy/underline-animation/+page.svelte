@@ -64,9 +64,7 @@
 				<li class="font-figtree">
 					Center underline — reveals the underline from the center.
 				</li>
-				<li class="font-figtree">
-					Comes in, goes out — sweeps in and then out on hover.
-				</li>
+				<li class="font-figtree">Comes in, goes out — sweeps in and then out on hover.</li>
 				<li class="font-figtree">
 					Goes out, comes in — sweeps out and then returns on hover.
 				</li>

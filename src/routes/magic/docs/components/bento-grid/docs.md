@@ -23,11 +23,14 @@ bun x shadcn-svelte@latest add https://sv-animations.vercel.app/r/bento-grid.jso
 ```svelte
 <script lang="ts">
   import BoxIcon from "@lucide/svelte/icons/box";
-  import { BentoCard, BentoGrid } from "#lib/components/magic/bento-grid/index.js";
+  import {
+    BentoCard,
+    BentoGrid,
+  } from "#lib/components/magic/bento-grid/index.js";
 </script>
 
 {#snippet background()}
-  <div class="absolute inset-0 bg-muted"></div>
+  <div class="bg-muted absolute inset-0"></div>
 {/snippet}
 
 <BentoGrid>

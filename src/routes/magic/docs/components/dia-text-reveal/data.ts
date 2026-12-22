@@ -3,7 +3,12 @@ import IndexTs from "#lib/components/magic/dia-text-reveal/index.ts?raw";
 
 import type { Example } from "#lib/types/examples.js";
 import type { SEO } from "#lib/types/seo.js";
-import type { ComponentDoc, ComponentMeta, InstallComponentDocs } from "#lib/types/structure.js";
+import type {
+	ComponentDoc,
+	ComponentMeta,
+	InstallComponentDocs,
+	PropDef,
+} from "#lib/types/structure.js";
 import CustomGradient from "./examples/custom-gradient.svelte";
 import CustomGradientRaw from "./examples/custom-gradient.svelte?raw";
 import DurationAndDelay from "./examples/duration-and-delay.svelte";
@@ -57,11 +62,12 @@ const examples: Example[] = [
 const seo: SEO = {
 	title: "Dia Text Reveal",
 	description:
-		"Learn how to create a sweeping gradient text reveal in Svelte using Motion SV and Svelte 5 Animations.",
+		"Create a sweeping gradient text reveal in Svelte with CSS keyframes or Motion SV.",
 	keywords: [
 		"Svelte",
 		"Dia Text Reveal",
 		"Svelte 5 Animations",
+		"CSS Keyframes",
 		"Motion SV",
 		"Text Reveal",
 		"Gradient Text",
@@ -92,6 +98,63 @@ let installBlock: InstallComponentDocs = {
                 ├── dia-text-reveal.svelte
                 └── index.ts`,
 };
+
+export const sharedProps: PropDef[] = [
+	{
+		name: "text",
+		type: "string | string[]",
+		required: true,
+		description: "Text to reveal. Pass multiple strings to rotate when repeat is enabled.",
+	},
+	{
+		name: "colors",
+		type: "string[]",
+		default: '["#c679c4", "#fa3d1d", "#ffb005", "#e1e1fe", "#0358f7"]',
+		description: "Colors sampled across the moving gradient band.",
+	},
+	{
+		name: "textColor",
+		type: "string",
+		default: '"var(--foreground)"',
+		description: "CSS color for revealed text after the sweep.",
+	},
+	{
+		name: "duration",
+		type: "number",
+		default: "1.5",
+		description: "Duration of one sweep pass in seconds.",
+	},
+	{
+		name: "delay",
+		type: "number",
+		default: "0",
+		description: "Delay before the sweep starts in seconds.",
+	},
+	{
+		name: "repeat",
+		type: "boolean",
+		default: "false",
+		description: "Replay the sweep and advance to the next string after each completion.",
+	},
+	{
+		name: "repeatDelay",
+		type: "number",
+		default: "0.5",
+		description: "Pause between repeated cycles in seconds.",
+	},
+	{
+		name: "triggerOnView",
+		type: "boolean",
+		default: "true",
+		description: "Start the reveal when the component enters the viewport.",
+	},
+	{
+		name: "once",
+		type: "boolean",
+		default: "true",
+		description: "When using triggerOnView, run only on the first viewport entry.",
+	},
+];
 
 export const data: ComponentDoc = {
 	...meta,
@@ -126,62 +189,7 @@ export const data: ComponentDoc = {
 			name: "Dia Text Reveal",
 			desc: "A component for revealing text with a moving gradient sweep.",
 			props: [
-				{
-					name: "text",
-					type: "string | string[]",
-					required: true,
-					description:
-						"Text to reveal. Pass multiple strings to rotate when repeat is enabled.",
-				},
-				{
-					name: "colors",
-					type: "string[]",
-					default: '["#c679c4", "#fa3d1d", "#ffb005", "#e1e1fe", "#0358f7"]',
-					description: "Colors sampled across the moving gradient band.",
-				},
-				{
-					name: "textColor",
-					type: "string",
-					default: '"var(--foreground)"',
-					description: "CSS color for revealed text after the sweep.",
-				},
-				{
-					name: "duration",
-					type: "number",
-					default: "1.5",
-					description: "Duration of one sweep pass in seconds.",
-				},
-				{
-					name: "delay",
-					type: "number",
-					default: "0",
-					description: "Delay before the sweep starts in seconds.",
-				},
-				{
-					name: "repeat",
-					type: "boolean",
-					default: "false",
-					description:
-						"Replay the sweep and advance to the next string after each completion.",
-				},
-				{
-					name: "repeatDelay",
-					type: "number",
-					default: "0.5",
-					description: "Pause between repeated cycles in seconds.",
-				},
-				{
-					name: "triggerOnView",
-					type: "boolean",
-					default: "true",
-					description: "Start the reveal when the component enters the viewport.",
-				},
-				{
-					name: "once",
-					type: "boolean",
-					default: "true",
-					description: "When using triggerOnView, run only on the first viewport entry.",
-				},
+				...sharedProps,
 				{
 					name: "fixedWidth",
 					type: "boolean",

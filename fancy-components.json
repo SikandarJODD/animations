@@ -9,7 +9,9 @@
 			"title": "Animated Gradient Svg",
 			"author": "SikandarJODD",
 			"description": "An animated SVG gradient background built from moving blurred circles.",
-			"meta": { "categories": ["background", "svg", "gradient", "decoration", "high-motion"] },
+			"meta": {
+				"categories": ["background", "svg", "gradient", "decoration", "high-motion"]
+			},
 			"files": [
 				{
 					"path": "./src/lib/components/fancy/animated-gradient-svg/animated-gradient-svg.svelte",
@@ -59,7 +61,9 @@
 			"title": "Media Between Text",
 			"author": "SikandarJODD",
 			"description": "Reveal image or video media between two pieces of text with hover, view, or manual triggers.",
-			"meta": { "categories": ["text", "media", "hover", "reveal", "marketing", "medium-motion"] },
+			"meta": {
+				"categories": ["text", "media", "hover", "reveal", "marketing", "medium-motion"]
+			},
 			"files": [
 				{
 					"path": "./src/lib/components/fancy/media-between-text/media-between-text.svelte",
@@ -81,7 +85,16 @@
 			"title": "Pixel Trail",
 			"author": "SikandarJODD",
 			"description": "A pixelated trail effect that recolors grid pixels as you move your cursor.",
-			"meta": { "categories": ["background", "cursor", "pixel", "trail", "decoration", "high-motion"] },
+			"meta": {
+				"categories": [
+					"background",
+					"cursor",
+					"pixel",
+					"trail",
+					"decoration",
+					"high-motion"
+				]
+			},
 			"files": [
 				{
 					"path": "./src/lib/components/fancy/pixel-trail/pixel-trail.svelte",
@@ -113,7 +126,16 @@
 			"title": "Parallax Floating",
 			"author": "SikandarJODD",
 			"description": "Create layered parallax movement that responds smoothly to pointer and touch input.",
-			"meta": { "categories": ["media", "cursor", "touch", "parallax", "decoration", "medium-motion"] },
+			"meta": {
+				"categories": [
+					"media",
+					"cursor",
+					"touch",
+					"parallax",
+					"decoration",
+					"medium-motion"
+				]
+			},
 			"files": [
 				{
 					"path": "./src/lib/components/fancy/parallax-floating/floating.svelte",
@@ -291,7 +313,9 @@
 			"title": "Random Letter Swap",
 			"author": "SikandarJODD",
 			"description": "Reveal a second letter layer in a shuffled hover order for a randomized swap effect.",
-			"meta": { "categories": ["text", "hover", "randomized", "swap", "marketing", "medium-motion"] },
+			"meta": {
+				"categories": ["text", "hover", "randomized", "swap", "marketing", "medium-motion"]
+			},
 			"files": [
 				{
 					"path": "./src/lib/components/fancy/random-letter-swap/random-letter-swap.svelte",
@@ -313,7 +337,9 @@
 			"title": "Random Letter Swap Ping Pong",
 			"author": "SikandarJODD",
 			"description": "Animate randomized letter swaps on hover in and out using a persistent shuffled order.",
-			"meta": { "categories": ["text", "hover", "randomized", "swap", "marketing", "medium-motion"] },
+			"meta": {
+				"categories": ["text", "hover", "randomized", "swap", "marketing", "medium-motion"]
+			},
 			"files": [
 				{
 					"path": "./src/lib/components/fancy/random-letter-swap-ping-pong/random-letter-swap-ping-pong.svelte",
@@ -335,7 +361,9 @@
 			"title": "Scramble Hover",
 			"author": "SikandarJODD",
 			"description": "Scramble text on hover with sequential or iterative reveals and custom character sets.",
-			"meta": { "categories": ["text", "hover", "scramble", "reveal", "marketing", "medium-motion"] },
+			"meta": {
+				"categories": ["text", "hover", "scramble", "reveal", "marketing", "medium-motion"]
+			},
 			"files": [
 				{
 					"path": "./src/lib/components/fancy/scramble-hover/scramble-hover.svelte",
@@ -357,7 +385,16 @@
 			"title": "Scramble In",
 			"author": "SikandarJODD",
 			"description": "Animate text in by revealing real characters through a configurable scramble pass.",
-			"meta": { "categories": ["text", "entrance", "scramble", "reveal", "marketing", "medium-motion"] },
+			"meta": {
+				"categories": [
+					"text",
+					"entrance",
+					"scramble",
+					"reveal",
+					"marketing",
+					"medium-motion"
+				]
+			},
 			"files": [
 				{
 					"path": "./src/lib/components/fancy/scramble-in/scramble-in.svelte",
@@ -379,7 +416,9 @@
 			"title": "Text Along Path",
 			"author": "SikandarJODD",
 			"description": "Render animated text that loops or tracks scroll progress along any SVG path.",
-			"meta": { "categories": ["text", "svg", "scroll", "path", "decoration", "high-motion"] },
+			"meta": {
+				"categories": ["text", "svg", "scroll", "path", "decoration", "high-motion"]
+			},
 			"files": [
 				{
 					"path": "./src/lib/components/fancy/text-along-path/text-along-path.svelte",
@@ -438,7 +477,9 @@
 			"title": "Text Highlighter",
 			"author": "SikandarJODD",
 			"description": "Sweep a highlight background across inline text on hover, in view, or on demand.",
-			"meta": { "categories": ["text", "hover", "highlight", "reveal", "marketing", "subtle"] },
+			"meta": {
+				"categories": ["text", "hover", "highlight", "reveal", "marketing", "subtle"]
+			},
 			"files": [
 				{
 					"path": "./src/lib/components/fancy/text-highlighter/text-highlighter.svelte",
@@ -460,7 +501,9 @@
 			"title": "Text Rotate",
 			"author": "SikandarJODD",
 			"description": "Rotate through multiple text strings with per-character, per-word, or per-line motion and imperative controls.",
-			"meta": { "categories": ["text", "automatic", "rotate", "hero", "marketing", "high-motion"] },
+			"meta": {
+				"categories": ["text", "automatic", "rotate", "hero", "marketing", "high-motion"]
+			},
 			"files": [
 				{
 					"path": "./src/lib/components/fancy/text-rotate/text-rotate.svelte",
@@ -504,7 +547,9 @@
 			"title": "Vertical Cut Reveal",
 			"author": "SikandarJODD",
 			"description": "Reveal text from vertical cuts with word, character, or line-based staggering.",
-			"meta": { "categories": ["text", "entrance", "reveal", "hero", "marketing", "high-motion"] },
+			"meta": {
+				"categories": ["text", "entrance", "reveal", "hero", "marketing", "high-motion"]
+			},
 			"files": [
 				{
 					"path": "./src/lib/components/fancy/vertical-cut-reveal/vertical-cut-reveal.svelte",
@@ -526,7 +571,9 @@
 			"title": "Box Carousel",
 			"author": "SikandarJODD",
 			"description": "Display image and video items on a draggable 3D box carousel with autoplay and imperative controls.",
-			"meta": { "categories": ["media", "carousel", "3d", "drag", "marketing", "high-motion"] },
+			"meta": {
+				"categories": ["media", "carousel", "3d", "drag", "marketing", "high-motion"]
+			},
 			"files": [
 				{
 					"path": "./src/lib/components/fancy/box-carousel/box-carousel.svelte",
@@ -548,7 +595,9 @@
 			"title": "Breathing Text",
 			"author": "SikandarJODD",
 			"description": "Animate variable-font settings across individual characters with a repeating staggered breathing effect.",
-			"meta": { "categories": ["text", "variable-font", "automatic", "stagger", "medium-motion"] },
+			"meta": {
+				"categories": ["text", "variable-font", "automatic", "stagger", "medium-motion"]
+			},
 			"files": [
 				{
 					"path": "./src/lib/components/fancy/breathing-text/breathing-text.svelte",
@@ -656,7 +705,14 @@
 				}
 			],
 			"registryDependencies": [],
-			"dependencies": ["@types/matter-js", "matter-js", "motion-sv", "poly-decomp", "runed", "svg-path-commander"]
+			"dependencies": [
+				"@types/matter-js",
+				"matter-js",
+				"motion-sv",
+				"poly-decomp",
+				"runed",
+				"svg-path-commander"
+			]
 		},
 		{
 			"name": "drag-elements",
@@ -686,7 +742,9 @@
 			"title": "Float",
 			"author": "SikandarJODD",
 			"description": "Apply continuous three-dimensional translation and rotation to content with configurable speed and range.",
-			"meta": { "categories": ["layout", "3d", "float", "decoration", "automatic", "medium-motion"] },
+			"meta": {
+				"categories": ["layout", "3d", "float", "decoration", "automatic", "medium-motion"]
+			},
 			"files": [
 				{
 					"path": "./src/lib/components/fancy/float/float.svelte",
@@ -778,7 +836,9 @@
 			"title": "Typewriter",
 			"author": "SikandarJODD",
 			"description": "Type, pause, and delete one or more text strings with an optional animated cursor.",
-			"meta": { "categories": ["text", "typewriter", "automatic", "marketing", "medium-motion"] },
+			"meta": {
+				"categories": ["text", "typewriter", "automatic", "marketing", "medium-motion"]
+			},
 			"files": [
 				{
 					"path": "./src/lib/components/fancy/typewriter/typewriter.svelte",
@@ -832,7 +892,9 @@
 			"title": "Variable Font And Cursor",
 			"author": "SikandarJODD",
 			"description": "Map horizontal and vertical cursor position to two configurable variable-font axes.",
-			"meta": { "categories": ["text", "variable-font", "cursor", "interaction", "medium-motion"] },
+			"meta": {
+				"categories": ["text", "variable-font", "cursor", "interaction", "medium-motion"]
+			},
 			"files": [
 				{
 					"path": "./src/lib/components/fancy/variable-font-and-cursor/variable-font-and-cursor.svelte",
@@ -859,7 +921,16 @@
 			"title": "Variable Font Cursor Proximity",
 			"author": "SikandarJODD",
 			"description": "Adjust each character's variable-font settings according to its distance from the cursor.",
-			"meta": { "categories": ["text", "variable-font", "cursor", "proximity", "interaction", "high-motion"] },
+			"meta": {
+				"categories": [
+					"text",
+					"variable-font",
+					"cursor",
+					"proximity",
+					"interaction",
+					"high-motion"
+				]
+			},
 			"files": [
 				{
 					"path": "./src/lib/components/fancy/variable-font-cursor-proximity/variable-font-cursor-proximity.svelte",
@@ -886,7 +957,9 @@
 			"title": "Variable Font Hover By Letter",
 			"author": "SikandarJODD",
 			"description": "Transition variable-font settings letter by letter in a configurable stagger order on hover.",
-			"meta": { "categories": ["text", "variable-font", "hover", "stagger", "medium-motion"] },
+			"meta": {
+				"categories": ["text", "variable-font", "hover", "stagger", "medium-motion"]
+			},
 			"files": [
 				{
 					"path": "./src/lib/components/fancy/variable-font-hover-by-letter/variable-font-hover-by-letter.svelte",
@@ -908,7 +981,9 @@
 			"title": "Variable Font Hover By Random Letter",
 			"author": "SikandarJODD",
 			"description": "Transition variable-font settings across letters in a randomized order on hover.",
-			"meta": { "categories": ["text", "variable-font", "hover", "randomized", "medium-motion"] },
+			"meta": {
+				"categories": ["text", "variable-font", "hover", "randomized", "medium-motion"]
+			},
 			"files": [
 				{
 					"path": "./src/lib/components/fancy/variable-font-hover-by-random-letter/variable-font-hover-by-random-letter.svelte",

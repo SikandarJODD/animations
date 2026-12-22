@@ -12,6 +12,5 @@
 		<RandomLetterSwap label="Random Letter Swap" reverse={true} class="" />
 		<!-- reverse: false - Animate from bottom to top -->
 		<RandomLetterSwap label="Bottom To Top Animation" reverse={false} class="px-4 italic" />
-
 	</div>
 </div>

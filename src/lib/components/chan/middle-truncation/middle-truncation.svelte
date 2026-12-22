@@ -32,11 +32,7 @@
 	import { cn } from "#lib/utils.js";
 	import { onMount } from "svelte";
 	import { watch } from "runed";
-	import {
-		computeTruncated,
-		debounceWithRAF,
-		getComputedFont
-	} from "./middle-truncation.js";
+	import { computeTruncated, debounceWithRAF, getComputedFont } from "./middle-truncation.js";
 
 	let {
 		class: className,
@@ -80,10 +76,7 @@
 
 <span
 	bind:this={containerRef}
-	class={cn(
-		"block overflow-hidden text-ellipsis whitespace-nowrap",
-		className
-	)}
+	class={cn("block overflow-hidden text-ellipsis whitespace-nowrap", className)}
 	title={text}
 	{...restProps}>{displayed}</span
 >

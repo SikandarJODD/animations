@@ -1,9 +1,6 @@
 <script lang="ts">
 	import { Bug, BugOff } from "@lucide/svelte";
-	import {
-		BoxCarousel,
-		type CarouselItem,
-	} from "#lib/components/fancy/box-carousel/index.js";
+	import { BoxCarousel, type CarouselItem } from "#lib/components/fancy/box-carousel/index.js";
 	import { MediaQuery } from "svelte/reactivity";
 
 	const carouselItems: CarouselItem[] = [

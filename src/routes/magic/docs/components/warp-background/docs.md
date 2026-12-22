@@ -26,7 +26,7 @@ bun x shadcn-svelte@latest add https://sv-animations.vercel.app/r/warp-backgroun
 </script>
 
 <WarpBackground>
-  <div class="rounded-xl bg-background p-8">Warped background</div>
+  <div class="bg-background rounded-xl p-8">Warped background</div>
 </WarpBackground>
 ```
 

@@ -225,7 +225,7 @@ function renderCodeFence(block) {
 	return `\`\`\`${block.lang || ""}\n${String(block.filecode).trim()}\n\`\`\``;
 }
 
-function renderCodeBlockGroup(blocks) {
+function renderCodeBlockGroup(blocks, filenameHeading = "####") {
 	if (blocks.length === 0) {
 		return "";
 	}
@@ -235,7 +235,9 @@ function renderCodeBlockGroup(blocks) {
 	}
 
 	return blocks
-		.map((block) => [`#### ${block.filename}`, "", renderCodeFence(block)].join("\n"))
+		.map((block) =>
+			[`${filenameHeading} ${block.filename}`, "", renderCodeFence(block)].join("\n")
+		)
 		.join("\n\n");
 }
 
@@ -333,17 +335,17 @@ async function getFallbackExamples(componentId, componentData, groupConfig) {
 	];
 }
 
-function renderPropsSection(propsTables) {
+function renderPropsSection(propsTables, heading = "##") {
 	if (!propsTables || propsTables.length === 0) {
-		return ["## Props", "", "No documented props."].join("\n");
+		return [`${heading} Props`, "", "No documented props."].join("\n");
 	}
 
-	const lines = ["## Props", ""];
+	const lines = [`${heading} Props`, ""];
 	const shouldShowSubheadings = propsTables.length > 1;
 
 	for (const table of propsTables) {
 		if (shouldShowSubheadings && table.name) {
-			lines.push(`### ${table.name}`, "");
+			lines.push(`${heading}# ${table.name}`, "");
 		}
 
 		if (table.desc) {
@@ -442,6 +444,70 @@ function buildMarkdown(componentId, componentData, examples, groupConfig) {
 	return lines.join("\n").replace(/\n{3,}/g, "\n\n");
 }
 
+function buildVariantMarkdown(page, { selection, variants, credit }, groupConfig) {
+	const lines = [
+		`# ${page.title}`,
+		"",
+		page.description,
+		"",
+		"## Choose a variant",
+		"",
+		selection,
+		"",
+	];
+
+	for (const { title, description, docs } of variants) {
+		lines.push(
+			`## ${title}`,
+			"",
+			description,
+			"",
+			"### Install",
+			"",
+			"```bash",
+			...getRegistryInstallLines(docs.id, groupConfig),
+			"```",
+			"",
+			"### Usage",
+			"",
+			renderCodeBlockGroup(toCodeBlocks(docs.usage?.code)),
+			"",
+			"### Examples",
+			""
+		);
+
+		for (const example of docs.examples ?? []) {
+			lines.push(`#### ${example.name}`, "");
+			if (example.description) lines.push(example.description, "");
+			lines.push(renderCodeBlockGroup(toCodeBlocks(example.code), "#####"), "");
+		}
+
+		lines.push(renderPropsSection(docs.props, "###"), "");
+	}
+
+	if (credit) {
+		lines.push("## Credits", "", `${credit.label} [${credit.name}](${credit.url}).`);
+	}
+
+	return lines.join("\n");
+}
+
+async function loadVariantDocs(server, componentId, groupConfig) {
+	const variantPath = path.join(groupConfig.componentsDir, componentId, "variants.ts");
+
+	try {
+		await fs.access(variantPath);
+	} catch (error) {
+		if (error.code === "ENOENT") return undefined;
+		throw error;
+	}
+
+	const { variantDocs } = await server.ssrLoadModule(
+		`${groupConfig.moduleBase}/${componentId}/variants.ts`
+	);
+	return variantDocs;
+}
+
 async function loadComponentData(server, componentId, groupConfig) {
 	const modulePath = `${groupConfig.moduleBase}/${componentId}/data.ts`;
 	const loadedModule = await server.ssrLoadModule(modulePath);
@@ -463,12 +529,17 @@ async function generateDocs(componentIds, groupConfig, options) {
 	try {
 		for (const componentId of componentIds) {
 			const componentData = await loadComponentData(server, componentId, groupConfig);
-			const examples =
-				componentData.examples && componentData.examples.length > 0
+			const variantDocs = await loadVariantDocs(server, componentId, groupConfig);
+			let markdown;
+
+			if (variantDocs) {
+				markdown = buildVariantMarkdown(componentData, variantDocs, groupConfig);
+			} else {
+				const examples = componentData.examples?.length
 					? componentData.examples
 					: await getFallbackExamples(componentId, componentData, groupConfig);
-
-			const markdown = buildMarkdown(componentId, componentData, examples, groupConfig);
+				markdown = buildMarkdown(componentId, componentData, examples, groupConfig);
+			}
 			const outputPath = path.join(groupConfig.componentsDir, componentId, "docs.md");
 
 			if (options.dryRun) {

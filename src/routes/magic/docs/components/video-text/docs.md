@@ -26,7 +26,10 @@ bun x shadcn-svelte@latest add https://sv-animations.vercel.app/r/video-text.jso
 </script>
 
 <div class="h-48 overflow-hidden">
-  <VideoText src="https://cdn.magicui.design/ocean-small.webm" content="OCEAN" />
+  <VideoText
+    src="https://cdn.magicui.design/ocean-small.webm"
+    content="OCEAN"
+  />
 </div>
 ```
 

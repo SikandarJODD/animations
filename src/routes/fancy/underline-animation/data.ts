@@ -28,9 +28,22 @@ const seo: SEO = {
 export const installBlock: InstallComponentDocs = {
 	packages: ["motion-sv", "runed"],
 	installCode: [
-		{ filename: "center-underline.svelte", filecode: CenterUnderlineRaw, lang: "svelte", isExpand: true },
-		{ filename: "comes-in-goes-out-underline.svelte", filecode: ComesInGoesOutUnderlineRaw, lang: "svelte" },
-		{ filename: "goes-out-comes-in-underline.svelte", filecode: GoesOutComesInUnderlineRaw, lang: "svelte" },
+		{
+			filename: "center-underline.svelte",
+			filecode: CenterUnderlineRaw,
+			lang: "svelte",
+			isExpand: true,
+		},
+		{
+			filename: "comes-in-goes-out-underline.svelte",
+			filecode: ComesInGoesOutUnderlineRaw,
+			lang: "svelte",
+		},
+		{
+			filename: "goes-out-comes-in-underline.svelte",
+			filecode: GoesOutComesInUnderlineRaw,
+			lang: "svelte",
+		},
 		{ filename: "index.ts", filecode: IndexTsRaw, lang: "typescript" },
 	],
 	folderStructure: `src/
@@ -68,18 +81,53 @@ export const data: ComponentDoc = {
 		{
 			name: "Shared props",
 			props: [
-				{ name: "children", type: "Snippet", required: true, description: "Text or content displayed inside the underline wrapper." },
-				{ name: "as", type: "keyof SvelteHTMLElements", default: '"span"', description: "Element rendered by the component." },
-				{ name: "class", type: "ClassValue", default: "undefined", description: "Classes merged onto the wrapper." },
-				{ name: "underlineHeightRatio", type: "number", default: "0.1", description: "Underline thickness relative to the font size." },
-				{ name: "underlinePaddingRatio", type: "number", default: "0.01", description: "Distance from the text relative to the font size." },
-				{ name: "transition", type: "Transition", description: "Motion transition used by the underline." },
+				{
+					name: "children",
+					type: "Snippet",
+					required: true,
+					description: "Text or content displayed inside the underline wrapper.",
+				},
+				{
+					name: "as",
+					type: "keyof SvelteHTMLElements",
+					default: '"span"',
+					description: "Element rendered by the component.",
+				},
+				{
+					name: "class",
+					type: "ClassValue",
+					default: "undefined",
+					description: "Classes merged onto the wrapper.",
+				},
+				{
+					name: "underlineHeightRatio",
+					type: "number",
+					default: "0.1",
+					description: "Underline thickness relative to the font size.",
+				},
+				{
+					name: "underlinePaddingRatio",
+					type: "number",
+					default: "0.01",
+					description: "Distance from the text relative to the font size.",
+				},
+				{
+					name: "transition",
+					type: "Transition",
+					description: "Motion transition used by the underline.",
+				},
 			],
 		},
 		{
 			name: "Directional variants",
 			props: [
-				{ name: "direction", type: '"left" | "right"', default: '"left"', description: "Starting side for ComesInGoesOutUnderline and GoesOutComesInUnderline." },
+				{
+					name: "direction",
+					type: '"left" | "right"',
+					default: '"left"',
+					description:
+						"Starting side for ComesInGoesOutUnderline and GoesOutComesInUnderline.",
+				},
 			],
 		},
 	],

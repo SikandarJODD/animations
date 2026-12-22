@@ -127,8 +127,7 @@ export const additionalExamples: FlowExample[] = [
 	},
 	{
 		name: "Overflow Detection",
-		description:
-			"Detect horizontal and vertical canvas overflow as the diagram changes size.",
+		description: "Detect horizontal and vertical canvas overflow as the diagram changes size.",
 		file: "overflow-detection.svelte",
 	},
 	{

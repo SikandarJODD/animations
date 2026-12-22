@@ -76,7 +76,7 @@ bun add spotify-url-info
 
 ## Props
 
-| Prop    | Type     | Default    | Description                                                                                    |
-| ------- | -------- | ---------- | ---------------------------------------------------------------------------------------------- |
-| `url`   | `string` | `required` | The Spotify track, album, playlist, or episode URL sent to the API route for preview metadata. |
+| Prop    | Type         | Default    | Description                                                                                    |
+| ------- | ------------ | ---------- | ---------------------------------------------------------------------------------------------- |
+| `url`   | `string`     | `required` | The Spotify track, album, playlist, or episode URL sent to the API route for preview metadata. |
 | `class` | `ClassValue` | `''`       | Custom classes merged onto the root card wrapper.                                              |

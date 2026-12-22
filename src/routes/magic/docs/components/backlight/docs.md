@@ -26,7 +26,7 @@ bun x shadcn-svelte@latest add https://sv-animations.vercel.app/r/backlight.json
 </script>
 
 <Backlight blur={20}>
-  <div class="rounded-xl bg-background p-8">Backlit content</div>
+  <div class="bg-background rounded-xl p-8">Backlit content</div>
 </Backlight>
 ```
 

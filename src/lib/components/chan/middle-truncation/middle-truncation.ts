@@ -94,13 +94,9 @@ export function computeTruncated(
 	while (low < high) {
 		const middle = Math.ceil((low + high) / 2);
 		const endLength =
-			minEnd === undefined
-				? Math.ceil(middle / 2)
-				: Math.max(Math.ceil(middle / 2), minEnd);
+			minEnd === undefined ? Math.ceil(middle / 2) : Math.max(Math.ceil(middle / 2), minEnd);
 		const startLength =
-			minEnd === undefined
-				? Math.floor(middle / 2)
-				: Math.max(0, middle - endLength);
+			minEnd === undefined ? Math.floor(middle / 2) : Math.max(0, middle - endLength);
 		const startText = text.slice(0, startLength);
 		const endText = text.slice(-endLength);
 
@@ -112,13 +108,8 @@ export function computeTruncated(
 	}
 
 	const endLength =
-		minEnd === undefined
-			? Math.ceil(low / 2)
-			: Math.max(Math.ceil(low / 2), minEnd);
-	const startLength =
-		minEnd === undefined
-			? Math.floor(low / 2)
-			: Math.max(0, low - endLength);
+		minEnd === undefined ? Math.ceil(low / 2) : Math.max(Math.ceil(low / 2), minEnd);
+	const startLength = minEnd === undefined ? Math.floor(low / 2) : Math.max(0, low - endLength);
 
 	return text.slice(0, startLength) + ellipsis + text.slice(-endLength);
 }

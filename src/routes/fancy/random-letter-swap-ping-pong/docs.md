@@ -40,7 +40,7 @@ bun add motion-sv runed
 
 ```svelte
 <script lang="ts">
-	import { RandomLetterSwapPingPong } from "#lib/components/fancy/random-letter-swap-ping-pong/index.js";
+  import { RandomLetterSwapPingPong } from "#lib/components/fancy/random-letter-swap-ping-pong/index.js";
 </script>
 
 <RandomLetterSwapPingPong label="Discover" staggerDuration={0.025} />
@@ -48,10 +48,10 @@ bun add motion-sv runed
 
 ## Props
 
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `label` | `string` | `required` | Text split into individually animated letters. |
-| `reverse` | `boolean` | `true` | Reverses the vertical direction of the letter swap. |
-| `transition` | `AnimationOptions` | `-` | Motion transition used for both letter layers. |
-| `staggerDuration` | `number` | `0.02` | Delay in seconds between letters in the shuffled order. |
-| `class` | `ClassValue` | `-` | Classes merged onto the outer span. |
+| Prop              | Type               | Default    | Description                                             |
+| ----------------- | ------------------ | ---------- | ------------------------------------------------------- |
+| `label`           | `string`           | `required` | Text split into individually animated letters.          |
+| `reverse`         | `boolean`          | `true`     | Reverses the vertical direction of the letter swap.     |
+| `transition`      | `AnimationOptions` | `-`        | Motion transition used for both letter layers.          |
+| `staggerDuration` | `number`           | `0.02`     | Delay in seconds between letters in the shuffled order. |
+| `class`           | `ClassValue`       | `-`        | Classes merged onto the outer span.                     |

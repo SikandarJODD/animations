@@ -78,7 +78,7 @@ bun x shadcn-svelte@latest add https://sv-animations.vercel.app/r/morphing-text.
 
 A component for Morphing Text.
 
-| Prop    | Type       | Default | Description                     |
-| ------- | ---------- | ------- | ------------------------------- |
+| Prop    | Type         | Default | Description                     |
+| ------- | ------------ | ------- | ------------------------------- |
 | `class` | `ClassValue` | `""`    | Additional CSS classes to apply |
-| `texts` | `string[]` | `[]`    | Array of texts to morph through |
+| `texts` | `string[]`   | `[]`    | Array of texts to morph through |

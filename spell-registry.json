@@ -52,7 +52,9 @@
 			"type": "registry:block",
 			"title": "Fallback Avatar",
 			"description": "A seeded canvas avatar with hover animation, WebGL rendering, and a deterministic 2D fallback path.",
-			"meta": { "categories": ["avatar", "canvas", "webgl", "hover", "generative", "medium-motion"] },
+			"meta": {
+				"categories": ["avatar", "canvas", "webgl", "hover", "generative", "medium-motion"]
+			},
 			"files": [
 				{
 					"path": "./src/lib/components/spell/fallback-avatar/fallback-avatar.svelte",
@@ -103,7 +105,9 @@
 			"type": "registry:block",
 			"title": "Bar Spinner",
 			"description": "A compact loading spinner made from twelve fading bars, ideal for inline waits, cards, dialogs, and button-adjacent status indicators.",
-			"meta": { "categories": ["loading", "feedback", "spinner", "automatic", "medium-motion"] },
+			"meta": {
+				"categories": ["loading", "feedback", "spinner", "automatic", "medium-motion"]
+			},
 			"files": [
 				{
 					"path": "./src/lib/components/spell/bar-spinner/bar-spinner.svelte",
@@ -144,7 +148,9 @@
 			"type": "registry:block",
 			"title": "Marquee",
 			"description": "A reusable horizontal or vertical marquee with optional fade edges and hover pause.",
-			"meta": { "categories": ["marquee", "content", "automatic", "hover", "fade", "medium-motion"] },
+			"meta": {
+				"categories": ["marquee", "content", "automatic", "hover", "fade", "medium-motion"]
+			},
 			"files": [
 				{
 					"path": "./src/lib/components/spell/marquee/marquee.svelte",
@@ -164,7 +170,16 @@
 			"type": "registry:block",
 			"title": "Logo Carousel",
 			"description": "A grouped logo carousel with staggered enter and exit motion between rotating sets.",
-			"meta": { "categories": ["logo", "carousel", "marketing", "automatic", "stagger", "medium-motion"] },
+			"meta": {
+				"categories": [
+					"logo",
+					"carousel",
+					"marketing",
+					"automatic",
+					"stagger",
+					"medium-motion"
+				]
+			},
 			"files": [
 				{
 					"path": "./src/lib/components/spell/logo-carousel/logo-carousel.svelte",
@@ -251,7 +266,9 @@
 			"type": "registry:block",
 			"title": "Blur Reveal",
 			"description": "A text-only blur and stagger reveal for hero copy, headings, and announcements.",
-			"meta": { "categories": ["text", "hero", "reveal", "blur", "stagger", "medium-motion"] },
+			"meta": {
+				"categories": ["text", "hero", "reveal", "blur", "stagger", "medium-motion"]
+			},
 			"files": [
 				{
 					"path": "./src/lib/components/spell/blur-reveal/blur-reveal.svelte",
@@ -272,7 +289,9 @@
 			"type": "registry:block",
 			"title": "Words Stagger",
 			"description": "A word-by-word blur and lift reveal for hero copy, launch messaging, and editorial headings.",
-			"meta": { "categories": ["text", "hero", "reveal", "blur", "stagger", "medium-motion"] },
+			"meta": {
+				"categories": ["text", "hero", "reveal", "blur", "stagger", "medium-motion"]
+			},
 			"files": [
 				{
 					"path": "./src/lib/utils/text-utils.ts",

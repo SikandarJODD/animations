@@ -34,10 +34,15 @@ const seo: SEO = {
 const installBlock: InstallComponentDocs = {
 	packages: ["motion-sv", "runed"],
 	installCode: [
-		{ filename: "index.ts", filecode: IndexTsRaw, lang: "typescript", isExpand: true, },
-		{ filename: "random-letter-swap-ping-pong.svelte", filecode: RandomLetterSwapPingPongSvelteRaw, lang: "svelte", }
+		{ filename: "index.ts", filecode: IndexTsRaw, lang: "typescript", isExpand: true },
+		{
+			filename: "random-letter-swap-ping-pong.svelte",
+			filecode: RandomLetterSwapPingPongSvelteRaw,
+			lang: "svelte",
+		},
 	],
-	folderStructure: "src/\n`-- lib/\n    `-- components/\n        `-- fancy/\n            `-- random-letter-swap-ping-pong/\n                |-- index.ts\n                `-- random-letter-swap-ping-pong.svelte",
+	folderStructure:
+		"src/\n`-- lib/\n    `-- components/\n        `-- fancy/\n            `-- random-letter-swap-ping-pong/\n                |-- index.ts\n                `-- random-letter-swap-ping-pong.svelte",
 };
 
 export const data: ComponentDoc = {

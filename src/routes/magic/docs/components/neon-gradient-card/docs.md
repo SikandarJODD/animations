@@ -22,7 +22,8 @@ Add the animation to your global CSS:
 
 ```css
 @theme inline {
-  --animate-background-position-spin: background-position-spin 3000ms infinite alternate;
+  --animate-background-position-spin: background-position-spin 3000ms infinite
+    alternate;
 
   @keyframes background-position-spin {
     0% {
@@ -42,9 +43,7 @@ Add the animation to your global CSS:
   import { NeonGradientCard } from "#lib/components/magic/neon-gradient-card/index.js";
 </script>
 
-<NeonGradientCard>
-  Neon card
-</NeonGradientCard>
+<NeonGradientCard>Neon card</NeonGradientCard>
 ```
 
 ## Preview

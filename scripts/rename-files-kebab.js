@@ -96,7 +96,8 @@ function moveFile(from, to, tracked, gitRoot, index) {
 				encoding: "utf8",
 			});
 
-			if (result.status !== 0) throw new Error(result.stderr.trim() || `Could not rename ${source}`);
+			if (result.status !== 0)
+				throw new Error(result.stderr.trim() || `Could not rename ${source}`);
 		}
 		return;
 	}

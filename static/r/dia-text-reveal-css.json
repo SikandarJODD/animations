@@ -1,0 +1,31 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "dia-text-reveal-css",
+	"title": "Dia Text Reveal CSS",
+	"type": "registry:block",
+	"description": "A CSS keyframe gradient sweep with viewport triggering and rotating text support.",
+	"dependencies": [
+		"motion-sv"
+	],
+	"meta": {
+		"categories": [
+			"text",
+			"reveal",
+			"gradient",
+			"scroll",
+			"css"
+		]
+	},
+	"files": [
+		{
+			"content": "<script lang=\"ts\">\n\timport { cn } from \"#lib/utils.js\";\n\timport { useInView, useReducedMotion } from \"motion-sv\";\n\timport type { SvelteHTMLElements } from \"svelte/elements\";\n\n\tconst DEFAULT_COLORS = [\"#c679c4\", \"#fa3d1d\", \"#ffb005\", \"#e1e1fe\", \"#0358f7\"];\n\n\ttype SpanProps = SvelteHTMLElements[\"span\"];\n\ttype DiaTextRevealCssProps = Omit<SpanProps, \"children\" | \"color\"> & {\n\t\ttext: string | string[];\n\t\tcolors?: string[];\n\t\ttextColor?: string;\n\t\tduration?: number;\n\t\tdelay?: number;\n\t\trepeat?: boolean;\n\t\trepeatDelay?: number;\n\t\ttriggerOnView?: boolean;\n\t\tonce?: boolean;\n\t};\n\n\tlet {\n\t\ttext,\n\t\tcolors = DEFAULT_COLORS,\n\t\ttextColor = \"var(--foreground, CanvasText)\",\n\t\tduration = 1.5,\n\t\tdelay = 0,\n\t\trepeat = false,\n\t\trepeatDelay = 0.5,\n\t\ttriggerOnView = true,\n\t\tonce = true,\n\t\tclass: className,\n\t\tstyle = \"\",\n\t\tonanimationend,\n\t\t...props\n\t}: DiaTextRevealCssProps = $props();\n\n\tlet viewport = $state<HTMLSpanElement | undefined>(undefined);\n\tlet cycle = $state({ textKey: \"\", count: 0 });\n\tlet timer: ReturnType<typeof setTimeout> | undefined;\n\n\tconst view = useInView(\n\t\t() => (triggerOnView ? viewport : undefined),\n\t\t() => ({ once, amount: 0.1 })\n\t);\n\tconst reducedMotion = useReducedMotion();\n\tconst playing = $derived((!triggerOnView || view.current) && !reducedMotion.current);\n\tconst texts = $derived(Array.isArray(text) ? text : [text]);\n\tconst textKey = $derived(JSON.stringify(texts));\n\tconst run = $derived(cycle.textKey === textKey ? cycle.count : 0);\n\tconst activeText = $derived(texts[run % texts.length] ?? \"\");\n\tconst repeatKey = $derived(playing && repeat && texts.length > 0 ? textKey : null);\n\n\t$effect(() => {\n\t\tif (repeatKey !== null) {\n\t\t\treturn () => clearTimeout(timer);\n\t\t}\n\t});\n\n\tconst handleAnimationEnd: NonNullable<SpanProps[\"onanimationend\"]> = (event) => {\n\t\tonanimationend?.(event);\n\t\tif (\n\t\t\tevent.target !== event.currentTarget ||\n\t\t\t!event.animationName.endsWith(\"dia-text-reveal-sweep\") ||\n\t\t\trepeatKey === null\n\t\t) {\n\t\t\treturn;\n\t\t}\n\n\t\tconst nextCycle = { textKey: repeatKey, count: run + 1 };\n\t\tclearTimeout(timer);\n\t\ttimer = setTimeout(() => {\n\t\t\tif (repeatKey === nextCycle.textKey) {\n\t\t\t\tcycle = nextCycle;\n\t\t\t}\n\t\t}, repeatDelay * 1000);\n\t};\n</script>\n\n<span bind:this={viewport} class=\"viewport\">\n\t{#key `${run}:${textKey}`}\n\t\t<span\n\t\t\t{...props}\n\t\t\tclass={cn(\"reveal leading-[100%]\", { playing }, className)}\n\t\t\tstyle=\"--reveal-duration: {duration}s; --reveal-delay: {delay}s; --reveal-base: {textColor}; --reveal-colors: {colors.length\n\t\t\t\t? colors.join(', ')\n\t\t\t\t: textColor}; {style}\"\n\t\t\tonanimationend={handleAnimationEnd}\n\t\t>\n\t\t\t{activeText}\n\t\t</span>\n\t{/key}\n</span>\n\n<style>\n\t.viewport {\n\t\tdisplay: inline-block;\n\t\tvertical-align: bottom;\n\t}\n\n\t.reveal {\n\t\tdisplay: inline-block;\n\t\twhite-space: nowrap;\n\t\tcolor: transparent;\n\t\tbackground-image: linear-gradient(\n\t\t\t90deg,\n\t\t\tvar(--reveal-base) 0%,\n\t\t\tvar(--reveal-base) 33.33%,\n\t\t\tvar(--reveal-colors),\n\t\t\ttransparent 66.67%,\n\t\t\ttransparent 100%\n\t\t);\n\t\tbackground-clip: text;\n\t\tbackground-size: 300% 100%;\n\t\tbackground-position: 100% 0;\n\t}\n\n\t.reveal.playing {\n\t\tanimation: dia-text-reveal-sweep var(--reveal-duration) ease-in-out var(--reveal-delay) both;\n\t}\n\n\t@keyframes dia-text-reveal-sweep {\n\t\tfrom {\n\t\t\tbackground-position: 100% 0;\n\t\t\tfilter: blur(1px);\n\t\t}\n\t\tto {\n\t\t\tbackground-position: 0 0;\n\t\t\tfilter: blur(0);\n\t\t}\n\t}\n\n\t@media (prefers-reduced-motion: reduce) {\n\t\t.reveal {\n\t\t\tcolor: var(--reveal-base);\n\t\t\tbackground-image: none;\n\t\t}\n\n\t\t.reveal.playing {\n\t\t\tanimation: none;\n\t\t}\n\t}\n</style>\n",
+			"type": "registry:component",
+			"target": "magic/dia-text-reveal-css/dia-text-reveal-css.svelte"
+		},
+		{
+			"content": "import DiaTextRevealCss from \"./dia-text-reveal-css.svelte\";\n\nexport { DiaTextRevealCss };\n",
+			"type": "registry:file",
+			"target": "magic/dia-text-reveal-css/index.ts"
+		}
+	]
+}

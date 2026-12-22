@@ -54,6 +54,6 @@ bun x shadcn-svelte@latest add https://sv-animations.vercel.app/r/shiny-button.j
 
 A component for Shiny Button.
 
-| Prop    | Type     | Default | Description                     |
-| ------- | -------- | ------- | ------------------------------- |
+| Prop    | Type         | Default | Description                     |
+| ------- | ------------ | ------- | ------------------------------- |
 | `class` | `ClassValue` | `""`    | Additional CSS classes to apply |

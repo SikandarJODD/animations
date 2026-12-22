@@ -117,7 +117,11 @@
 									>
 										<span>{project.title}</span>
 										{#if project.badge}
-											<Badge variant={project.badgeVariant} size="sm" class="shrink-0">
+											<Badge
+												variant={project.badgeVariant}
+												size="sm"
+												class="shrink-0"
+											>
 												{project.badge}
 											</Badge>
 										{/if}

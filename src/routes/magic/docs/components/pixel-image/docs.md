@@ -25,7 +25,9 @@ bun x shadcn-svelte@latest add https://sv-animations.vercel.app/r/pixel-image.js
   import { PixelImage } from "#lib/components/magic/pixel-image/index.js";
 </script>
 
-<PixelImage src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee" />
+<PixelImage
+  src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee"
+/>
 ```
 
 ## Preview

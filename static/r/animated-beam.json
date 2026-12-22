@@ -43,7 +43,7 @@
 			"target": "magic/animated-beam/use-path-calculator.svelte.ts"
 		},
 		{
-			"content": "import { onMount } from \"svelte\";\n\nexport function useResizeObserver(getContainerRef: () => HTMLElement | null, callback: () => void) {\n\tonMount(() => {\n\t\tconst containerRef = getContainerRef();\n\t\tif (!containerRef) return;\n\n\t\tconst resizeObserver = new ResizeObserver(() => {\n\t\t\tcallback();\n\t\t});\n\n\t\tresizeObserver.observe(containerRef);\n\n\t\t// Initial call\n\t\tcallback();\n\n\t\treturn () => {\n\t\t\tresizeObserver.disconnect();\n\t\t};\n\t});\n}\n",
+			"content": "import { untrack } from \"svelte\";\n\nexport function useResizeObserver(getContainerRef: () => HTMLElement | null, callback: () => void) {\n\t$effect(() => {\n\t\tconst containerRef = getContainerRef();\n\t\tif (!containerRef) return;\n\n\t\tconst resizeObserver = new ResizeObserver(() => {\n\t\t\tcallback();\n\t\t});\n\n\t\tresizeObserver.observe(containerRef);\n\n\t\tuntrack(callback);\n\n\t\treturn () => {\n\t\t\tresizeObserver.disconnect();\n\t\t};\n\t});\n}\n",
 			"type": "registry:file",
 			"target": "magic/animated-beam/use-resize-observer.svelte.ts"
 		}

@@ -40,7 +40,7 @@ bun add motion-sv runed
 
 ```svelte
 <script lang="ts">
-	import { LetterSwapPingPong } from "#lib/components/fancy/letter-swap-ping-pong/index.js";
+  import { LetterSwapPingPong } from "#lib/components/fancy/letter-swap-ping-pong/index.js";
 </script>
 
 <LetterSwapPingPong label="Explore" staggerFrom="center" />
@@ -48,11 +48,11 @@ bun add motion-sv runed
 
 ## Props
 
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `label` | `string` | `required` | Text split into individually animated letters. |
-| `reverse` | `boolean` | `true` | Reverses the vertical direction of the letter swap. |
-| `transition` | `AnimationOptions` | `-` | Motion transition used for both letter layers. |
-| `staggerDuration` | `number` | `0.03` | Delay in seconds between consecutive letters. |
-| `staggerFrom` | `"first" \| "last" \| "center" \| number` | `"first"` | Letter or position from which the stagger begins. |
-| `class` | `ClassValue` | `-` | Classes merged onto the outer span. |
+| Prop              | Type                                      | Default    | Description                                         |
+| ----------------- | ----------------------------------------- | ---------- | --------------------------------------------------- |
+| `label`           | `string`                                  | `required` | Text split into individually animated letters.      |
+| `reverse`         | `boolean`                                 | `true`     | Reverses the vertical direction of the letter swap. |
+| `transition`      | `AnimationOptions`                        | `-`        | Motion transition used for both letter layers.      |
+| `staggerDuration` | `number`                                  | `0.03`     | Delay in seconds between consecutive letters.       |
+| `staggerFrom`     | `"first" \| "last" \| "center" \| number` | `"first"`  | Letter or position from which the stagger begins.   |
+| `class`           | `ClassValue`                              | `-`        | Classes merged onto the outer span.                 |

@@ -26,7 +26,9 @@
 	type TabValue = "preview" | "code";
 	let value = $state<TabValue>("preview");
 	let retryKey = $state(0);
-	let deferredCode = $derived(value === "code" && typeof code === "function" ? code() : undefined);
+	let deferredCode = $derived(
+		value === "code" && typeof code === "function" ? code() : undefined
+	);
 
 	function handleRetry() {
 		retryKey += 1;
@@ -130,7 +132,9 @@
 					{:then source}
 						{@render renderCode(source)}
 					{:catch}
-						<p class="text-muted-foreground p-6" role="alert">Could not load the source.</p>
+						<p class="text-muted-foreground p-6" role="alert">
+							Could not load the source.
+						</p>
 					{/await}
 				{:else if typeof code !== "function"}
 					{@render renderCode(code)}

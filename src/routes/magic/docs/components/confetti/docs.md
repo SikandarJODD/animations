@@ -84,6 +84,6 @@ bun x shadcn-svelte@latest add https://sv-animations.vercel.app/r/confetti.json
 
 A component for Confetti.
 
-| Prop    | Type     | Default | Description                     |
-| ------- | -------- | ------- | ------------------------------- |
+| Prop    | Type         | Default | Description                     |
+| ------- | ------------ | ------- | ------------------------------- |
 | `class` | `ClassValue` | `""`    | Additional CSS classes to apply |

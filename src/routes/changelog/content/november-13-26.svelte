@@ -22,7 +22,9 @@
 						aria-hidden="true"
 						class="bg-muted-foreground/45 mt-[0.78em] size-1 rounded-full"
 					></span>
-					<span class="min-w-0">Refined component examples and responsive layouts across the site.</span>
+					<span class="min-w-0"
+						>Refined component examples and responsive layouts across the site.</span
+					>
 				</li>
 
 				<li class="grid grid-cols-[0.65rem_1fr] gap-2">

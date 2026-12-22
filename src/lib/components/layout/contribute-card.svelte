@@ -10,7 +10,9 @@
 	const iconClass = "size-3.5 shrink-0";
 </script>
 
-<div class={`border-border/60 min-[1250px]:mt-4 min-[1250px]:border-t min-[1250px]:pt-2.5 ${className}`}>
+<div
+	class={`border-border/60 min-[1250px]:mt-4 min-[1250px]:border-t min-[1250px]:pt-2.5 ${className}`}
+>
 	<h2 class="text-sm font-semibold min-[1250px]:text-xs min-[1250px]:font-medium">Contribute</h2>
 
 	<nav aria-label="Contribute" class="mt-1 max-[1250px]:-mx-2 min-[1250px]:mt-3">
