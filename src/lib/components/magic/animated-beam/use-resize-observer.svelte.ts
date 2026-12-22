@@ -1,7 +1,7 @@
-import { onMount } from "svelte";
+import { untrack } from "svelte";
 
 export function useResizeObserver(getContainerRef: () => HTMLElement | null, callback: () => void) {
-	onMount(() => {
+	$effect(() => {
 		const containerRef = getContainerRef();
 		if (!containerRef) return;
 
@@ -11,8 +11,7 @@ export function useResizeObserver(getContainerRef: () => HTMLElement | null, cal
 
 		resizeObserver.observe(containerRef);
 
-		// Initial call
-		callback();
+		untrack(callback);
 
 		return () => {
 			resizeObserver.disconnect();

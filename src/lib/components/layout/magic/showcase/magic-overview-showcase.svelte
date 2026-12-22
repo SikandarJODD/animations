@@ -159,14 +159,14 @@
 			{@render panel("All", "grid gap-2 sm:grid-cols-2 lg:auto-rows-[minmax(13rem,auto)] lg:grid-cols-3", allCards)}
 
 			{#snippet componentCards()}
-				{@render card("orbiting-circles", "sm:row-span-2 sm:h-auto lg:col-span-2")}
-				{@render card("glyph-matrix", "h-80 sm:h-84")}
-				{@render card("animated-background", "sm:h-52")}
-				{@render card("flow", flowCardClass)}
+				{@render card("orbiting-circles", "h-80 sm:col-span-2")}
+				{@render card("glyph-matrix", "h-80 lg:col-start-3 lg:row-start-1 lg:row-span-2 lg:h-auto lg:min-h-0 [&_[data-slot=frame-panel]>div>div]:h-full")}
+				{@render card("flow", "h-80 [&_[data-testid=flow-contents]_ul]:gap-4 [&_[data-slot=frame-panel]>div>div]:px-2!")}
+				{@render card("animated-background", "h-64 sm:col-span-2 lg:col-span-1 lg:h-80")}
 				{@render card("lens", lensCardClass)}
-				{@render card("marquee", "h-80 sm:col-span-full")}
+				{@render card("marquee", "h-80 sm:col-span-2 lg:h-[32rem]")}
 			{/snippet}
-			{@render panel("Components", "grid gap-2 sm:grid-cols-2 lg:grid-cols-3", componentCards)}
+			{@render panel("Components", "grid gap-2 sm:grid-cols-2 lg:grid-cols-3 lg:grid-rows-[20rem_20rem_auto]", componentCards)}
 
 			{#snippet textCards()}
 				{@render card("dia-text-reveal", "lg:col-span-2")}
@@ -183,12 +183,12 @@
 			{@render panel("Text Animations", "grid gap-2 sm:grid-cols-2 lg:grid-cols-3", textCards)}
 
 			{#snippet specialEffectCards()}
-				{@render card("border-beam", "h-88 sm:col-span-2 lg:h-96")}
-				{@render card("shine-border", "h-104 sm:col-span-2 lg:col-span-1 lg:h-96 [&_[data-slot=frame-panel]]:px-4")}
+				{@render card("border-beam", "h-88 sm:col-span-2 lg:h-auto")}
+				{@render card("shine-border", "h-auto min-h-[30rem] sm:col-span-2 lg:col-span-1 [&_[data-slot=frame-panel]]:p-5 sm:[&_[data-slot=frame-panel]]:p-6")}
 				{@render card("magic-card", "h-88 sm:col-span-2 lg:h-96")}
 				{@render card("glare-hover", "h-56 sm:col-span-2 lg:col-span-1 lg:h-auto")}
-				{@render card("animated-beam", "h-88 lg:col-span-2")}
-				{@render card("animated-theme-toggler", "h-64 lg:h-88 [&_button]:grid [&_button]:size-14 [&_button]:cursor-pointer [&_button]:place-items-center [&_button]:rounded-full [&_button]:border [&_button]:bg-muted")}
+				{@render card("animated-beam", "h-88 sm:col-span-2")}
+				{@render card("animated-theme-toggler", "h-64 sm:col-span-2 lg:col-span-1 lg:h-88 [&_button]:grid [&_button]:size-14 [&_button]:cursor-pointer [&_button]:place-items-center [&_button]:rounded-full [&_button]:border [&_button]:bg-muted")}
 				{@render card("meteors", "h-96 sm:col-span-full [&_[data-slot=frame-panel]>div>div]:h-full [&_[data-slot=frame-panel]>div>div]:max-w-none [&_[data-slot=frame-panel]>div>div]:border-0")}
 			{/snippet}
 			{@render panel("Special Effects", "grid gap-2 sm:grid-cols-2 lg:grid-cols-3", specialEffectCards)}
