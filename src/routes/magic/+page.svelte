@@ -1,6 +1,7 @@
 <script lang="ts">
-	import MagicOverviewHero from "#lib/components/layout/magic/magic-overview-hero.svelte";
+	// import MagicOverviewHero from "#lib/components/layout/magic/magic-overview-hero.svelte";
 	import MagicOverviewShowcase from "#lib/components/layout/magic/magic-overview-showcase.svelte";
+	import NewMagicHero from "#lib/components/layout/magic/new-magic-hero.svelte";
 	import { seo_config } from "#lib/config/seo.js";
 	import { JsonLd, MetaTags } from "svelte-meta-tags";
 
@@ -87,7 +88,8 @@
 />
 <JsonLd schema={jsonLd} />
 
-<div class="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
-	<MagicOverviewHero />
+<div class="w-full">
+	<NewMagicHero />
+	<!-- <MagicOverviewHero /> -->
 	<MagicOverviewShowcase />
 </div>
