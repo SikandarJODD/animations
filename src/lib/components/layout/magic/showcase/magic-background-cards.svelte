@@ -67,7 +67,7 @@
 {/snippet}
 
 <div
-	class="grid min-w-0 grid-cols-1 gap-2 @min-[40rem]/showcase:grid-cols-2 @min-[60rem]/showcase:grid-cols-3"
+	class="grid min-w-0 grid-cols-1 gap-3 @min-[40rem]/showcase:grid-cols-2 @min-[40rem]/showcase:gap-4 @min-[60rem]/showcase:grid-cols-3"
 >
 	{@render background("animated-grid-pattern", animatedGrid, "@min-[60rem]/showcase:col-span-2")}
 	{@render background("dot-pattern", dots)}

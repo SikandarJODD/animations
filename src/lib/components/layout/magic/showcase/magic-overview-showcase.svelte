@@ -89,10 +89,14 @@
 		"Other",
 	];
 	const showcaseGrid = "@min-[40rem]/showcase:grid-cols-2 @min-[60rem]/showcase:grid-cols-3";
+	const showcaseGap = "gap-3 @min-[40rem]/showcase:gap-4";
+	const tallCardClass = "h-auto min-h-80 @min-[60rem]/showcase:min-h-88";
 	const flowPreviewClass =
 		"[&_[data-slot=frame-panel]>div>div]:px-2! [&_[data-testid=flow-contents]_ul]:gap-3 @min-[24rem]/preview:[&_[data-testid=flow-contents]_ul]:gap-16";
 	const lensCardClass =
-		"h-auto min-h-[26rem] @min-[40rem]/showcase:col-span-2 @min-[60rem]/showcase:col-span-1 @min-[60rem]/showcase:min-h-[32rem] [&_[data-slot=frame-panel]]:p-3 [&_[data-slot=card]]:w-full [&_[data-slot=card-footer]]:flex-wrap [&_[data-slot=card-footer]]:gap-2 [&_[data-slot=card-footer]]:space-x-0 [&_img]:h-[clamp(8rem,55cqw,13rem)] [&_img]:w-full [&_img]:object-cover";
+		"h-auto min-h-[32rem] @min-[40rem]/showcase:col-span-2 @min-[60rem]/showcase:col-span-1 @min-[60rem]/showcase:min-h-[38rem] [&_[data-slot=frame-panel]]:p-4 [&_[data-slot=card]]:w-full [&_[data-slot=card-footer]]:flex-wrap [&_[data-slot=card-footer]]:gap-2 [&_[data-slot=card-footer]]:space-x-0 [&_img]:aspect-[4/3] [&_img]:min-h-48 [&_img]:max-h-68 [&_img]:w-full [&_img]:object-cover";
+	const marqueeCardClass =
+		"h-auto min-h-[27rem] @min-[60rem]/showcase:min-h-[34rem] [&_[data-slot=frame-panel]>div>div]:gap-4";
 	const shineBorderCardClass =
 		"h-auto min-h-96 @min-[40rem]/showcase:col-span-2 @min-[60rem]/showcase:col-span-1 [&_[data-slot=frame-panel]]:p-3";
 	const animatedBackgroundClass =
@@ -110,7 +114,8 @@
 	<Tabs.Content value={title} class="min-w-0">
 		<Frame.Panel
 			class={cn(
-				"grid min-w-0 grid-cols-1 gap-2 border-none p-px shadow-none outline-none before:shadow-none!",
+				"grid min-w-0 grid-cols-1 border-none p-px shadow-none outline-none before:shadow-none!",
+				showcaseGap,
 				className
 			)}
 		>
@@ -120,9 +125,15 @@
 {/snippet}
 
 {#snippet patternCards()}
-	<div class="col-span-full grid min-w-0 grid-cols-1 gap-2 @min-[40rem]/showcase:grid-cols-2">
-		{@render card("striped-pattern", "h-[22rem]")}
-		{@render card("ripple", "h-[22rem]")}
+	{@const patternHeight = "h-104 @min-[40rem]/showcase:h-[31rem]"}
+	<div
+		class={cn(
+			"col-span-full grid min-w-0 grid-cols-1 @min-[40rem]/showcase:grid-cols-2",
+			showcaseGap
+		)}
+	>
+		{@render card("striped-pattern", patternHeight)}
+		{@render card("ripple", patternHeight)}
 	</div>
 {/snippet}
 
@@ -150,22 +161,22 @@
 	{@render card("shine-border", shineBorderCardClass)}
 	{@render card("magic-card", "h-88 @min-[40rem]/showcase:col-span-2 @min-[60rem]/showcase:h-96")}
 	{@render card("glare-hover", "@min-[60rem]/showcase:h-auto")}
-	{@render card("line-shadow-text", "@min-[60rem]/showcase:h-auto")}
+	{@render card("line-shadow-text", tallCardClass)}
 	{@render card(
 		"pixel-image",
 		"h-80 @min-[60rem]/showcase:col-span-2 @min-[60rem]/showcase:row-span-2 @min-[60rem]/showcase:h-auto"
 	)}
-	{@render card("backlight", "@min-[60rem]/showcase:h-auto")}
-	<div class={cn("col-span-full grid min-w-0 grid-cols-1 items-start gap-2", showcaseGrid)}>
+	{@render card("backlight", tallCardClass)}
+	<div class={cn("col-span-full grid min-w-0 grid-cols-1", showcaseGrid, showcaseGap)}>
 		{@render card(
 			"flow",
 			cn(
-				"h-80 @min-[40rem]/showcase:col-span-2 @min-[60rem]/showcase:h-[32rem]",
+				"h-80 @min-[40rem]/showcase:col-span-2 @min-[60rem]/showcase:h-auto",
 				flowPreviewClass
 			)
 		)}
 		{@render card("lens", lensCardClass)}
-		{@render card("marquee", "h-80 @min-[40rem]/showcase:col-span-full")}
+		{@render card("marquee", cn(marqueeCardClass, "col-span-full"))}
 		{@render patternCards()}
 	</div>
 {/snippet}
@@ -185,10 +196,7 @@
 		)
 	)}
 	{@render card("lens", lensCardClass)}
-	{@render card(
-		"marquee",
-		"h-80 @min-[40rem]/showcase:col-span-2 @min-[60rem]/showcase:h-[32rem]"
-	)}
+	{@render card("marquee", cn(marqueeCardClass, "@min-[40rem]/showcase:col-span-2"))}
 {/snippet}
 
 {#snippet textCards()}
@@ -198,7 +206,7 @@
 	{@render card("hyper-text", "@min-[60rem]/showcase:h-52")}
 	{@render card(
 		"line-shadow-text",
-		"@min-[40rem]/showcase:col-span-2 @min-[60rem]/showcase:col-span-1 @min-[60rem]/showcase:h-52"
+		cn(tallCardClass, "@min-[40rem]/showcase:col-span-2 @min-[60rem]/showcase:col-span-1")
 	)}
 	{@render card("animated-gradient-text", "h-80 @min-[60rem]/showcase:col-span-2")}
 	{@render card(
@@ -261,8 +269,10 @@
 {/snippet}
 
 <section id="showcase" class="@container/showcase px-1" aria-label="Magic component showcase">
-	<Frame.Root class="dark:bg-background min-h-[calc(100svh-3.8rem)] border bg-white p-1.5">
-		<Tabs.Root value="All" class="min-w-0 gap-1">
+	<Frame.Root
+		class="dark:bg-background min-h-[calc(100svh-3.8rem)] border bg-white p-2 @min-[40rem]/showcase:p-3"
+	>
+		<Tabs.Root value="All" class="min-w-0 gap-3">
 			<Tabs.List
 				aria-label="Component categories"
 				class="w-full flex-wrap justify-start gap-1 bg-transparent p-0 group-data-horizontal/tabs:h-auto"
