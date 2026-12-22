@@ -10,7 +10,12 @@
 		preview: Preview,
 		children,
 		class: className,
-	}: { item: MagicComponent; preview?: Component; children?: Snippet; class?: ClassValue } = $props();
+	}: {
+		item: MagicComponent;
+		preview?: Component;
+		children?: Snippet;
+		class?: ClassValue;
+	} = $props();
 </script>
 
 <article class={cn("min-w-0", (Preview || children) && "h-72", className)}>
@@ -35,9 +40,25 @@
 		<Frame.Footer class="mt-auto p-0">
 			<a
 				href={item.href}
-				class="hover:bg-muted text-muted-foreground block px-2 pt-1.5 pb-1 text-sm font-medium capitalize"
+				class="group hover:bg-muted text-muted-foreground flex items-center justify-between gap-2 px-2 pt-1.5 pb-1 text-sm font-medium capitalize"
 			>
-				{item.name}
+				<span class="group-hover:text-primary transition-all duration-150">{item.name}</span
+				>
+				<svg
+					xmlns="http://www.w3.org/2000/svg"
+					class="group-hover:text-primary transition-all duration-200"
+					width="1em"
+					height="1em"
+					viewBox="0 0 24 24"
+					><!-- Icon from andrsrxn/icons by Andrés Raxón - https://github.com/andrsrxn/icons/blob/main/LICENSE --><path
+						fill="none"
+						stroke="currentColor"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						stroke-width="1.5"
+						d="M7.21 5.78h7c1.9 0 2.84 0 3.42.58s.59 1.53.59 3.41v7.02M5.78 18.22L16.85 7.15"
+					/></svg
+				>
 			</a>
 		</Frame.Footer>
 	</Frame.Root>
