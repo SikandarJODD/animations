@@ -42,7 +42,7 @@
 		</div>
 		<div class="mt-5 flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
 			<div class="flex flex-wrap items-center gap-2">
-				<Button href="#showcase" variant="secondary" class="rounded-full px-3">
+				<Button href="#showcase" class="rounded-full px-3">
 					View Components
 					<ArrowDown data-icon="inline-end" />
 				</Button>
@@ -50,8 +50,8 @@
 					href="https://github.com/sponsors/SikandarJODD"
 					target="_blank"
 					rel="noopener noreferrer"
-					variant="ghost"
-					class="text-muted-foreground rounded-full"
+					variant="secondary"
+					class="rounded-full px-4"
 				>
 					Support my Work
 				</Button>

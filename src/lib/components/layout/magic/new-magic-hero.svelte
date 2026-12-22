@@ -66,13 +66,13 @@
 		</div>
 	</div>
 	<Button
-		href="https://github.com/SikandarJODD/cnblocks"
+		href="https://github.com/SikandarJODD/animations"
 		target="_blank"
 		rel="noopener noreferrer"
 		variant="secondary"
 		size="sm"
 		class="text-muted-foreground hover:text-primary/80 absolute right-1 bottom-1 hidden rounded-lg shadow-none [corner-shape:superellipse(1)] md:flex"
-		aria-label="View cnblocks on GitHub"
+		aria-label="View Svelte Animations on GitHub"
 	>
 		<svg
 			xmlns="http://www.w3.org/2000/svg"

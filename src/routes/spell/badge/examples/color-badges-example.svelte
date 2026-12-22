@@ -18,5 +18,6 @@
 	<Badge variant="lime">Lime</Badge>
 	<Badge variant="emerald">Emerald</Badge>
 	<Badge variant="sky">Sky</Badge>
+	<Badge variant="slate">Slate</Badge>
 	<Badge variant="fuchsia">Fuchsia</Badge>
 </div>
