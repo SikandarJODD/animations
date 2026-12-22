@@ -1,7 +1,7 @@
 <script lang="ts">
 	// import MagicOverviewHero from "#lib/components/layout/magic/magic-overview-hero.svelte";
-	import MagicOverviewShowcase from "#lib/components/layout/magic/magic-overview-showcase.svelte";
 	import NewMagicHero from "#lib/components/layout/magic/new-magic-hero.svelte";
+	import MagicOverviewShowcase from "#lib/components/layout/magic/showcase/magic-overview-showcase.svelte";
 	import { seo_config } from "#lib/config/seo.js";
 	import { JsonLd, MetaTags } from "svelte-meta-tags";
 
