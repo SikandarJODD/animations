@@ -145,7 +145,7 @@ export const magicUIComponents: MagicComponent[] = [
 		name: "Dia Text Reveal",
 		href: "/magic/docs/components/dia-text-reveal",
 		category: "Text Animations",
-		desc: "A CSS-only sweeping gradient text reveal with viewport triggering and rotating text support.",
+		desc: "A sweeping gradient text reveal with viewport triggering and rotating text support.",
 	},
 	{
 		id: "dither-shader",

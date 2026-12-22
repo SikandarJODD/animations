@@ -235,8 +235,10 @@
 		"name": "dia-text-reveal",
 		"title": "Dia Text Reveal",
 		"type": "registry:block",
-		"description": "A CSS-only sweeping gradient text reveal with viewport triggering and rotating text support.",
-		"dependencies": [],
+		"description": "A sweeping gradient text reveal with viewport triggering and rotating text support.",
+		"dependencies": [
+			"motion-sv"
+		],
 		"registryDependencies": [],
 		"meta": {
 			"categories": [

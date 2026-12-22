@@ -1,21 +1,25 @@
 # Dia Text Reveal
 
-A CSS-only sweeping gradient text reveal with viewport triggering and rotating text support.
+A sweeping gradient text reveal with viewport triggering and rotating text support.
 
 ## Installation
 
 ```bash
 # npm
 npx shadcn-svelte@latest add https://sv-animations.vercel.app/r/dia-text-reveal.json
+npm install motion-sv
 
 # yarn
 npx shadcn-svelte@latest add https://sv-animations.vercel.app/r/dia-text-reveal.json
+yarn add motion-sv
 
 # pnpm
 pnpm dlx shadcn-svelte@latest add https://sv-animations.vercel.app/r/dia-text-reveal.json
+pnpm add motion-sv
 
 # bun
 bun x shadcn-svelte@latest add https://sv-animations.vercel.app/r/dia-text-reveal.json
+bun add motion-sv
 ```
 
 ## Preview

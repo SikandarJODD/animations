@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { cn } from "#lib/utils.js";
-	import { untrack } from "svelte";
+	import { useInView, useReducedMotion } from "motion-sv";
+	import { tick, untrack } from "svelte";
 	import type { ClassValue, HTMLAttributes } from "svelte/elements";
 
 	const DEFAULT_COLORS = ["#c679c4", "#fa3d1d", "#ffb005", "#e1e1fe", "#0358f7"];
@@ -79,16 +80,22 @@
 	let spanRef = $state<HTMLSpanElement | null>(null);
 	let activeIndex = $state(0);
 	let measuredWidths = $state<number[]>([]);
-	let inView = $state(false);
-	let prefersReducedMotion = $state(false);
+	let playing = $state(false);
 
 	let hasPlayed = false;
 	let previousTextKey = "";
 	let timerRef: ReturnType<typeof setTimeout> | undefined;
 
+	const prefersReducedMotion = useReducedMotion();
+	const view = useInView(
+		() => (triggerOnView ? spanRef : null),
+		() => ({ once, amount: 0.1 })
+	);
+
 	const texts = $derived(Array.isArray(text) ? text : [text]);
 	const textKey = $derived(texts.join("\0"));
 	const isMulti = $derived(texts.length > 1);
+	const inView = $derived(triggerOnView ? view.current : true);
 
 	const fixedW = $derived(
 		isMulti && fixedWidth && measuredWidths.length > 0 ? Math.max(...measuredWidths) : undefined
@@ -100,71 +107,27 @@
 			: undefined
 	);
 
-	const rootStyle = $derived.by(() => {
-		const styles = [
-			"color: transparent",
-			"-webkit-text-fill-color: transparent",
-			`background-image: ${buildGradient(colors, textColor)}`,
-			"background-clip: text",
-			"-webkit-background-clip: text",
-			"background-size: 300% 100%",
-			`background-position: ${prefersReducedMotion ? "0 0" : "100% 0"}`,
-			`--chroma-duration: ${duration}s`,
-			`--chroma-delay: ${delay}s`,
-		];
-
-		if (isMulti) {
-			styles.push(
-				"display: inline-block",
-				"overflow: hidden",
-				"white-space: nowrap",
-				"vertical-align: bottom"
-			);
-		}
-
-		const width = fixedW ?? animatedW;
-		if (width != null) {
-			styles.push(`width: ${width}px`);
-		}
-
-		if (animatedW != null) {
-			styles.push("transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1)");
-		}
-
-		if (styleProp) {
-			styles.push(styleProp);
-		}
-
-		return `${styles.join("; ")};`;
-	});
+	const gradient = $derived(buildGradient(colors, textColor));
+	const width = $derived(fixedW ?? animatedW);
+	const widthValue = $derived(width != null ? `${width}px` : "auto");
 
 	function clearCycle() {
 		clearTimeout(timerRef);
 		timerRef = undefined;
 	}
 
-	function restartAnimation() {
-		const element = spanRef;
-		if (!element) {
-			return;
-		}
-
-		element.style.animation = "none";
-		void element.offsetWidth;
-		element.style.animation = "";
-	}
-
-	function play() {
-		if (
-			!spanRef ||
-			prefersReducedMotion ||
-			window.matchMedia("(prefers-reduced-motion: reduce)").matches
-		) {
+	async function play() {
+		if (prefersReducedMotion.current) {
 			return;
 		}
 
 		clearCycle();
-		restartAnimation();
+		playing = false;
+		await tick();
+
+		if (spanRef && inView && !prefersReducedMotion.current) {
+			playing = true;
+		}
 	}
 
 	function handleAnimationEnd(event: AnimationEvent) {
@@ -174,56 +137,9 @@
 
 		timerRef = setTimeout(() => {
 			activeIndex = (activeIndex + 1) % texts.length;
-			play();
+			void play();
 		}, repeatDelay * 1000);
 	}
-
-	$effect(() => {
-		const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-		const update = () => {
-			prefersReducedMotion = media.matches;
-		};
-
-		update();
-		media.addEventListener("change", update);
-		return () => media.removeEventListener("change", update);
-	});
-
-	$effect(() => {
-		const element = spanRef;
-		if (!triggerOnView) {
-			untrack(() => {
-				inView = true;
-			});
-			return;
-		}
-
-		if (!element) {
-			return;
-		}
-
-		untrack(() => {
-			inView = false;
-		});
-
-		const observer = new IntersectionObserver(
-			(entries) => {
-				const entry = entries[0];
-				if (!entry) {
-					return;
-				}
-
-				inView = entry.isIntersecting;
-				if (entry.isIntersecting && once) {
-					observer.disconnect();
-				}
-			},
-			{ threshold: 0.1 }
-		);
-
-		observer.observe(element);
-		return () => observer.disconnect();
-	});
 
 	$effect(() => {
 		if (textKey === previousTextKey) {
@@ -258,21 +174,15 @@
 	});
 
 	$effect(() => {
-		const reducedMotion = prefersReducedMotion;
+		const reducedMotion = prefersReducedMotion.current;
 		const visible = inView;
 		const playOnce = once;
 		textKey;
 
-		if (reducedMotion) {
+		if (reducedMotion || !visible) {
 			untrack(() => {
-				clearCycle();
-			});
-			return;
-		}
-
-		if (!visible) {
-			untrack(() => {
-				if (!playOnce) {
+				playing = false;
+				if (!visible && !playOnce) {
 					hasPlayed = false;
 				}
 				clearCycle();
@@ -288,7 +198,7 @@
 
 		untrack(() => {
 			hasPlayed = true;
-			play();
+			void play();
 		});
 
 		return clearCycle;
@@ -297,9 +207,9 @@
 
 <span
 	bind:this={spanRef}
-	class={cn("chroma align-bottom leading-[100%] text-inherit", className)}
-	class:playing={inView && !prefersReducedMotion}
-	style={rootStyle}
+	class={cn("chroma align-bottom leading-[100%] text-inherit", isMulti && "multi", className)}
+	class:playing
+	style="--chroma-duration: {duration}s; --chroma-delay: {delay}s; --chroma-gradient: {gradient}; --chroma-width: {widthValue}; {styleProp}"
 	onanimationend={handleAnimationEnd}
 	{...props}
 >
@@ -308,14 +218,29 @@
 
 <style>
 	.chroma {
-		animation: chroma-sweep var(--chroma-duration, 1.5s) ease-in-out var(--chroma-delay, 0s)
-			both;
-		animation-play-state: paused;
-		will-change: background-position, filter;
+		color: transparent;
+		background-image: var(
+			--chroma-gradient,
+			linear-gradient(90deg, var(--foreground), var(--foreground))
+		);
+		background-clip: text;
+		background-size: 300% 100%;
+		background-position: 100% 0;
+		width: var(--chroma-width, auto);
+	}
+
+	.chroma.multi {
+		display: inline-block;
+		overflow: hidden;
+		white-space: nowrap;
+		vertical-align: bottom;
+		transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 	}
 
 	.chroma.playing {
-		animation-play-state: running;
+		animation: chroma-sweep var(--chroma-duration, 1.5s) ease-in-out var(--chroma-delay, 0s)
+			both;
+		will-change: background-position, filter;
 	}
 
 	@keyframes chroma-sweep {
@@ -330,8 +255,11 @@
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.chroma {
+		.chroma.playing {
 			animation: none;
+		}
+
+		.chroma {
 			background-position: 0 0 !important;
 			filter: none;
 		}

@@ -18,7 +18,7 @@ export const meta: ComponentMeta = {
 	id: "dia-text-reveal",
 	title: "Dia Text Reveal",
 	description:
-		"A CSS-only sweeping gradient text reveal with viewport triggering and rotating text support.",
+		"A sweeping gradient text reveal with viewport triggering and rotating text support.",
 	category: "text",
 	badge: "new",
 };
@@ -70,7 +70,7 @@ const seo: SEO = {
 };
 
 let installBlock: InstallComponentDocs = {
-	packages: [],
+	packages: ["motion-sv"],
 	installCode: [
 		{
 			filename: "dia-text-reveal.svelte",
