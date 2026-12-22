@@ -60,7 +60,7 @@
 		{/each}
 	</Sidebar.Content>
 	<Sidebar.Footer>
-		<SidebarResourceLinks skillsHref="/fancy/skills" />
+		<SidebarResourceLinks />
 		<BhideSvelteCard />
 	</Sidebar.Footer>
 </Sidebar.Root>

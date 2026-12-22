@@ -18,7 +18,7 @@ const llmsTxt = `# Svelte Animations
 
 ## AI resources
 
-- [Component manifest](${baseUrl}/component-manifest.json): Searchable metadata, documentation URLs, dependencies, tags, and registry URLs for every component.
+- [component-manifest.json](${baseUrl}/component-manifest.json): Start here when choosing a component. Search the descriptions and categories across all three collections, then read the selected component's \`documentationUrl\` and install from its exact \`registryUrl\`.
 - [Agent skill guide](${baseUrl}/magic/docs/skills): Install and use the Svelte Animations agent skill.
 - [Agent skill source](https://github.com/SikandarJODD/animations/tree/master/skills/svelte-animations): Skill files and references.
 

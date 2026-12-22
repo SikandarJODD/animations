@@ -1,5 +1,6 @@
 <script lang="ts" module>
-	import type { Component, Snippet } from "svelte";
+	import type { Component, ComponentProps, Snippet } from "svelte";
+	import type { InstallComponentProps } from "./install-component.svelte";
 	import type { SEO } from "#lib/types/seo.js";
 	import type { Example } from "#lib/types/examples.js";
 	import type { PropsTable, UsageCode } from "#lib/types/structure.js";
@@ -12,16 +13,18 @@
 		seo: SEO;
 		installPathPrefix?: "r" | "s" | "f";
 		preview?: Component;
-		previewCode?: CodeBlock | CodeBlock[];
+		previewCode?: ComponentProps<typeof PreviewComponent>["code"];
 		previewClass?: string;
 		installCodeBlocks?: CodeBlock | CodeBlock[];
 		installPackages?: string[];
 		installFolderStructure?: string;
 		installTailwindCode?: CodeBlock;
+		loadManualInstall?: InstallComponentProps["loadManual"];
 		usage?: UsageCode;
 		usageGuide?: Snippet;
 		examples?: Example[];
 		additionalExamples?: Example[];
+		examplesContent?: Snippet;
 		propsTables?: PropsTable[];
 		originalDocsUrl?: string;
 		descriptionClass?: string;
@@ -62,10 +65,12 @@
 		installPackages = [],
 		installFolderStructure,
 		installTailwindCode,
+		loadManualInstall,
 		usage,
 		usageGuide,
 		examples = [],
 		additionalExamples = [],
+		examplesContent,
 		propsTables = [],
 		originalDocsUrl,
 		descriptionClass = "",
@@ -149,6 +154,7 @@
 			codeBlocks={installCodeBlocks}
 			packages={installPackages}
 			folderStructure={installFolderStructure}
+			loadManual={loadManualInstall}
 			class="mt-4"
 		/>
 		{#if originalDocsUrl}
@@ -245,6 +251,8 @@
 			</div>
 		</section>
 	{/if}
+
+	{@render examplesContent?.()}
 
 	{#if propsTables.length > 0}
 		<section>

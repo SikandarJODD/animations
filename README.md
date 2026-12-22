@@ -44,6 +44,10 @@ pnpm dlx shadcn-svelte@latest add https://sv-animations.vercel.app/r/morphing-te
 - Use `/s/` for Spell UI components.
 - Use `/f/` for Fancy Components (building...).
 
+## AI and coding agents
+
+Use [component-manifest.json](https://sv-animations.vercel.app/component-manifest.json) to find components by description, category, and dependencies. Each entry gives the documentation URL and the exact registry install URL. See the [AI skill guide](https://sv-animations.vercel.app/magic/docs/skills) and the [plain-text docs index](https://sv-animations.vercel.app/llms.txt) for usage.
+
 ## Credits
 
 - [Hanielu](https://github.com/hanielu) - For creating the amazing `motion-sv` library that powers these animations.

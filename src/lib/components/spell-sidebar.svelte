@@ -77,7 +77,7 @@
 		{/each}
 	</Sidebar.Content>
 	<Sidebar.Footer>
-		<SidebarResourceLinks skillsHref="/spell/skills" />
+		<SidebarResourceLinks />
 		<BhideSvelteCard />
 	</Sidebar.Footer>
 </Sidebar.Root>

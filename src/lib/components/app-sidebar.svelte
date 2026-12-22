@@ -122,7 +122,7 @@
 		{/each}
 	</Sidebar.Content>
 	<Sidebar.Footer>
-		<SidebarResourceLinks skillsHref="/magic/docs/skills" />
+		<SidebarResourceLinks />
 		<BhideSvelteCard />
 	</Sidebar.Footer>
 	<!-- <Sidebar.Rail /> -->
