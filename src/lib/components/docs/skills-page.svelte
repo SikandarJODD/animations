@@ -8,25 +8,25 @@
 		{
 			title: "Small prompts",
 			prompts: [
-				"/svelte-animations Find a subtle text entrance for this Svelte page.",
-				"/svelte-animations Install Morphing Text in this project.",
-				"/svelte-animations Compare up to three cursor effects for this page.",
+				"$svelte-animations Find a subtle text entrance for this Svelte page.",
+				"$svelte-animations Install Morphing Text in this project.",
+				"$svelte-animations Compare up to three cursor effects for this page.",
 			],
 		},
 		{
 			title: "Medium prompts",
 			prompts: [
-				"/svelte-animations Find and install a restrained hero animation that fits this project's existing styles and package manager.",
-				"/svelte-animations Compare Magic UI, Spell UI, and Fancy Components for an animated pricing section, then recommend the closest fit without changing files.",
-				"/svelte-animations Install a responsive text animation, adapt its imports and tokens to this codebase, and run the relevant checks.",
+				"$svelte-animations Find and install a restrained hero animation that fits this project's existing styles and package manager.",
+				"$svelte-animations Compare Magic UI, Spell UI, and Fancy Components for an animated pricing section, then recommend the closest fit without changing files.",
+				"$svelte-animations Install a responsive text animation, adapt its imports and tokens to this codebase, and run the relevant checks.",
 			],
 		},
 		{
 			title: "Large prompts",
 			prompts: [
-				"/svelte-animations Inspect this Svelte project, search the component manifest for a low-motion landing page background, compare no more than three candidates, and explain the accessibility and performance tradeoffs before making changes.",
-				"/svelte-animations Choose and install the best component for an animated product headline. Preserve the project's aliases, tokens, and component conventions; add reduced-motion behavior where needed; verify responsiveness; and run the existing type and build checks.",
-				"/svelte-animations Audit the animation on this page. Replace only the parts that have a clear match in the registry, keep unrelated code unchanged, verify keyboard and reduced-motion behavior, and report the selected components, files changed, dependencies added, and checks run.",
+				"$svelte-animations Inspect this Svelte project, search the component manifest for a low-motion landing page background, compare no more than three candidates, and explain the accessibility and performance tradeoffs before making changes.",
+				"$svelte-animations Choose and install the best component for an animated product headline. Preserve the project's aliases, tokens, and component conventions; add reduced-motion behavior where needed; verify responsiveness; and run the existing type and build checks.",
+				"$svelte-animations Audit the animation on this page. Replace only the parts that have a clear match in the registry, keep unrelated code unchanged, verify keyboard and reduced-motion behavior, and report the selected components, files changed, dependencies added, and checks run.",
 			],
 		},
 	] as const;
@@ -55,6 +55,14 @@
 			The Svelte Animations skill helps coding agents find, compare, install, adapt, and
 			verify components from the Magic UI, Spell UI, and Fancy Components collections.
 		</Paragraph>
+		<Paragraph>
+			For component discovery, give your agent <Link href="/component-manifest.json"
+				>component-manifest.json</Link
+			>. It lists component descriptions, categories, dependencies, documentation URLs, and
+			the exact registry URL to install each component. The <Link href="/llms.txt"
+				>llms.txt index</Link
+			> explains how to retrieve the plain-text docs.
+		</Paragraph>
 	</section>
 
 	<section class="max-w-3xl space-y-4">
@@ -81,7 +89,7 @@
 			<Paragraph>
 				In Codex, start your request with <code
 					class="bg-muted rounded px-1.5 py-0.5 font-mono text-sm"
-					>/svelte-animations</code
+					>$svelte-animations</code
 				>. Add project constraints when you want the agent to implement a component.
 			</Paragraph>
 		</div>

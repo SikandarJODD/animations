@@ -50,7 +50,6 @@
 		onComplete,
 	}: WordsStaggerProps = $props();
 
-	let MotionComponent = $derived(motion[as]);
 	let element = $state<HTMLElement | null>(null);
 	let sourceElement = $state<HTMLSpanElement | null>(null);
 	let sourceText = $state("");
@@ -63,43 +62,6 @@
 		() => ({ once, amount: 0.2 }) as any
 	);
 
-	function normalizeStyleName(property: string) {
-		if (property.startsWith("--")) {
-			return property;
-		}
-
-		return property.replace(/-([a-z])/g, (_, character: string) => character.toUpperCase());
-	}
-
-	function parseStyleAttribute(styleValue?: string) {
-		if (!styleValue) {
-			return undefined;
-		}
-
-		const entries = styleValue
-			.split(";")
-			.map((declaration) => declaration.trim())
-			.filter(Boolean)
-			.flatMap((declaration) => {
-				const separatorIndex = declaration.indexOf(":");
-
-				if (separatorIndex === -1) {
-					return [];
-				}
-
-				const property = declaration.slice(0, separatorIndex).trim();
-				const value = declaration.slice(separatorIndex + 1).trim();
-
-				if (!property || !value) {
-					return [];
-				}
-
-				return [[normalizeStyleName(property), value] as const];
-			});
-
-		return entries.length > 0 ? Object.fromEntries(entries) : undefined;
-	}
-
 	function syncSourceText() {
 		sourceText = readNormalizedTextContent(sourceElement);
 	}
@@ -107,7 +69,6 @@
 	const safeDelay = $derived(Math.max(delay, 0));
 	const safeStagger = $derived(Math.max(stagger, 0));
 	const safeSpeed = $derived(Math.max(speed, 0.01));
-	const rootStyle = $derived(parseStyleAttribute(styleAttribute));
 
 	const tokens = $derived.by<WordToken[]>(() => {
 		let wordIndex = 0;
@@ -145,16 +106,6 @@
 		duration: safeSpeed,
 	}));
 
-	const containerVariants = $derived.by<Variants>(() => ({
-		hidden: {},
-		visible: {
-			transition: {
-				delayChildren: safeDelay,
-				staggerChildren: safeStagger,
-			},
-		},
-	}));
-
 	const wordVariants = $derived.by<Variants>(() => ({
 		hidden: {
 			opacity: 0,
@@ -162,12 +113,12 @@
 			filter: "blur(10px)",
 			transition,
 		},
-		visible: {
+		visible: (index: number) => ({
 			opacity: 1,
 			y: 0,
 			filter: "blur(0px)",
-			transition,
-		},
+			transition: { ...transition, delay: safeDelay + index * safeStagger },
+		}),
 	}));
 
 	const shouldAnimate = $derived(wordCount > 0 && trigger && isInView);
@@ -214,14 +165,11 @@
 	}
 </script>
 
-<MotionComponent
-	bind:ref={element}
-	class={cn("whitespace-nowrap", className)}
-	style={rootStyle}
-	initial="hidden"
-	animate={shouldAnimate ? "visible" : "hidden"}
-	exit="hidden"
-	variants={containerVariants}
+<svelte:element
+	this={as}
+	bind:this={element}
+	class={cn("relative whitespace-pre-wrap", className)}
+	style={styleAttribute}
 >
 	<span bind:this={sourceElement} class="sr-only">
 		{@render children()}
@@ -232,13 +180,17 @@
 			<motion.span
 				class="inline-block"
 				aria-hidden="true"
+				initial="hidden"
+				animate={shouldAnimate ? "visible" : "hidden"}
+				exit="hidden"
+				custom={token.index}
 				variants={wordVariants}
 				onAnimationComplete={(definition) => handleWordComplete(definition, token.index)}
 			>
 				{token.content}
 			</motion.span>
 		{:else}
-			<span aria-hidden="true" class="whitespace-pre-wrap">{token.value}</span>
+			<span aria-hidden="true">{token.value}</span>
 		{/if}
 	{/each}
-</MotionComponent>
+</svelte:element>

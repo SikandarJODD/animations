@@ -6,33 +6,14 @@
 	const highlightColor = "#F2AD91";
 	const highlightDirection = "btt";
 	const inViewOptions = { once: false, initial: true, amount: 0.1 };
-	let containerRef: HTMLDivElement | null = $state(null);
-	import Lenis from "lenis";
-	import { onMount } from "svelte";
-	onMount(() => {
-		if (!containerRef) return;
-		const lenis = new Lenis({
-			autoRaf: true,
-			wrapper: containerRef,
-			duration: 1.2,
-			orientation: "vertical",
-			gestureOrientation: "vertical",
-			smoothWheel: true,
-			touchMultiplier: 2,
-		});
-
-		return () => {
-			lenis.destroy();
-		};
-	});
 </script>
 
 <div class="relative h-80 w-full bg-[#fefefe] p-0 md:h-150">
 	<div
-		class="pointer-events-none absolute bottom-0 left-0 isolate h-64 w-full bg-gradient-to-t from-[#fefefe] from-10% via-[#fefefe]/50 via-50% to-transparent"
+		class="pointer-events-none absolute bottom-0 left-0 z-10 h-64 w-full bg-gradient-to-t from-[#fefefe] from-10% via-[#fefefe]/50 via-50% to-transparent"
 	></div>
 
-	<div class="z-10 h-full w-full overflow-scroll bg-[#fefefe]" bind:this={containerRef}>
+	<div class="absolute inset-0 overflow-y-auto bg-[#fefefe]">
 		<div class="mx-auto mt-40 max-w-md p-0 px-4 pb-64 text-black">
 			<h2 class="font-calendas mb-20 text-4xl font-medium tracking-tight">
 				Typeface alphabets

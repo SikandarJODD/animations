@@ -4,9 +4,10 @@
 
 <div class="text-foreground flex min-h-80 items-center justify-center">
 	<h2 class="text-center text-3xl font-semibold tracking-tight md:text-4xl">
-		Learn to{" "}
+		Learn to
 		<DiaTextReveal
 			repeat
+			once={false}
 			repeatDelay={1.2}
 			text={["build faster", "ship smarter", "scale easier"]}
 		/>

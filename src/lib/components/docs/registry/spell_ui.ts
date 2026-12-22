@@ -1,6 +1,7 @@
 export type SpellBadgeType = "Beta" | "New" | "Updated";
 
-export type SpellCategory = "Overview" | "Components" | "Text Animations" | "Inputs" | "Spinner";
+export type SpellCategory =
+	"Getting Started" | "Components" | "Text Animations" | "Inputs" | "Spinner";
 
 export interface SpellComponent {
 	id: string;
@@ -16,14 +17,14 @@ export const spellUIComponents: SpellComponent[] = [
 		id: "overview",
 		name: "Overview",
 		href: "/spell",
-		category: "Overview",
+		category: "Getting Started",
 		desc: "A landing page for Spell UI with a hero introduction and live component showcase.",
 	},
 	{
 		id: "introduction",
 		name: "Introduction",
 		href: "/spell/introduction",
-		category: "Overview",
+		category: "Getting Started",
 		desc: "Learn what Spell UI for Svelte is, why it exists, and where the project draws inspiration.",
 	},
 	{
@@ -196,7 +197,7 @@ export const spellUIComponents: SpellComponent[] = [
 ];
 
 const spellUICategoryOrder: SpellCategory[] = [
-	"Overview",
+	"Getting Started",
 	"Components",
 	"Text Animations",
 	"Inputs",

@@ -1,11 +1,13 @@
 <script lang="ts">
 	import { DitherShader } from "#lib/components/magic/dither-shader/index.js";
+
+	let { gridSize = 3 }: { gridSize?: number } = $props();
 </script>
 
 <figure class="w-full max-w-lg">
 	<DitherShader
 		src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1000&q=85"
-		gridSize={3}
+		{gridSize}
 		ditherMode="bayer"
 		colorMode="custom"
 		customPalette={["#431407", "#c2410c", "#fb923c", "#ffedd5"]}

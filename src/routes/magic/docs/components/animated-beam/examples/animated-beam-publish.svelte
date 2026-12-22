@@ -9,10 +9,7 @@
 	let tests: HTMLDivElement | null = $state(null);
 </script>
 
-<div
-	bind:this={container}
-	class="relative isolate w-full max-w-xl px-2 py-10 [--beam:var(--color-neutral-700)] sm:px-8 dark:[--beam:var(--color-neutral-200)]"
->
+<div bind:this={container} class="relative isolate w-full max-w-xl px-2 py-10 sm:px-8">
 	<div class="relative z-10 grid grid-cols-3 items-center gap-x-6 gap-y-12 text-center">
 		<div class="row-span-2 flex flex-col items-center gap-3">
 			<div
@@ -59,10 +56,11 @@
 		duration={4}
 		startXOffset={22}
 		endXOffset={-28}
+		curvature={0}
 		pathColor="var(--foreground)"
-		pathOpacity={0.12}
-		gradientStartColor="var(--beam)"
-		gradientStopColor="var(--beam)"
+		pathOpacity={0.28}
+		gradientStartColor="#818cf8"
+		gradientStopColor="#c084fc"
 	/>
 	<AnimatedBeam
 		class="motion-reduce:[&>path+path]:hidden"
@@ -73,11 +71,11 @@
 		delay={1.3}
 		startXOffset={28}
 		endXOffset={-22}
-		curvature={35}
+		curvature={60}
 		pathColor="var(--foreground)"
-		pathOpacity={0.12}
-		gradientStartColor="var(--beam)"
-		gradientStopColor="var(--beam)"
+		pathOpacity={0.2}
+		gradientStartColor="#818cf8"
+		gradientStopColor="#38bdf8"
 	/>
 	<AnimatedBeam
 		class="motion-reduce:[&>path+path]:hidden"
@@ -85,13 +83,13 @@
 		fromRef={build}
 		toRef={tests}
 		duration={4}
-		delay={1.3}
+		delay={1.6}
 		startXOffset={28}
 		endXOffset={-22}
-		curvature={-35}
+		curvature={-60}
 		pathColor="var(--foreground)"
-		pathOpacity={0.12}
-		gradientStartColor="var(--beam)"
-		gradientStopColor="var(--beam)"
+		pathOpacity={0.2}
+		gradientStartColor="#38bdf8"
+		gradientStopColor="#34d399"
 	/>
 </div>

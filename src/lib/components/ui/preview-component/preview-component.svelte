@@ -9,7 +9,7 @@
 
 	interface PreviewComponentProps {
 		children: Snippet;
-		code?: MagicCode | MagicCode[];
+		code?: MagicCode | MagicCode[] | (() => Promise<MagicCode | MagicCode[]>);
 		showRetry?: boolean;
 		isCentered?: boolean;
 		class?: string;
@@ -24,13 +24,28 @@
 	}: PreviewComponentProps = $props();
 
 	type TabValue = "preview" | "code";
-	let value: TabValue = $state("preview");
+	let value = $state<TabValue>("preview");
 	let retryKey = $state(0);
+	let deferredCode = $derived(value === "code" && typeof code === "function" ? code() : undefined);
 
 	function handleRetry() {
 		retryKey += 1;
 	}
 </script>
+
+{#snippet renderCode(source: MagicCode | MagicCode[] | undefined)}
+	{#if Array.isArray(source)}
+		<Code.FileBrowser code={source} />
+	{:else if source}
+		<Code.Frame code={source} />
+	{:else}
+		<div
+			class="border-border text-muted-foreground flex min-h-64 items-center justify-center rounded-xl border p-6 text-center"
+		>
+			No code provided for this preview.
+		</div>
+	{/if}
+{/snippet}
 
 <div class="mt-2 w-full">
 	<Tabs.Root bind:value>
@@ -109,16 +124,16 @@
 
 		<Tabs.Content value="code" class="min-h-64" data-toc-ignore>
 			<div class="w-full">
-				{#if Array.isArray(code)}
-					<Code.FileBrowser {code} />
-				{:else if code}
-					<Code.Frame {code} />
-				{:else}
-					<div
-						class="border-border text-muted-foreground flex min-h-64 items-center justify-center rounded-xl border p-6 text-center"
-					>
-						No code provided for this preview.
-					</div>
+				{#if deferredCode}
+					{#await deferredCode}
+						<p class="text-muted-foreground p-6" role="status">Loading source…</p>
+					{:then source}
+						{@render renderCode(source)}
+					{:catch}
+						<p class="text-muted-foreground p-6" role="alert">Could not load the source.</p>
+					{/await}
+				{:else if typeof code !== "function"}
+					{@render renderCode(code)}
 				{/if}
 			</div>
 		</Tabs.Content>

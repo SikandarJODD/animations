@@ -1,10 +1,8 @@
 <script lang="ts">
-	import { H1, Paragraph } from "#lib/components/docs/markdown/index.js";
+	import FancyHero from "#lib/components/layout/fancy/fancy-hero.svelte";
+	import FancyShowcase from "#lib/components/layout/fancy/showcase/fancy-showcase.svelte";
 	import { seo_config } from "#lib/config/seo.js";
-	import FancyShowcase from "#lib/components/layout/fancy/fancy-showcase.svelte";
-	import FaviconLink from "#lib/components/ui/favicon-link/favicon-link.svelte";
 	import { JsonLd, MetaTags } from "svelte-meta-tags";
-	import { Button } from "#lib/components/ui/button/index.js";
 
 	const title = "Svelte Fancy Components";
 	const description =
@@ -89,53 +87,7 @@
 />
 <JsonLd schema={jsonLd} />
 
-<div class="w-full min-w-0 overflow-hidden py-8">
-	<section
-		class="mx-auto flex min-h-80 w-full max-w-7xl flex-col items-center justify-center px-4 py-14 text-center sm:px-6 lg:px-8"
-	>
-		<H1
-			id="overview"
-			class="font-allo text-3xl leading-16 font-semibold sm:text-5xl md:text-6xl"
-		>
-			Svelte Fancy Components
-		</H1>
-		<Paragraph
-			id="description"
-			class="text-muted-foreground mx-auto mt-5 max-w-2xl text-base text-balance"
-		>
-			Unofficial Svelte port of
-			<FaviconLink href="https://www.fancycomponents.dev/" class="my-0">
-				Fancy Components
-			</FaviconLink>
-			by
-			<FaviconLink href="https://www.danielpetho.com/" class="my-0">
-				Daniel Petho
-			</FaviconLink>.
-		</Paragraph>
-		<div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-			<Button size="lg" class="rounded-full px-4" href="/fancy/letter-3d-swap">
-				View Components</Button
-			>
-			<Button
-				size="lg"
-				class="rounded-full pr-4 pl-3 shadow-none transition-none"
-				variant="outline"
-				href="https://github.com/sponsors/SikandarJODD"
-				target="_blank"
-				rel="noopener noreferrer"
-			>
-				<span class="rounded-full">
-					<img
-						src="https://github.com/SikandarJODD.png"
-						alt="Sikandar JODD"
-						class="font-figtree size-5 rounded-full"
-					/>
-				</span>
-				Sponsor My Work</Button
-			>
-		</div>
-	</section>
-	<div class="mx-auto w-full max-w-[1800px] px-4 sm:px-6 lg:px-8">
-		<FancyShowcase />
-	</div>
+<div class="mx-auto w-full max-w-[112rem] min-w-0 px-3 pb-4 md:px-2 md:pt-2">
+	<FancyHero />
+	<FancyShowcase />
 </div>

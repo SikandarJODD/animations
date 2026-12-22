@@ -28,7 +28,7 @@
 <ModeWatcher defaultMode="system" />
 
 <main class="w-full">
-	{#if page.url.pathname !== "/demo" && page.url.pathname !== "/coreload-preview"}
+	{#if page.url.pathname !== "/demo"}
 		<Header />
 	{/if}
 	{@render children()}

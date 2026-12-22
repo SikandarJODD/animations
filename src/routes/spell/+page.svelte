@@ -1,13 +1,13 @@
 <script lang="ts">
 	import SpellOverviewHero from "#lib/components/layout/spell/spell-overview-hero.svelte";
-	import SpellOverviewShowcase from "#lib/components/layout/spell/spell-overview-showcase.svelte";
+	import SpellOverviewShowcase from "#lib/components/layout/spell/showcase/spell-overview-showcase.svelte";
 	import { seo_config } from "#lib/config/seo.js";
 	import { buildSpellKeywords, SPELL_SOCIAL_IMAGE } from "#lib/seo/spell.js";
 	import { JsonLd, MetaTags } from "svelte-meta-tags";
 
 	const title = "Svelte Spell UI Components";
 	const description =
-		"Explore polished Svelte Spell UI components inspired by Spell UI and built with Svelte 5, Tailwind CSS, and Motion SV for modern product interfaces.";
+		"Try Spell UI in Svelte 5 and copy the source for 3D book covers, text reveals, and animated inputs.";
 	const keywords = buildSpellKeywords([
 		"Svelte 5 UI components",
 		"Svelte design system",
@@ -87,10 +87,7 @@
 />
 <JsonLd schema={jsonLd} />
 
-<div class="w-full">
-	<div class="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
-		<SpellOverviewHero />
-	</div>
-
+<div class="w-full min-w-0 pb-4">
+	<SpellOverviewHero />
 	<SpellOverviewShowcase />
 </div>

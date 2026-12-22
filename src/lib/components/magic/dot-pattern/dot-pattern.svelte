@@ -49,16 +49,14 @@
 	let dimensions = $state({ width: 0, height: 0 });
 
 	onMount(() => {
-		const updateDimensions = () => {
-			if (containerRef) {
-				const rect = containerRef.getBoundingClientRect();
-				dimensions = { width: rect.width, height: rect.height };
-			}
-		};
+		if (!containerRef) return;
 
-		updateDimensions();
-		window.addEventListener("resize", updateDimensions);
-		return () => window.removeEventListener("resize", updateDimensions);
+		const observer = new ResizeObserver(([entry]) => {
+			const { width, height } = entry.contentRect;
+			dimensions = { width, height };
+		});
+		observer.observe(containerRef);
+		return () => observer.disconnect();
 	});
 
 	const dots = $derived(

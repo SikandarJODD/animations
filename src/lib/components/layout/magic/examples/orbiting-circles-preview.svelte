@@ -2,32 +2,30 @@
 	import { OrbitingCircles } from "#lib/components/magic/orbiting-circles/index.js";
 </script>
 
-<div class="relative flex min-h-110 items-center justify-center overflow-hidden">
-	<div
-		class="flex size-24 items-center justify-center rounded-full border border-orange-500/60 bg-orange-700/10 shadow-sm backdrop-blur"
-	>
-		<span class="font-figtree text-lg font-semibold tracking-[-0.03em]">Stack</span>
+<div class="relative flex h-full w-full items-center justify-center overflow-hidden">
+	<div class="bg-secondary/40 flex size-16 items-center justify-center rounded-full border">
+		<span class="text-md font-allo font-semibold">Stack</span>
 	</div>
 
-	<OrbitingCircles iconSize={56} radius={84} duration={16} path>
+	<OrbitingCircles iconSize={40} radius={62} duration={16} path>
 		{@render svelte()}
 	</OrbitingCircles>
-	<OrbitingCircles iconSize={56} radius={84} duration={16} delay={-8}>
+	<OrbitingCircles iconSize={40} radius={62} duration={16} delay={-8}>
 		{@render ai()}
 	</OrbitingCircles>
-	<OrbitingCircles iconSize={60} radius={136} duration={22} reverse path>
+	<OrbitingCircles iconSize={40} radius={102} duration={22} reverse path>
 		{@render db()}
 	</OrbitingCircles>
-	<OrbitingCircles iconSize={60} radius={136} duration={22} reverse delay={-11}>
+	<OrbitingCircles iconSize={40} radius={102} duration={22} reverse delay={-11}>
 		{@render payment()}
 	</OrbitingCircles>
 </div>
 
 {#snippet svelte()}
 	<div
-		class="font-figtree flex size-14 items-center justify-center rounded-full border border-orange-700/70 bg-orange-800/20 text-sm font-semibold shadow-sm"
+		class="font-figtree flex size-10 items-center justify-center rounded-full border border-orange-700/70 bg-[#FF3E00]/10 text-sm font-semibold shadow-sm dark:bg-orange-800/20"
 	>
-		<svg viewBox="0 0 256 308" class="size-8" preserveAspectRatio="xMidYMid"
+		<svg viewBox="0 0 256 308" class="size-6" preserveAspectRatio="xMidYMid"
 			><path
 				d="M239.682 40.707C211.113-.182 154.69-12.301 113.895 13.69L42.247 59.356a82.198 82.198 0 0 0-37.135 55.056 86.566 86.566 0 0 0 8.536 55.576 82.425 82.425 0 0 0-12.296 30.719 87.596 87.596 0 0 0 14.964 66.244c28.574 40.893 84.997 53.007 125.787 27.016l71.648-45.664a82.182 82.182 0 0 0 37.135-55.057 86.601 86.601 0 0 0-8.53-55.577 82.409 82.409 0 0 0 12.29-30.718 87.573 87.573 0 0 0-14.963-66.244"
 				fill="#FF3E00"
@@ -41,7 +39,7 @@
 
 {#snippet ai()}
 	<div
-		class="bg-card font-figtree flex size-14 items-center justify-center rounded-full border border-white/30 text-sm font-semibold shadow-sm"
+		class="bg-card font-figtree flex size-10 items-center justify-center rounded-full border border-neutral-200 text-sm font-semibold dark:border-white/30"
 	>
 		<svg class="size-6" preserveAspectRatio="xMidYMid" viewBox="0 0 256 260"
 			><path
@@ -54,9 +52,9 @@
 
 {#snippet db()}
 	<div
-		class="bg-card/90 font-figtree flex size-12 items-center justify-center rounded-full border border-emerald-400/70 text-sm font-semibold shadow-sm"
+		class="bg-card/90 font-figtree flex size-10 items-center justify-center rounded-full border border-emerald-400/70 text-sm font-semibold shadow-sm"
 	>
-		<svg class="size-6" viewBox="0 0 64 64" fill="none"
+		<svg class="size-4" viewBox="0 0 64 64" fill="none"
 			><title>Neon</title><path
 				d="M63 0.0177909V63.5526L38.4178 42.2501V63.5526H0V0L63 0.0177909ZM7.72251 55.8389H30.6953V25.3238L55.2779 47.0476V7.72922L7.72251 7.71559V55.8389Z"
 				fill="#37C38F"
@@ -67,7 +65,7 @@
 
 {#snippet payment()}
 	<div
-		class="bg-card/90 font-figtree flex size-12 items-center justify-center rounded-full border border-white/50 text-sm font-semibold shadow-sm"
+		class="bg-card/90 font-figtree flex size-10 items-center justify-center rounded-full border text-sm font-semibold dark:border-white/50"
 	>
 		<svg class="size-6" fill="none" viewBox="0 0 300 300"
 			><g clip-path="url(#polar_sh_dark__a)"

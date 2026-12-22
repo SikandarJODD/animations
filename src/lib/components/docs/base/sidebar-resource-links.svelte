@@ -2,8 +2,6 @@
 	import FileTextIcon from "@lucide/svelte/icons/file-text";
 	import { Button } from "#lib/components/ui/button/index.js";
 
-	let { skillsHref }: { skillsHref: string } = $props();
-
 	const buttonClass = "flex-1 rounded-md";
 </script>
 
@@ -25,7 +23,7 @@
 		>
 		llms.txt
 	</Button>
-	<Button href={skillsHref} variant="secondary" size="sm" class={buttonClass}>
+	<Button href="/magic/docs/skills" variant="secondary" size="sm" class={buttonClass}>
 		<svg
 			xmlns="http://www.w3.org/2000/svg"
 			viewBox="0 0 24 24"

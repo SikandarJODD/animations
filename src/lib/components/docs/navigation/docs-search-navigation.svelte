@@ -86,11 +86,11 @@
 	];
 
 	const spellComponents: SpellComponent[] = spellUIComponents.filter(
-		(component) => component.category !== "Overview"
+		(component) => component.category !== "Getting Started" && component.id !== "introduction"
 	);
 
 	const fancyComponents: FancyComponent[] = fancyUIComponents.filter(
-		(component) => component.category !== "Overview" && component.id !== "introduction"
+		(component) => component.category !== "Getting Started" && component.id !== "introduction"
 	);
 
 	const installTargets = new Map(
@@ -279,6 +279,7 @@
 						<BrokenCircle />
 						<span>{component.name}</span>
 					</span>
+					<Badge variant="fuchsia" class="rounded-full">Fancy</Badge>
 				</Command.LinkItem>
 			{/each}
 		</Command.Group>

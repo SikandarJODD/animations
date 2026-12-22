@@ -10,14 +10,18 @@
 		code: CodeBlock | undefined;
 	};
 
-	export type InstallComponentProps = {
-		installUrl: string;
+	export type ManualInstall = {
 		dependencies?: DependencyItem[];
 		tailwindConfig?: TailwindConfig;
 		codeBlocks?: CodeBlock[] | CodeBlock;
-		class?: string;
 		folderStructure?: string;
 		packages?: string[];
+	};
+
+	export type InstallComponentProps = ManualInstall & {
+		installUrl: string;
+		class?: string;
+		loadManual?: () => Promise<ManualInstall>;
 	};
 </script>
 
@@ -41,12 +45,14 @@
 		class: className,
 		folderStructure = "",
 		packages = [],
+		loadManual,
 	}: InstallComponentProps = $props();
 
 	const tabTriggerClass =
 		"hover:bg-muted dark:data-active:bg-muted h-8 flex-none cursor-pointer rounded-full border-none bg-transparent px-3 text-sm shadow-none! transition-none data-active:bg-neutral-200/60";
 
 	let activeTab = $state("cli");
+	let deferredManual = $derived(activeTab === "manual" ? loadManual?.() : undefined);
 	let registryUrl = $derived(new URL(installUrl, seo_config.url).href);
 	let docsUrl = $derived(
 		new URL(`${page.url.pathname.replace(/\/$/, "")}/llms.txt`, seo_config.url).href
@@ -76,6 +82,89 @@ ${docsUrl}
 Summarize its features, installation, and basic usage.`);
 </script>
 
+{#snippet manualSteps({
+	dependencies = [],
+	tailwindConfig,
+	codeBlocks,
+	folderStructure,
+	packages = [],
+}: ManualInstall)}
+	<Steps class="mb-2">
+		{#if packages.length > 0}
+			<Step title="Install dependencies">
+				<p class="mb-4">Install the required packages for this component:</p>
+				<PMCommand command="add" args={packages} />
+			</Step>
+		{/if}
+
+		{#if dependencies.length > 0}
+			<Step title="Install Dependencies">
+				<p class="mb-4">Install the following dependencies:</p>
+				<ul class="mb-4 list-inside list-disc space-y-1">
+					{#each dependencies as dep, index (index)}
+						<li>
+							<a
+								href={dep.url}
+								target="_blank"
+								rel="noopener noreferrer"
+								class="text-primary hover:underline"
+							>
+								{dep.label}
+							</a>
+						</li>
+					{/each}
+				</ul>
+			</Step>
+		{/if}
+
+		{#if codeBlocks}
+			<Step title="Copy the Source Code" titleBaseClass="mb-0">
+				<p class="mb-4 text-sm">
+					Copy and paste the following code into your project:
+				</p>
+				<div class="space-y-4">
+					{#if Array.isArray(codeBlocks)}
+						{#each codeBlocks as codeBlock, index (index)}
+							<Code.File code={codeBlock} />
+						{/each}
+					{:else}
+						<Code.File code={codeBlocks} />
+					{/if}
+				</div>
+			</Step>
+		{/if}
+
+		<!-- Tailwind CSS Configuration -->
+		{#if tailwindConfig?.code}
+			<Step title="Add Tailwind CSS">
+				<p class="mb-4">
+					Add the following to your <code
+						class="bg-muted rounded px-1.5 py-0.5 text-sm"
+						>routes/layout.css</code
+					> file:
+				</p>
+				<Code.File code={tailwindConfig.code} />
+			</Step>
+		{/if}
+
+		<!-- Folder Structure -->
+
+		{#if folderStructure}
+			<!-- <H3 id="folder-structure">Folder Structure</H3> -->
+			<Step title="Folder Structure">
+				<Code.File
+					code={{
+						filename: "Folder Structure",
+						filecode: folderStructure,
+						lang: "bash",
+						hideLines: true,
+					}}
+				/>
+			</Step>
+		{/if}
+	</Steps>
+{/snippet}
+
 <div class={cn("w-full", className)}>
 	<Tabs.Root bind:value={activeTab}>
 		<Tabs.List class="h-auto gap-1 bg-transparent p-0">
@@ -101,80 +190,19 @@ Summarize its features, installation, and basic usage.`);
 		</Tabs.Content>
 
 		<Tabs.Content value="manual" class="mt-2" data-toc-ignore="true">
-			<Steps class="mb-2">
-				{#if packages.length > 0}
-					<Step title="Install dependencies">
-						<p class="mb-4">Install the required packages for this component:</p>
-						<PMCommand command="add" args={packages} />
-					</Step>
-				{/if}
-
-				{#if dependencies.length > 0}
-					<Step title="Install Dependencies">
-						<p class="mb-4">Install the following dependencies:</p>
-						<ul class="mb-4 list-inside list-disc space-y-1">
-							{#each dependencies as dep}
-								<li>
-									<a
-										href={dep.url}
-										target="_blank"
-										rel="noopener noreferrer"
-										class="text-primary hover:underline"
-									>
-										{dep.label}
-									</a>
-								</li>
-							{/each}
-						</ul>
-					</Step>
-				{/if}
-
-				{#if codeBlocks}
-					<Step title="Copy the Source Code" titleBaseClass="mb-0">
-						<p class="mb-4 text-sm">
-							Copy and paste the following code into your project:
-						</p>
-						<div class="space-y-4">
-							{#if Array.isArray(codeBlocks)}
-								{#each codeBlocks as codeBlock}
-									<Code.File code={codeBlock} />
-								{/each}
-							{:else}
-								<Code.File code={codeBlocks} />
-							{/if}
-						</div>
-					</Step>
-				{/if}
-
-				<!-- Tailwind CSS Configuration -->
-				{#if tailwindConfig?.code}
-					<Step title="Add Tailwind CSS">
-						<p class="mb-4">
-							Add the following to your <code
-								class="bg-muted rounded px-1.5 py-0.5 text-sm"
-								>routes/layout.css</code
-							> file:
-						</p>
-						<Code.File code={tailwindConfig.code} />
-					</Step>
-				{/if}
-
-				<!-- Folder Structure -->
-
-				{#if folderStructure}
-					<!-- <H3 id="folder-structure">Folder Structure</H3> -->
-					<Step title="Folder Structure">
-						<Code.File
-							code={{
-								filename: "Folder Structure",
-								filecode: folderStructure,
-								lang: "bash",
-								hideLines: true,
-							}}
-						/>
-					</Step>
-				{/if}
-			</Steps>
+			{#if deferredManual}
+				{#await deferredManual}
+					<p class="text-muted-foreground py-4" role="status">Loading manual installation…</p>
+				{:then manual}
+					{@render manualSteps(manual)}
+				{:catch}
+					<p class="text-muted-foreground py-4" role="alert">
+						Could not load manual installation.
+					</p>
+				{/await}
+			{:else if !loadManual}
+				{@render manualSteps({ dependencies, tailwindConfig, codeBlocks, folderStructure, packages })}
+			{/if}
 		</Tabs.Content>
 
 		<Tabs.Content value="ai" class="mt-4" data-toc-ignore="true">
