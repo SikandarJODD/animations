@@ -53,21 +53,18 @@
 	</defs>
 
 	{#each orderedConnectors as connector, index (`${connector.fromId ?? "from"}-${connector.toId ?? "to"}-${index}`)}
-		{let path = $state(
-			createRoundedPath(connector, {
-				cornerRadius,
-				midOffset,
-				arrowheadOffset,
-				isBottom: connector.isBottom,
-				single: connector.single,
-				orientation,
-			})
-		)}
-		{let pathId = $state(
+		{@const path = createRoundedPath(connector, {
+			cornerRadius,
+			midOffset,
+			arrowheadOffset,
+			isBottom: connector.isBottom,
+			single: connector.single,
+			orientation,
+		})}
+		{@const pathId =
 			connector.fromId && connector.toId
 				? `${connector.fromId}-${connector.toId}`
-				: `path-${index}`
-		)}
+				: `path-${index}`}
 
 		<g class={cn(connector.disabled && "opacity-40")}>
 			<path

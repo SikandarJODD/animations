@@ -2,9 +2,9 @@
 	import { BorderBeam } from "#lib/components/magic/border-beam/index.js";
 </script>
 
-<div class="flex min-h-80 items-center justify-center px-6">
+<div class="flex w-full items-center justify-center px-3 sm:px-6">
 	<div
-		class="bg-background/90 relative w-full max-w-sm overflow-hidden rounded-xl border p-2 shadow-sm"
+		class="bg-background/90 relative flex min-h-56 w-full max-w-xl items-center overflow-hidden rounded-xl border p-4 shadow-sm sm:p-6"
 	>
 		<div class="space-y-5">
 			<a

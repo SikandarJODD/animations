@@ -4,7 +4,7 @@
 </script>
 
 <div class="flex min-h-80 items-center justify-center">
-	<h3 class="font-figtree text-5xl leading-none font-semibold tracking-[-0.06em] sm:text-6xl">
+	<h3 class="font-figtree text-center text-4xl leading-none font-semibold tracking-[-0.06em] sm:text-5xl">
 		Ship
 		<LineShadowText
 			content="faster"
