@@ -18,7 +18,7 @@ export const meta: ComponentMeta = {
 	id: "dia-text-reveal",
 	title: "Dia Text Reveal",
 	description:
-		"A sweeping gradient text reveal with viewport triggering and rotating text support.",
+		"A CSS-only sweeping gradient text reveal with viewport triggering and rotating text support.",
 	category: "text",
 	badge: "new",
 };
@@ -57,12 +57,12 @@ const examples: Example[] = [
 const seo: SEO = {
 	title: "Dia Text Reveal",
 	description:
-		"Learn how to create a sweeping gradient text reveal in Svelte using Motion SV and Svelte 5 Animations.",
+		"Learn how to create a sweeping gradient text reveal in Svelte using CSS animations and Svelte 5 Animations.",
 	keywords: [
 		"Svelte",
 		"Dia Text Reveal",
 		"Svelte 5 Animations",
-		"Motion SV",
+		"CSS Animation",
 		"Text Reveal",
 		"Gradient Text",
 	],
@@ -70,7 +70,7 @@ const seo: SEO = {
 };
 
 let installBlock: InstallComponentDocs = {
-	packages: ["motion-sv"],
+	packages: [],
 	installCode: [
 		{
 			filename: "dia-text-reveal.svelte",
@@ -194,6 +194,12 @@ export const data: ComponentDoc = {
 					type: "ClassValue",
 					default: '""',
 					description: "Additional CSS classes to apply to the animated span.",
+				},
+				{
+					name: "style",
+					type: "string",
+					default: '""',
+					description: "Additional inline styles to apply to the animated span.",
 				},
 			],
 		},

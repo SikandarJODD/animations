@@ -1,27 +1,13 @@
 <script lang="ts">
 	import { cn } from "#lib/utils.js";
-	import {
-		animate,
-		motion,
-		useInView,
-		useMotionValue,
-		useReducedMotion,
-		useTransform,
-		type AnimationPlaybackControls,
-		type MotionHTMLAttributes,
-		type MotionProps,
-	} from "motion-sv";
 	import { untrack } from "svelte";
-	import type { ClassValue } from "svelte/elements";
+	import type { ClassValue, HTMLAttributes } from "svelte/elements";
 
 	const DEFAULT_COLORS = ["#c679c4", "#fa3d1d", "#ffb005", "#e1e1fe", "#0358f7"];
-	const BAND_HALF = 17;
-	const SWEEP_START = -BAND_HALF;
-	const SWEEP_END = 100 + BAND_HALF;
 
 	type DiaTextRevealProps = Omit<
-		MotionProps<"span"> & MotionHTMLAttributes<"span">,
-		"children" | "style" | "animate" | "transition" | "color"
+		HTMLAttributes<HTMLSpanElement>,
+		"children" | "style" | "color"
 	> & {
 		text: string | string[];
 		colors?: string[];
@@ -33,36 +19,21 @@
 		triggerOnView?: boolean;
 		once?: boolean;
 		class?: ClassValue;
+		style?: string;
 		fixedWidth?: boolean;
 	};
 
-	const sweepEase = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
-
-	function buildGradient(pos: number, colors: string[], textColor: string) {
-		const bandStart = pos - BAND_HALF;
-		const bandEnd = pos + BAND_HALF;
-
-		if (bandStart >= 100) {
+	function buildGradient(colors: string[], textColor: string) {
+		if (colors.length === 0) {
 			return `linear-gradient(90deg, ${textColor}, ${textColor})`;
 		}
 
-		const count = colors.length;
-		const parts: string[] = [];
-
-		if (bandStart > 0) {
-			parts.push(`${textColor} 0%`, `${textColor} ${bandStart.toFixed(2)}%`);
-		}
-
-		colors.forEach((color, index) => {
-			const pct = count === 1 ? pos : bandStart + (index / (count - 1)) * BAND_HALF * 2;
-			parts.push(`${color} ${pct.toFixed(2)}%`);
+		const stops = colors.map((color, index) => {
+			const pct = colors.length === 1 ? 50 : 40 + (index / (colors.length - 1)) * 20;
+			return `${color} ${pct.toFixed(2)}%`;
 		});
 
-		if (bandEnd < 100) {
-			parts.push(`transparent ${bandEnd.toFixed(2)}%`, "transparent 100%");
-		}
-
-		return `linear-gradient(90deg, ${parts.join(", ")})`;
+		return `linear-gradient(90deg, ${textColor} 0%, ${textColor} 33.33%, ${stops.join(", ")}, transparent 66.67%, transparent 100%)`;
 	}
 
 	function measureWidths(element: HTMLElement, texts: string[]) {
@@ -74,6 +45,8 @@
 			pointerEvents: "none",
 			width: "auto",
 			whiteSpace: "nowrap",
+			transition: "none",
+			animation: "none",
 		});
 
 		element.parentElement?.appendChild(ghost);
@@ -98,6 +71,7 @@
 		triggerOnView = true,
 		once = true,
 		class: className,
+		style: styleProp = "",
 		fixedWidth = false,
 		...props
 	}: DiaTextRevealProps = $props();
@@ -105,26 +79,16 @@
 	let spanRef = $state<HTMLSpanElement | null>(null);
 	let activeIndex = $state(0);
 	let measuredWidths = $state<number[]>([]);
+	let inView = $state(false);
+	let prefersReducedMotion = $state(false);
 
-	let indexRef = 0;
 	let hasPlayed = false;
-	let timerRef: ReturnType<typeof setTimeout> | undefined;
-	let controls: AnimationPlaybackControls | undefined;
 	let previousTextKey = "";
-
-	const sweepPos = useMotionValue(SWEEP_START);
-	const prefersReducedMotion = useReducedMotion();
-	const view = useInView(
-		() => (triggerOnView ? spanRef : null)!,
-		() => ({ once, amount: 0.1 }) as any
-	);
+	let timerRef: ReturnType<typeof setTimeout> | undefined;
 
 	const texts = $derived(Array.isArray(text) ? text : [text]);
 	const textKey = $derived(texts.join("\0"));
 	const isMulti = $derived(texts.length > 1);
-	const isInView = $derived(triggerOnView ? view.current : true);
-
-	const backgroundImage = useTransform(sweepPos, (pos) => buildGradient(pos, colors, textColor));
 
 	const fixedW = $derived(
 		isMulti && fixedWidth && measuredWidths.length > 0 ? Math.max(...measuredWidths) : undefined
@@ -136,51 +100,130 @@
 			: undefined
 	);
 
-	const rootStyle = $derived.by(() => ({
-		transform: "translateY(-2px)",
-		color: "transparent",
-		backgroundClip: "text",
-		WebkitBackgroundClip: "text",
-		backgroundSize: "100% 100%",
-		backgroundImage,
-		...(isMulti && {
-			display: "inline-block",
-			overflow: "hidden",
-			whiteSpace: "nowrap",
-			verticalAlign: "text-center",
-			...(fixedW != null && { width: fixedW }),
-		}),
-	}));
+	const rootStyle = $derived.by(() => {
+		const styles = [
+			"color: transparent",
+			"-webkit-text-fill-color: transparent",
+			`background-image: ${buildGradient(colors, textColor)}`,
+			"background-clip: text",
+			"-webkit-background-clip: text",
+			"background-size: 300% 100%",
+			`background-position: ${prefersReducedMotion ? "0 0" : "100% 0"}`,
+			`--chroma-duration: ${duration}s`,
+			`--chroma-delay: ${delay}s`,
+		];
+
+		if (isMulti) {
+			styles.push(
+				"display: inline-block",
+				"overflow: hidden",
+				"white-space: nowrap",
+				"vertical-align: bottom"
+			);
+		}
+
+		const width = fixedW ?? animatedW;
+		if (width != null) {
+			styles.push(`width: ${width}px`);
+		}
+
+		if (animatedW != null) {
+			styles.push("transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1)");
+		}
+
+		if (styleProp) {
+			styles.push(styleProp);
+		}
+
+		return `${styles.join("; ")};`;
+	});
 
 	function clearCycle() {
-		controls?.stop();
-		controls = undefined;
 		clearTimeout(timerRef);
 		timerRef = undefined;
 	}
 
-	function play() {
-		clearCycle();
-		sweepPos.set(SWEEP_START);
+	function restartAnimation() {
+		const element = spanRef;
+		if (!element) {
+			return;
+		}
 
-		controls = animate(sweepPos, SWEEP_END, {
-			duration,
-			delay,
-			ease: sweepEase,
-			onComplete() {
-				if (!repeat || texts.length === 0) {
+		element.style.animation = "none";
+		void element.offsetWidth;
+		element.style.animation = "";
+	}
+
+	function play() {
+		if (
+			!spanRef ||
+			prefersReducedMotion ||
+			window.matchMedia("(prefers-reduced-motion: reduce)").matches
+		) {
+			return;
+		}
+
+		clearCycle();
+		restartAnimation();
+	}
+
+	function handleAnimationEnd(event: AnimationEvent) {
+		if (event.target !== spanRef || !repeat || texts.length === 0) {
+			return;
+		}
+
+		timerRef = setTimeout(() => {
+			activeIndex = (activeIndex + 1) % texts.length;
+			play();
+		}, repeatDelay * 1000);
+	}
+
+	$effect(() => {
+		const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+		const update = () => {
+			prefersReducedMotion = media.matches;
+		};
+
+		update();
+		media.addEventListener("change", update);
+		return () => media.removeEventListener("change", update);
+	});
+
+	$effect(() => {
+		const element = spanRef;
+		if (!triggerOnView) {
+			untrack(() => {
+				inView = true;
+			});
+			return;
+		}
+
+		if (!element) {
+			return;
+		}
+
+		untrack(() => {
+			inView = false;
+		});
+
+		const observer = new IntersectionObserver(
+			(entries) => {
+				const entry = entries[0];
+				if (!entry) {
 					return;
 				}
 
-				timerRef = setTimeout(() => {
-					const next = (indexRef + 1) % texts.length;
-					indexRef = next;
-					activeIndex = next;
-					play();
-				}, repeatDelay * 1000);
+				inView = entry.isIntersecting;
+				if (entry.isIntersecting && once) {
+					observer.disconnect();
+				}
 			},
-		});
-	}
+			{ threshold: 0.1 }
+		);
+
+		observer.observe(element);
+		return () => observer.disconnect();
+	});
 
 	$effect(() => {
 		if (textKey === previousTextKey) {
@@ -189,28 +232,24 @@
 
 		untrack(() => {
 			previousTextKey = textKey;
-			indexRef = 0;
 			activeIndex = 0;
 			hasPlayed = false;
 			clearCycle();
-			sweepPos.set(SWEEP_START);
 		});
 	});
 
 	$effect(() => {
 		const element = spanRef;
 		const shouldMeasure = isMulti;
-		const visible = isInView;
+		const visible = inView;
 		textKey;
 
-		if (!element || !shouldMeasure) {
+		if (!element || !shouldMeasure || !visible) {
 			untrack(() => {
 				measuredWidths = [];
 			});
 			return;
 		}
-
-		if (!visible) return;
 
 		untrack(() => {
 			const widths = measureWidths(element, texts);
@@ -219,14 +258,14 @@
 	});
 
 	$effect(() => {
-		const reducedMotion = prefersReducedMotion.current;
-		const visible = isInView;
+		const reducedMotion = prefersReducedMotion;
+		const visible = inView;
 		const playOnce = once;
+		textKey;
 
 		if (reducedMotion) {
 			untrack(() => {
 				clearCycle();
-				sweepPos.set(SWEEP_END);
 			});
 			return;
 		}
@@ -236,6 +275,7 @@
 				if (!playOnce) {
 					hasPlayed = false;
 				}
+				clearCycle();
 			});
 			return;
 		}
@@ -255,13 +295,45 @@
 	});
 </script>
 
-<motion.span
-	bind:ref={spanRef}
-	class={cn("align-bottom leading-[100%] text-inherit", className)}
+<span
+	bind:this={spanRef}
+	class={cn("chroma align-bottom leading-[100%] text-inherit", className)}
+	class:playing={inView && !prefersReducedMotion}
 	style={rootStyle}
-	animate={animatedW != null ? { width: animatedW } : undefined}
-	transition={{ duration: 0.4, ease: [0.4, 0, 0.2, 1] }}
+	onanimationend={handleAnimationEnd}
 	{...props}
 >
 	{texts[activeIndex]}
-</motion.span>
+</span>
+
+<style>
+	.chroma {
+		animation: chroma-sweep var(--chroma-duration, 1.5s) ease-in-out var(--chroma-delay, 0s)
+			both;
+		animation-play-state: paused;
+		will-change: background-position, filter;
+	}
+
+	.chroma.playing {
+		animation-play-state: running;
+	}
+
+	@keyframes chroma-sweep {
+		from {
+			background-position: 100% 0;
+			filter: blur(1px);
+		}
+		to {
+			background-position: 0 0;
+			filter: blur(0);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.chroma {
+			animation: none;
+			background-position: 0 0 !important;
+			filter: none;
+		}
+	}
+</style>

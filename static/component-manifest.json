@@ -203,12 +203,10 @@
 		{
 			"name": "dia-text-reveal",
 			"title": "Dia Text Reveal",
-			"description": "A sweeping gradient text reveal with viewport triggering and rotating text support.",
+			"description": "A CSS-only sweeping gradient text reveal with viewport triggering and rotating text support.",
 			"documentationUrl": "https://sv-animations.vercel.app/magic/docs/components/dia-text-reveal",
 			"registryUrl": "https://sv-animations.vercel.app/r/dia-text-reveal.json",
-			"dependencies": [
-				"motion-sv"
-			],
+			"dependencies": [],
 			"categories": [
 				"text",
 				"reveal",

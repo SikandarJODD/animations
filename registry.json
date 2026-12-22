@@ -324,7 +324,7 @@
 			"name": "dia-text-reveal",
 			"type": "registry:block",
 			"title": "Dia Text Reveal",
-			"description": "A sweeping gradient text reveal with viewport triggering and rotating text support.",
+			"description": "A CSS-only sweeping gradient text reveal with viewport triggering and rotating text support.",
 			"meta": { "categories": ["text", "reveal", "gradient", "scroll", "high-motion"] },
 			"files": [
 				{
@@ -339,7 +339,7 @@
 				}
 			],
 			"registryDependencies": [],
-			"dependencies": ["motion-sv"]
+			"dependencies": []
 		},
 		{
 			"name": "cool-mode",
