@@ -1,32 +1,40 @@
 <script lang="ts">
-	import {
-		getComponentById,
-		magicUISidebarGroups,
-		type MagicCategory,
-		type MagicComponent,
-	} from "#lib/components/docs/registry/magic-ui.js";
+	import { getComponentById } from "#lib/components/docs/registry/magic-ui.js";
 	import * as Frame from "#lib/components/ui/frame/index.js";
 	import * as Tabs from "#lib/components/ui/tabs/index.js";
 	import { cn } from "#lib/utils.js";
 	import type { Snippet } from "svelte";
 	import AnimatedBackgroundPreview from "../../../../../routes/magic/docs/components/animated-background/examples/animated-tabs-hover-example.svelte";
+	import AnimatedBeamPreview from "../../../../../routes/magic/docs/components/animated-beam/examples/animated-beam-publish.svelte";
+	import AnimatedCircularProgressBarPreview from "../../../../../routes/magic/docs/components/animated-circular-progress-bar/examples/preview.svelte";
+	import AnimatedGradientTextPreview from "../../../../../routes/magic/docs/components/animated-gradient-text/examples/custom-speed.svelte";
 	import AnimatedShinyTextPreview from "../../../../../routes/magic/docs/components/animated-shiny-text/examples/preview.svelte";
+	import AnimatedThemeTogglerPreview from "../../../../../routes/magic/docs/components/animated-theme-toggler/examples/preview.svelte";
 	import BacklightPreview from "../../../../../routes/magic/docs/components/backlight/examples/backlight-svg-example.svelte";
 	import FlowPreview from "../../../../../routes/magic/docs/components/flow/examples/simple.svelte";
 	import GlyphMatrixPreview from "../../../../../routes/magic/docs/components/glyph-matrix/examples/preview.svelte";
 	import HyperTextPreview from "../../../../../routes/magic/docs/components/hyper-text/examples/preview.svelte";
 	import LensPreview from "../../../../../routes/magic/docs/components/lens/examples/preview.svelte";
 	import MarqueePreview from "../../../../../routes/magic/docs/components/marquee/examples/preview.svelte";
+	import MeteorsPreview from "../../../../../routes/magic/docs/components/meteors/examples/preview.svelte";
+	import NumberTickerPreview from "../../../../../routes/magic/docs/components/number-ticker/examples/preview.svelte";
+	import PulsatingButtonPreview from "../../../../../routes/magic/docs/components/pulsating-button/examples/preview.svelte";
 	import RainbowButtonPreview from "../../../../../routes/magic/docs/components/rainbow-button/examples/preview.svelte";
 	import RippleButtonPreview from "../../../../../routes/magic/docs/components/ripple-button/examples/preview.svelte";
 	import ShimmerButtonPreview from "../../../../../routes/magic/docs/components/shimmer-button/examples/preview.svelte";
 	import ShineBorderPreview from "../../../../../routes/magic/docs/components/shine-border/examples/preview.svelte";
+	import SparklesTextPreview from "../../../../../routes/magic/docs/components/sparkles-text/examples/preview.svelte";
+	import TextAnimatePreview from "../../../../../routes/magic/docs/components/text-animate/examples/slide-up-word.svelte";
+	import TypingAnimationPreview from "../../../../../routes/magic/docs/components/typing-animation/examples/typing-animation-multiple-words-with-logo.svelte";
+	import VideoTextPreview from "../../../../../routes/magic/docs/components/video-text/examples/preview.svelte";
 	import AuroraTextPreview from "../examples/aurora-text-preview.svelte";
 	import BorderBeamPreview from "../examples/border-beam-preview.svelte";
 	import DiaTextRevealPreview from "../examples/dia-text-reveal-preview.svelte";
+	import DitherShaderPreview from "../examples/dither-shader-preview.svelte";
 	import GlareHoverPreview from "../examples/glare-hover-preview.svelte";
 	import LineShadowTextPreview from "../examples/line-shadow-text-preview.svelte";
 	import MagicCardPreview from "../examples/magic-card-preview.svelte";
+	import MorphingTextPreview from "../examples/morphing-text-preview.svelte";
 	import OrbitingCirclesPreview from "../examples/orbiting-circles-preview.svelte";
 	import PixelImagePreview from "../examples/pixel-image-preview.svelte";
 	import RipplePreview from "../examples/ripple-preview.svelte";
@@ -43,10 +51,23 @@
 		"animated-shiny-text": AnimatedShinyTextPreview,
 		"hyper-text": HyperTextPreview,
 		"line-shadow-text": LineShadowTextPreview,
+		"animated-gradient-text": AnimatedGradientTextPreview,
+		"sparkles-text": SparklesTextPreview,
+		"video-text": VideoTextPreview,
+		"text-animate": TextAnimatePreview,
+		"morphing-text": MorphingTextPreview,
 		"border-beam": BorderBeamPreview,
 		"shine-border": ShineBorderPreview,
 		"magic-card": MagicCardPreview,
 		"glare-hover": GlareHoverPreview,
+		"animated-beam": AnimatedBeamPreview,
+		"animated-theme-toggler": AnimatedThemeTogglerPreview,
+		meteors: MeteorsPreview,
+		"animated-circular-progress-bar": AnimatedCircularProgressBarPreview,
+		"pulsating-button": PulsatingButtonPreview,
+		"typing-animation": TypingAnimationPreview,
+		"dither-shader": DitherShaderPreview,
+		"number-ticker": NumberTickerPreview,
 		backlight: BacklightPreview,
 		"pixel-image": PixelImagePreview,
 		flow: FlowPreview,
@@ -58,23 +79,11 @@
 		"ripple-button": RippleButtonPreview,
 		"shimmer-button": ShimmerButtonPreview,
 	};
-	const featuredTabs: MagicCategory[] = [
-		"Components",
-		"Text Animations",
-		"Special Effects",
-		"Buttons",
-		"Backgrounds",
-		"Other",
-	];
-	const catalogGroups = magicUISidebarGroups.filter(
-		({ title }) => !featuredTabs.includes(title),
-	);
 	const tabs = [
 		"All",
 		"Components",
 		"Text Animations",
 		"Special Effects",
-		...catalogGroups.map(({ title }) => title),
 		"Buttons",
 		"Backgrounds",
 		"Other",
@@ -82,12 +91,6 @@
 	const flowCardClass = "h-80 sm:col-span-2 lg:h-[32rem] max-sm:[&_[data-testid=flow-contents]_ul]:gap-6";
 	const lensCardClass =
 		"h-[32rem] sm:col-span-2 lg:col-span-1 [&_[data-slot=frame-panel]]:px-4 [&_[data-slot=card]]:w-full [&_[data-slot=card-footer]]:flex-wrap [&_img]:h-52 [&_img]:w-full [&_img]:object-cover";
-
-	function remainingItems(category: MagicCategory) {
-		return magicUISidebarGroups
-			.find(({ title }) => title === category)
-			?.items.filter(({ id }) => !Object.hasOwn(previews, id)) ?? [];
-	}
 </script>
 
 {#snippet card(id: keyof typeof previews, className?: string)}
@@ -105,14 +108,6 @@
 			{@render content()}
 		</Frame.Panel>
 	</Tabs.Content>
-{/snippet}
-
-{#snippet catalog(items: MagicComponent[], className?: string)}
-	<div class={cn("gap-2 sm:columns-2 lg:columns-3", className)}>
-		{#each items as item (item.id)}
-			<MagicShowcaseCard {item} class="mb-2 break-inside-avoid" />
-		{/each}
-	</div>
 {/snippet}
 
 {#snippet patternCards()}
@@ -165,7 +160,7 @@
 
 			{#snippet componentCards()}
 				{@render card("orbiting-circles", "sm:row-span-2 sm:h-auto lg:col-span-2")}
-				{@render card("glyph-matrix", "sm:h-52")}
+				{@render card("glyph-matrix", "h-80 sm:h-84")}
 				{@render card("animated-background", "sm:h-52")}
 				{@render card("flow", flowCardClass)}
 				{@render card("lens", lensCardClass)}
@@ -179,7 +174,11 @@
 				{@render card("animated-shiny-text", "lg:h-52")}
 				{@render card("hyper-text", "lg:h-52")}
 				{@render card("line-shadow-text", "sm:col-span-2 lg:col-span-1 lg:h-52")}
-				{@render catalog(remainingItems("Text Animations"), "col-span-full")}
+				{@render card("animated-gradient-text", "h-80 lg:col-span-2")}
+				{@render card("sparkles-text", "h-80 text-center [&_[data-slot=frame-panel]>div>div]:px-4 [&_[data-slot=frame-panel]>div>div]:text-4xl")}
+				{@render card("video-text", "h-80 sm:col-span-2 lg:row-span-2 lg:h-full [&_[data-slot=frame-panel]>div>div]:h-full")}
+				{@render card("text-animate", "h-56")}
+				{@render card("morphing-text", "h-56")}
 			{/snippet}
 			{@render panel("Text Animations", "grid gap-2 sm:grid-cols-2 lg:grid-cols-3", textCards)}
 
@@ -188,17 +187,20 @@
 				{@render card("shine-border", "h-104 sm:col-span-2 lg:col-span-1 lg:h-96 [&_[data-slot=frame-panel]]:px-4")}
 				{@render card("magic-card", "h-88 sm:col-span-2 lg:h-96")}
 				{@render card("glare-hover", "h-56 sm:col-span-2 lg:col-span-1 lg:h-auto")}
-				{@render catalog(remainingItems("Special Effects"), "col-span-full")}
+				{@render card("animated-beam", "h-88 lg:col-span-2")}
+				{@render card("animated-theme-toggler", "h-64 lg:h-88 [&_button]:grid [&_button]:size-14 [&_button]:cursor-pointer [&_button]:place-items-center [&_button]:rounded-full [&_button]:border [&_button]:bg-muted")}
+				{@render card("meteors", "h-96 sm:col-span-full [&_[data-slot=frame-panel]>div>div]:h-full [&_[data-slot=frame-panel]>div>div]:max-w-none [&_[data-slot=frame-panel]>div>div]:border-0")}
 			{/snippet}
 			{@render panel("Special Effects", "grid gap-2 sm:grid-cols-2 lg:grid-cols-3", specialEffectCards)}
 
 			{#snippet otherCards()}
-				{@render card("pixel-image", "h-80 sm:col-span-2 sm:h-[26rem]")}
-				{@render card("backlight", "h-52 sm:h-auto")}
-				{@render catalog(remainingItems("Other"), "col-span-full")}
+				{@render card("dither-shader", "h-88 sm:col-span-2 lg:row-span-2 lg:h-full")}
+				{@render card("animated-circular-progress-bar", "h-80")}
+				{@render card("pulsating-button", "h-64 sm:h-80 lg:h-64")}
+				{@render card("typing-animation", "h-72 lg:col-span-2")}
+				{@render card("number-ticker", "h-72")}
 			{/snippet}
-			{@render panel("Other", "grid gap-2 sm:grid-cols-3", otherCards)}
-
+			{@render panel("Other", "grid gap-2 sm:grid-cols-2 lg:grid-cols-3", otherCards)}
 			{#snippet buttonCards()}
 				{@render card("rainbow-button", "h-52")}
 				{@render card("ripple-button", "h-52")}
@@ -211,13 +213,6 @@
 				<MagicBackgroundCards />
 			{/snippet}
 			{@render panel("Backgrounds", "grid gap-2", backgroundCards)}
-
-			{#each catalogGroups as { title, items } (title)}
-				{#snippet catalogCards()}
-					{@render catalog(items)}
-				{/snippet}
-				{@render panel(title, "", catalogCards)}
-			{/each}
 		</Tabs.Root>
 	</Frame.Root>
 </section>

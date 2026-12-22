@@ -72,7 +72,7 @@
 	{@render background("noise-texture", noise)}
 	{@render background("flickering-grid", flicker, "lg:col-span-2")}
 	{@render background("light-rays", rays, "h-[30rem] lg:col-span-2")}
-	{@render background("grid-pattern", grid)}
-	{@render background("hexagon-pattern", hexagons)}
+	{@render background("grid-pattern", grid, "h-[30rem]")}
+	{@render background("hexagon-pattern", hexagons, "h-[30rem]")}
 	{@render background("retro-grid", retro, "h-[30rem] lg:col-span-2")}
 </div>

@@ -200,6 +200,7 @@
 	$effect(() => {
 		const element = spanRef;
 		const shouldMeasure = isMulti;
+		const visible = isInView;
 		textKey;
 
 		if (!element || !shouldMeasure) {
@@ -209,8 +210,11 @@
 			return;
 		}
 
+		if (!visible) return;
+
 		untrack(() => {
-			measuredWidths = measureWidths(element, texts);
+			const widths = measureWidths(element, texts);
+			measuredWidths = widths.every((width) => width > 0) ? widths : [];
 		});
 	});
 
