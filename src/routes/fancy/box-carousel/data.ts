@@ -48,7 +48,8 @@ const examples: Example[] = [
 	},
 	{
 		name: "Mixed Media Support",
-		description: "Display images and autoplaying videos together in the same rotating carousel.",
+		description:
+			"Display images and autoplaying videos together in the same rotating carousel.",
 		preview: MixedMedia,
 		code: {
 			filename: "mixed-media.svelte",

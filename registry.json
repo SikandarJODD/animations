@@ -39,7 +39,9 @@
 			"type": "registry:block",
 			"title": "Animated Gradient Text",
 			"description": "An animated gradient background which transitions between colors for text.",
-			"meta": { "categories": ["text", "gradient", "marketing", "automatic", "medium-motion"] },
+			"meta": {
+				"categories": ["text", "gradient", "marketing", "automatic", "medium-motion"]
+			},
 			"files": [
 				{
 					"path": "./src/lib/components/magic/animated-gradient-text/animated-gradient-text.svelte",
@@ -92,7 +94,15 @@
 			"type": "registry:block",
 			"title": "Animated Beam",
 			"description": "A component for creating animated beam effects between two elements with customizable gradients and paths.",
-			"meta": { "categories": ["data-visualization", "connector", "gradient", "automatic", "high-motion"] },
+			"meta": {
+				"categories": [
+					"data-visualization",
+					"connector",
+					"gradient",
+					"automatic",
+					"high-motion"
+				]
+			},
 			"files": [
 				{
 					"path": "./src/lib/components/magic/animated-beam/animated-beam.svelte",
@@ -185,7 +195,15 @@
 			"type": "registry:block",
 			"title": "Animated Circular Progress Bar",
 			"description": "A circular progress bar component with animated transitions between primary and secondary colors.",
-			"meta": { "categories": ["progress", "data-visualization", "loading", "automatic", "medium-motion"] },
+			"meta": {
+				"categories": [
+					"progress",
+					"data-visualization",
+					"loading",
+					"automatic",
+					"medium-motion"
+				]
+			},
 			"files": [
 				{
 					"path": "./src/lib/components/magic/animated-circular-progress-bar/animated-circular-progress-bar.svelte",
@@ -205,7 +223,9 @@
 			"type": "registry:block",
 			"title": "Animated Grid Pattern",
 			"description": "An animated grid pattern component that creates a dynamic background with moving squares that fade in and out.",
-			"meta": { "categories": ["background", "grid", "decoration", "automatic", "medium-motion"] },
+			"meta": {
+				"categories": ["background", "grid", "decoration", "automatic", "medium-motion"]
+			},
 			"files": [
 				{
 					"path": "./src/lib/components/magic/animated-grid-pattern/animated-grid-pattern.svelte",
@@ -247,7 +267,9 @@
 			"type": "registry:block",
 			"title": "Border Beam",
 			"description": "A component for creating animated border beam effects around elements with customizable gradients, duration, and direction.",
-			"meta": { "categories": ["border", "gradient", "decoration", "automatic", "medium-motion"] },
+			"meta": {
+				"categories": ["border", "gradient", "decoration", "automatic", "medium-motion"]
+			},
 			"files": [
 				{
 					"path": "./src/lib/components/magic/border-beam/border-beam.svelte",
@@ -342,6 +364,27 @@
 			"dependencies": ["motion-sv"]
 		},
 		{
+			"name": "dia-text-reveal-css",
+			"type": "registry:block",
+			"title": "Dia Text Reveal CSS",
+			"description": "A CSS keyframe gradient sweep with viewport triggering and rotating text support.",
+			"meta": { "categories": ["text", "reveal", "gradient", "scroll", "css"] },
+			"files": [
+				{
+					"path": "./src/lib/components/magic/dia-text-reveal-css/dia-text-reveal-css.svelte",
+					"type": "registry:component",
+					"target": "magic/dia-text-reveal-css/dia-text-reveal-css.svelte"
+				},
+				{
+					"path": "./src/lib/components/magic/dia-text-reveal-css/index.ts",
+					"type": "registry:file",
+					"target": "magic/dia-text-reveal-css/index.ts"
+				}
+			],
+			"registryDependencies": [],
+			"dependencies": ["motion-sv"]
+		},
+		{
 			"name": "cool-mode",
 			"type": "registry:block",
 			"title": "Cool Mode",
@@ -366,7 +409,9 @@
 			"type": "registry:block",
 			"title": "Shine Border",
 			"description": "A component that adds a shining animated border effect with customizable colors, duration, and border width.",
-			"meta": { "categories": ["border", "shine", "decoration", "automatic", "medium-motion"] },
+			"meta": {
+				"categories": ["border", "shine", "decoration", "automatic", "medium-motion"]
+			},
 			"files": [
 				{
 					"path": "./src/lib/components/magic/shine-border/shine-border.svelte",
@@ -544,7 +589,9 @@
 			"type": "registry:block",
 			"title": "Dotted Map",
 			"description": "A world map component rendered with dots, supporting custom markers with staggered entrance animations.",
-			"meta": { "categories": ["map", "data-visualization", "markers", "reveal", "medium-motion"] },
+			"meta": {
+				"categories": ["map", "data-visualization", "markers", "reveal", "medium-motion"]
+			},
 			"files": [
 				{
 					"path": "./src/lib/components/magic/dotted-map/dotted-map.svelte",
@@ -609,7 +656,9 @@
 			"type": "registry:block",
 			"title": "Meteors",
 			"description": "A meteor shower effect component with customizable number of meteors and animated falling effects.",
-			"meta": { "categories": ["background", "particles", "decoration", "automatic", "high-motion"] },
+			"meta": {
+				"categories": ["background", "particles", "decoration", "automatic", "high-motion"]
+			},
 			"files": [
 				{
 					"path": "./src/lib/components/magic/meteors/meteors.svelte",
@@ -711,7 +760,9 @@
 			"type": "registry:block",
 			"title": "Flickering Grid",
 			"description": "An animated flickering grid pattern component that creates a dynamic canvas-based background with randomly flickering squares.",
-			"meta": { "categories": ["background", "grid", "canvas", "automatic", "medium-motion"] },
+			"meta": {
+				"categories": ["background", "grid", "canvas", "automatic", "medium-motion"]
+			},
 			"files": [
 				{
 					"path": "./src/lib/components/magic/flickering-grid/flickering-grid.svelte",
@@ -953,7 +1004,9 @@
 			"type": "registry:block",
 			"title": "Motion Grid",
 			"description": "A frame-based 2D grid animation primitive with active/inactive cell states.",
-			"meta": { "categories": ["grid", "animation-primitive", "canvas", "automatic", "high-motion"] },
+			"meta": {
+				"categories": ["grid", "animation-primitive", "canvas", "automatic", "high-motion"]
+			},
 			"files": [
 				{
 					"path": "./src/lib/components/magic/motion-grid/motion-grid.svelte",
@@ -1049,7 +1102,15 @@
 			"type": "registry:block",
 			"title": "Number Ticker",
 			"description": "An animated number counter component with spring physics that smoothly animates from a start value to an end value.",
-			"meta": { "categories": ["number", "counter", "data-visualization", "automatic", "medium-motion"] },
+			"meta": {
+				"categories": [
+					"number",
+					"counter",
+					"data-visualization",
+					"automatic",
+					"medium-motion"
+				]
+			},
 			"files": [
 				{
 					"path": "./src/lib/components/magic/number-ticker/number-ticker.svelte",
@@ -1070,7 +1131,9 @@
 			"type": "registry:block",
 			"title": "Pulsating Button",
 			"description": "A button component with a pulsating ring effect that expands and fades around the button.",
-			"meta": { "categories": ["button", "pulse", "call-to-action", "automatic", "medium-motion"] },
+			"meta": {
+				"categories": ["button", "pulse", "call-to-action", "automatic", "medium-motion"]
+			},
 			"files": [
 				{
 					"path": "./src/lib/components/magic/pulsating-button/pulsating-button.svelte",
@@ -1123,7 +1186,9 @@
 			"type": "registry:block",
 			"title": "Rainbow Button",
 			"description": "A button component with animated rainbow gradient borders and background that cycles through multiple colors.",
-			"meta": { "categories": ["button", "gradient", "rainbow", "call-to-action", "high-motion"] },
+			"meta": {
+				"categories": ["button", "gradient", "rainbow", "call-to-action", "high-motion"]
+			},
 			"files": [
 				{
 					"path": "./src/lib/components/magic/rainbow-button/rainbow-button.svelte",
@@ -1159,7 +1224,9 @@
 			"type": "registry:block",
 			"title": "Ripple",
 			"description": "A component that creates expanding ripple circles with customizable size, opacity, and number of circles.",
-			"meta": { "categories": ["background", "ripple", "decoration", "automatic", "medium-motion"] },
+			"meta": {
+				"categories": ["background", "ripple", "decoration", "automatic", "medium-motion"]
+			},
 			"files": [
 				{
 					"path": "./src/lib/components/magic/ripple/ripple.svelte",
@@ -1273,7 +1340,9 @@
 			"type": "registry:block",
 			"title": "Shimmer Button",
 			"description": "A button component with an animated shimmer effect that slides across the button surface.",
-			"meta": { "categories": ["button", "shimmer", "call-to-action", "automatic", "medium-motion"] },
+			"meta": {
+				"categories": ["button", "shimmer", "call-to-action", "automatic", "medium-motion"]
+			},
 			"files": [
 				{
 					"path": "./src/lib/components/magic/shimmer-button/shimmer-button.svelte",
@@ -1497,7 +1566,9 @@
 			"type": "registry:block",
 			"title": "Dock",
 			"description": "A macOS-style dock component with smooth magnification animation on hover, inspired by the macOS dock.",
-			"meta": { "categories": ["navigation", "dock", "hover", "magnification", "medium-motion"] },
+			"meta": {
+				"categories": ["navigation", "dock", "hover", "magnification", "medium-motion"]
+			},
 			"files": [
 				{
 					"path": "./src/lib/components/magic/dock/dock.svelte",
@@ -1760,7 +1831,9 @@
 			"type": "registry:block",
 			"title": "Flow",
 			"description": "A group of components for building directed flow diagrams with nodes and connectors.",
-			"meta": { "categories": ["data-visualization", "diagram", "node", "connector", "interactive"] },
+			"meta": {
+				"categories": ["data-visualization", "diagram", "node", "connector", "interactive"]
+			},
 			"files": [
 				{
 					"path": "./src/lib/components/magic/flow/connectors.svelte",

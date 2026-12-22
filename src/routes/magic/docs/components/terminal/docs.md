@@ -22,7 +22,10 @@ bun x shadcn-svelte@latest add https://sv-animations.vercel.app/r/terminal.json
 
 ```svelte
 <script lang="ts">
-  import { Terminal, TypingAnimation } from "#lib/components/magic/terminal/index.js";
+  import {
+    Terminal,
+    TypingAnimation,
+  } from "#lib/components/magic/terminal/index.js";
 </script>
 
 <Terminal>
@@ -128,6 +131,6 @@ bun x shadcn-svelte@latest add https://sv-animations.vercel.app/r/terminal.json
 
 A component for Terminal.
 
-| Prop    | Type     | Default | Description                     |
-| ------- | -------- | ------- | ------------------------------- |
+| Prop    | Type         | Default | Description                     |
+| ------- | ------------ | ------- | ------------------------------- |
 | `class` | `ClassValue` | `""`    | Additional CSS classes to apply |

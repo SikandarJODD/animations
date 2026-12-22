@@ -11,6 +11,7 @@ const collections = [
 		key: "magic",
 		registryPath: "registry.json",
 		documentationPath: "/magic/docs/components",
+		documentationSlugs: { "dia-text-reveal-css": "dia-text-reveal" },
 		registryPathname: "/r",
 	},
 	{
@@ -64,19 +65,20 @@ function optionalStringArray(value, field, itemName, collection) {
 
 function toManifestItem(item, collection) {
 	const name = requireNonEmptyString(item.name, "name", "unknown", collection.key);
+	const documentationSlug = collection.documentationSlugs?.[name] ?? name;
 
 	return {
 		name,
 		title: requireNonEmptyString(item.title, "title", name, collection.key),
 		description: requireNonEmptyString(item.description, "description", name, collection.key),
-		documentationUrl: `${siteUrl}${collection.documentationPath}/${name}`,
+		documentationUrl: `${siteUrl}${collection.documentationPath}/${documentationSlug}`,
 		registryUrl: `${siteUrl}${collection.registryPathname}/${name}.json`,
 		dependencies: optionalStringArray(item.dependencies, "dependencies", name, collection.key),
 		categories: requireStringArray(
 			item.meta?.categories,
 			"meta.categories",
 			name,
-			collection.key,
+			collection.key
 		),
 	};
 }
@@ -97,7 +99,9 @@ async function generateManifest() {
 			const manifestItem = toManifestItem(item, collection);
 
 			if (names.has(manifestItem.name)) {
-				throw new Error(`${collection.key} contains duplicate item "${manifestItem.name}".`);
+				throw new Error(
+					`${collection.key} contains duplicate item "${manifestItem.name}".`
+				);
 			}
 
 			names.add(manifestItem.name);

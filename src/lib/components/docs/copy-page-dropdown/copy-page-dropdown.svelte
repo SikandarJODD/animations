@@ -43,10 +43,16 @@
 	interface Props {
 		componentName: string;
 		llmsTxtUrl: string;
+		markdownHref?: string;
 		class?: string;
 	}
 
-	let { componentName, llmsTxtUrl, class: className }: Props = $props();
+	let {
+		componentName,
+		llmsTxtUrl,
+		markdownHref = llmsTxtUrl,
+		class: className,
+	}: Props = $props();
 
 	// Create the query for AI assistants
 	let query = $derived(`Read ${llmsTxtUrl} and help me understand ${componentName}`);
@@ -133,7 +139,7 @@
 
 <div class={["flex items-center gap-1", className].filter(Boolean).join(" ")}>
 	<ButtonGroup.Root>
-		<CopyMarkdown {llmsTxtUrl} />
+		<CopyMarkdown llmsTxtUrl={markdownHref} />
 		<ButtonGroup.Separator />
 		<OpenIn {query}>
 			<DropdownMenu.Trigger>
@@ -151,7 +157,7 @@
 				<OpenInSeparator />
 				<DropdownMenu.Item class="gap-2">
 					<a
-						href={llmsTxtUrl}
+						href={markdownHref}
 						target="_blank"
 						rel="noopener"
 						class="flex w-full items-center gap-2"

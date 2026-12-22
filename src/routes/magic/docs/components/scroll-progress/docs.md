@@ -64,6 +64,6 @@ bun x shadcn-svelte@latest add https://sv-animations.vercel.app/r/scroll-progres
 
 A component for Scroll Progress.
 
-| Prop    | Type     | Default | Description                     |
-| ------- | -------- | ------- | ------------------------------- |
+| Prop    | Type         | Default | Description                     |
+| ------- | ------------ | ------- | ------------------------------- |
 | `class` | `ClassValue` | `""`    | Additional CSS classes to apply |

@@ -252,6 +252,26 @@
 		"relativeUrl": "dia-text-reveal.json"
 	},
 	{
+		"name": "dia-text-reveal-css",
+		"title": "Dia Text Reveal CSS",
+		"type": "registry:block",
+		"description": "A CSS keyframe gradient sweep with viewport triggering and rotating text support.",
+		"dependencies": [
+			"motion-sv"
+		],
+		"registryDependencies": [],
+		"meta": {
+			"categories": [
+				"text",
+				"reveal",
+				"gradient",
+				"scroll",
+				"css"
+			]
+		},
+		"relativeUrl": "dia-text-reveal-css.json"
+	},
+	{
 		"name": "cool-mode",
 		"title": "Cool Mode",
 		"type": "registry:block",

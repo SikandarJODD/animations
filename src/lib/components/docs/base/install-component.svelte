@@ -20,6 +20,7 @@
 
 	export type InstallComponentProps = ManualInstall & {
 		installUrl: string;
+		componentLabel?: string;
 		class?: string;
 		loadManual?: () => Promise<ManualInstall>;
 	};
@@ -39,6 +40,7 @@
 
 	let {
 		installUrl,
+		componentLabel,
 		dependencies = [],
 		tailwindConfig,
 		codeBlocks = [],
@@ -62,7 +64,8 @@
 		(new URL(registryUrl).pathname.split("/").pop() ?? "").replace(/\.json$/, "")
 	);
 	let componentName = $derived(
-		componentId.replaceAll("-", " ").replace(/\b\w/g, (letter) => letter.toUpperCase())
+		componentLabel ??
+			componentId.replaceAll("-", " ").replace(/\b\w/g, (letter) => letter.toUpperCase())
 	);
 	let aiPrompt = $derived(`Install ${componentName} using the shadcn-svelte CLI.
 
@@ -73,13 +76,18 @@ Use the project's package manager to run the equivalent command. Keep the regist
 Use the installed component where requested. Follow the project's import and styling conventions, verify it renders, and summarize the changes in a few bullets.
 
 For usage examples and more details, see ${docsUrl}`);
-	let aiOpenPrompt = $derived(`Review this Svelte component:
+	let aiOpenPrompt = $derived(`Review ${componentName}.
+
+Component page:
 ${componentUrl}
 
-Read its documentation:
+Documentation:
 ${docsUrl}
 
-Summarize its features, installation, and basic usage.`);
+Registry URL:
+${registryUrl}
+
+Summarize the features, installation, and basic usage for this registry item.`);
 </script>
 
 {#snippet manualSteps({
@@ -119,9 +127,7 @@ Summarize its features, installation, and basic usage.`);
 
 		{#if codeBlocks}
 			<Step title="Copy the Source Code" titleBaseClass="mb-0">
-				<p class="mb-4 text-sm">
-					Copy and paste the following code into your project:
-				</p>
+				<p class="mb-4 text-sm">Copy and paste the following code into your project:</p>
 				<div class="space-y-4">
 					{#if Array.isArray(codeBlocks)}
 						{#each codeBlocks as codeBlock, index (index)}
@@ -138,8 +144,7 @@ Summarize its features, installation, and basic usage.`);
 		{#if tailwindConfig?.code}
 			<Step title="Add Tailwind CSS">
 				<p class="mb-4">
-					Add the following to your <code
-						class="bg-muted rounded px-1.5 py-0.5 text-sm"
+					Add the following to your <code class="bg-muted rounded px-1.5 py-0.5 text-sm"
 						>routes/layout.css</code
 					> file:
 				</p>
@@ -192,7 +197,9 @@ Summarize its features, installation, and basic usage.`);
 		<Tabs.Content value="manual" class="mt-2" data-toc-ignore="true">
 			{#if deferredManual}
 				{#await deferredManual}
-					<p class="text-muted-foreground py-4" role="status">Loading manual installation…</p>
+					<p class="text-muted-foreground py-4" role="status">
+						Loading manual installation…
+					</p>
 				{:then manual}
 					{@render manualSteps(manual)}
 				{:catch}
@@ -201,7 +208,13 @@ Summarize its features, installation, and basic usage.`);
 					</p>
 				{/await}
 			{:else if !loadManual}
-				{@render manualSteps({ dependencies, tailwindConfig, codeBlocks, folderStructure, packages })}
+				{@render manualSteps({
+					dependencies,
+					tailwindConfig,
+					codeBlocks,
+					folderStructure,
+					packages,
+				})}
 			{/if}
 		</Tabs.Content>
 

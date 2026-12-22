@@ -50,7 +50,9 @@
 
 	function openCode() {
 		const { file, extraFiles } = example;
-		return extraFiles?.length ? Promise.all([file, ...extraFiles].map(loadCode)) : loadCode(file);
+		return extraFiles?.length
+			? Promise.all([file, ...extraFiles].map(loadCode))
+			: loadCode(file);
 	}
 </script>
 
@@ -67,6 +69,10 @@
 			</div>
 		{/await}
 	{:else}
-		<div class="pointer-events-none absolute inset-0" aria-hidden="true" {@attach loadNearViewport}></div>
+		<div
+			class="pointer-events-none absolute inset-0"
+			aria-hidden="true"
+			{@attach loadNearViewport}
+		></div>
 	{/if}
 </PreviewComponent>

@@ -22,7 +22,12 @@ bun x shadcn-svelte@latest add https://sv-animations.vercel.app/r/file-tree.json
 
 ```svelte
 <script lang="ts">
-  import { File, Folder, Tree, type TreeViewElement } from "#lib/components/magic/file-tree/index.js";
+  import {
+    File,
+    Folder,
+    Tree,
+    type TreeViewElement,
+  } from "#lib/components/magic/file-tree/index.js";
 
   const elements: TreeViewElement[] = [
     {

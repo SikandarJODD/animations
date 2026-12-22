@@ -55,11 +55,31 @@
 {/snippet}
 
 {#snippet grid()}
-	<GridPattern width={28} height={28} squares={[[2, 2], [3, 3], [6, 4], [7, 4], [8, 5]]} />
+	<GridPattern
+		width={28}
+		height={28}
+		squares={[
+			[2, 2],
+			[3, 3],
+			[6, 4],
+			[7, 4],
+			[8, 5],
+		]}
+	/>
 {/snippet}
 
 {#snippet hexagons()}
-	<HexagonPattern radius={20} gap={2} hexagons={[[1, 1], [2, 2], [3, 2], [5, 3], [6, 4]]} />
+	<HexagonPattern
+		radius={20}
+		gap={2}
+		hexagons={[
+			[1, 1],
+			[2, 2],
+			[3, 2],
+			[5, 3],
+			[6, 4],
+		]}
+	/>
 {/snippet}
 
 {#snippet retro()}

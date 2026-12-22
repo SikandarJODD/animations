@@ -48,9 +48,7 @@
 	});
 </script>
 
-<div
-	class="relative flex h-60 w-full items-center justify-center bg-white text-[#0015ff] md:h-100"
->
+<div class="relative flex h-60 w-full items-center justify-center bg-white text-[#0015ff] md:h-100">
 	<AnimatedPathText
 		path={rectPath}
 		svgClass="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 py-2 sm:py-8"

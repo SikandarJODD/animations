@@ -128,7 +128,8 @@ export const data: ComponentDoc = {
 				{
 					name: "trailElementAnimationKeyframes",
 					type: "{ x?: AnimationOptions; y?: AnimationOptions }",
-					description: "Independent motion settings for the item's horizontal and vertical travel.",
+					description:
+						"Independent motion settings for the item's horizontal and vertical travel.",
 				},
 				{
 					name: "repeatChildren",
