@@ -5,7 +5,6 @@ export type SEO = {
 	titleTemplate?: string;
 	canonicalPath?: string;
 	robots?: string;
-	siteName?: string;
 	socialTitle?: string;
 	openGraphType?: "website" | "article";
 	author?: string;

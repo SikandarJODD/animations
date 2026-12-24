@@ -10,7 +10,6 @@
 	title="Changelog | Svelte 5 Animations"
 	description="Latest component additions, fixes, examples, and updates for Svelte 5 Animations."
 	titleTemplate="%s"
-	siteName="Svelte 5 Animations"
 />
 
 <section

@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { page } from "$app/state";
 	import "./layout.css";
-	import favicon from "#lib/assets/favicon.svg";
 	import { Header } from "#lib/components/main/header/index.js";
 	import { ModeWatcher, toggleMode } from "mode-watcher";
 	import { configure } from "onedollarstats";
@@ -22,8 +21,6 @@
 		}
 	});
 </script>
-
-<svelte:head><link rel="icon" href={favicon} /></svelte:head>
 
 <ModeWatcher defaultMode="system" />
 

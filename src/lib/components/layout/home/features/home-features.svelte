@@ -45,8 +45,15 @@
 					Free, open-source Svelte 5 animation components
 				</h2>
 				<p class="text-muted-foreground mt-6 text-lg text-balance">
-					Try UI components and motion effects in the docs. Add the ones you like and
-					tweak them in your app.
+					Build connected diagrams with
+					<a
+						href="/magic/docs/components/flow"
+						class="text-foreground underline underline-offset-4">Flow</a
+					>
+					or add a hover effect with
+					<a href="/spell/tilt-card" class="text-foreground underline underline-offset-4"
+						>Tilt Card</a
+					>. Copy the source and tweak it in your app.
 				</p>
 				<Button href="#showcase" class="mt-8 rounded-full px-4" variant="outline">
 					Browse components

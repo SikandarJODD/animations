@@ -37,15 +37,15 @@
 			{
 				"@type": "Organization",
 				"@id": `${seo_config.url}/#organization`,
-				name: "Svelte Animations",
+				name: seo_config.site_name,
 				url: seo_config.url,
 				sameAs: [github_repo.url, "https://x.com/Sikandar_Bhide"],
 			},
 			{
 				"@type": "WebSite",
 				"@id": `${seo_config.url}/#website`,
-				name: "Svelte Animations",
-				url: seo_config.url,
+				name: seo_config.site_name,
+				url: canonical,
 				description,
 				inLanguage: "en",
 				publisher: { "@id": `${seo_config.url}/#organization` },
@@ -108,7 +108,7 @@
 		title: `${title} | Svelte Animations`,
 		description,
 		locale: "en_US",
-		siteName: "Svelte Animations",
+		siteName: seo_config.site_name,
 		images: [socialImage],
 	}}
 	twitter={{
@@ -122,7 +122,7 @@
 	}}
 	additionalMetaTags={[
 		{ name: "author", content: "Sikandar Bhide" },
-		{ name: "application-name", content: "Svelte Animations" },
+		{ name: "application-name", content: seo_config.site_name },
 	]}
 />
 <JsonLd schema={jsonLd} />

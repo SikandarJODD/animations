@@ -242,7 +242,8 @@ export const homeShowcaseItems = [
 		() => import("../../../../../routes/fancy/image-trail/examples/preview.svelte"),
 		{
 			height: 35,
-			previewClass: "p-0 [&>div]:h-full! [&_h1]:text-[clamp(2.5rem,17cqw,7rem)]!",
+			previewClass:
+				"p-0 [&>div]:h-full! [&_[data-slot=image-trail-preview-title]]:text-[clamp(2.5rem,17cqw,7rem)]!",
 		}
 	),
 	showcaseItem(

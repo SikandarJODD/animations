@@ -82,7 +82,7 @@ export const fancyShowcasePreviews: Record<string, FancyShowcasePreview> = {
 	"image-trail": {
 		preview: ImageTrail,
 		class: "row-span-13",
-		previewClass: "[&_h1]:text-[clamp(2.5rem,17cqw,7rem)]!",
+		previewClass: "[&_[data-slot=image-trail-preview-title]]:text-[clamp(2.5rem,17cqw,7rem)]!",
 	},
 	"text-rotate": {
 		preview: TextRotate,

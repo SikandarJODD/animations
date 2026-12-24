@@ -1,5 +1,6 @@
 import TiltCardRaw from "#lib/components/spell/tilt-card/tilt-card.svelte?raw";
 import IndexTsRaw from "#lib/components/spell/tilt-card/index.ts?raw";
+import { seo_config } from "#lib/config/seo.js";
 import type { ComponentDoc, ComponentMeta, InstallComponentDocs } from "#lib/types/structure.js";
 import type { SEO } from "#lib/types/seo.js";
 import Preview from "./examples/preview.svelte";
@@ -20,9 +21,17 @@ export const meta: ComponentMeta = {
 };
 
 const seo: SEO = {
-	title: "Tilt Card",
+	title: "3D Tilt Card for Svelte 5",
 	description:
-		"Learn how to use the Tilt Card spell component in Svelte, including scale, tilt limit, perspective, spotlight, and gravitate or evade behavior.",
+		"Create a cursor-reactive 3D hover card in Svelte 5 with adjustable tilt, scale, perspective, and an optional spotlight.",
+	images: [
+		{
+			url: `${seo_config.url}/og/tilt-card.png`,
+			width: 1200,
+			height: 630,
+			alt: "Silver card tilted in perspective with a soft spotlight",
+		},
+	],
 	keywords: [
 		"Svelte Spell UI",
 		"Tilt Card",

@@ -45,7 +45,6 @@
 	]}
 	socialTitle="Use Svelte Animations with AI"
 	openGraphType="article"
-	siteName="Svelte Animations"
 />
 
 <div class="space-y-8 md:space-y-10">

@@ -81,7 +81,6 @@
 		keywords,
 		canonicalPath,
 		robots = "index,follow",
-		siteName = seo_config.site_name,
 		socialTitle,
 		openGraphType,
 		author = "Sikandar Bhide",
@@ -142,7 +141,7 @@
 				"@type": "WebSite",
 				"@id": `${seo_config.url}/#website`,
 				name: seo_config.site_name,
-				url: seo_config.url,
+				url: `${seo_config.url}/`,
 				publisher: { "@id": `${seo_config.url}/#organization` },
 				inLanguage: "en",
 			},
@@ -216,7 +215,7 @@
 		type: resolvedOpenGraphType,
 		locale: "en_US",
 		images: resolvedImages,
-		siteName,
+		siteName: seo_config.site_name,
 	}}
 	twitter={{
 		creator: "@Sikandar_Bhide",

@@ -10,6 +10,6 @@ export let seo_config: SeoConfig = {
 	description:
 		"100+ free and open-source animated components and effects. Built with Svelte 5, Tailwind CSS, and Motion Svelte.",
 	title_template: "%s | Svelte Animation Components",
-	site_name: "Svelte Animation Components",
+	site_name: "Svelte Animations",
 	url: "https://sv-animations.vercel.app",
 };

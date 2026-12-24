@@ -36,7 +36,6 @@
 	]}
 	{socialTitle}
 	openGraphType="article"
-	siteName="Svelte Magic UI"
 />
 
 <div class="space-y-10 md:space-y-12">

@@ -41,7 +41,6 @@
 	{keywords}
 	{socialTitle}
 	openGraphType="article"
-	siteName="Svelte Fancy Components"
 	images={[socialImage]}
 />
 

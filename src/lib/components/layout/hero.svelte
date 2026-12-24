@@ -29,7 +29,7 @@
 					<div class="text-center sm:mx-auto lg:mt-0">
 						<div class="mt-0">
 							<a
-								href="/fancy"
+								href="/fancy/marquee-along-svg-path"
 								class="hover:bg-muted dark:hover:border-t-border bg-muted dark:bg-muted/60 group mx-auto flex w-fit max-w-full items-center gap-1.5 rounded-full border p-1 pl-2.5 backdrop-blur-xs transition-colors duration-300 sm:gap-2 sm:pl-3 dark:border-t-white/5 dark:shadow-zinc-950"
 							>
 								<span
@@ -55,7 +55,7 @@
 										></path>
 									</svg>
 									<span class="font-allo text-balance">
-										New Motion Along SVG Component
+										New Marquee Along SVG Path component
 									</span>
 								</span>
 								<div
