@@ -151,7 +151,7 @@
 								id="svelte-animations"
 								class="text-primary font-allo text-3xl leading-tight sm:text-4xl xl:text-7xl"
 							>
-								Svelte Animations
+								Svelte Animation Components
 							</h1>
 						</div>
 						<p

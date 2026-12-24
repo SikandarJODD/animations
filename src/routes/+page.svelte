@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Hero from "#lib/components/layout/hero.svelte";
+	import HomeFeatures from "#lib/components/layout/home/features/home-features.svelte";
 	import HomeShowcase from "#lib/components/layout/home/showcase/home-showcase.svelte";
 	import Footer from "#lib/components/main/footer.svelte";
 	import Sponsors from "#lib/components/main/sponsors.svelte";
@@ -128,5 +129,6 @@
 
 <Hero />
 <HomeShowcase />
+<HomeFeatures />
 <Sponsors />
 <Footer />
