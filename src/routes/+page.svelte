@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Hero from "#lib/components/layout/hero.svelte";
+	import HomeShowcase from "#lib/components/layout/home/showcase/home-showcase.svelte";
 	import Footer from "#lib/components/main/footer.svelte";
 	import Sponsors from "#lib/components/main/sponsors.svelte";
 	import { seo_config } from "#lib/config/seo.js";
@@ -126,5 +127,6 @@
 <JsonLd schema={jsonLd} />
 
 <Hero />
+<HomeShowcase />
 <Sponsors />
 <Footer />

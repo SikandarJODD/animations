@@ -16,7 +16,7 @@
 <svelte:window bind:innerWidth={viewportWidth} bind:innerHeight={viewportHeight} />
 
 <div>
-	<main class="min-h-[calc(100dvh-9rem)] overflow-hidden">
+	<div class="overflow-hidden lg:min-h-[calc(100svh-21rem)]">
 		<GridPattern
 			width={40}
 			height={40}
@@ -24,7 +24,7 @@
 			class={cn("mask-[radial-gradient(900px_circle_at_top_center,white,transparent)]")}
 		/>
 		<section>
-			<div class="pt-10 sm:pt-14 md:pt-24 lg:pt-32">
+			<div class="pt-10 sm:pt-14 md:pt-18 lg:pt-20">
 				<div class="mx-auto max-w-7xl px-4 sm:px-6">
 					<div class="text-center sm:mx-auto lg:mt-0">
 						<div class="mt-0">
@@ -261,9 +261,9 @@
 				</div>
 			</div>
 		</section>
-		<section id="tools" class="bg-background pt-0 pb-0 md:pb-10">
+		<section id="tools" class="bg-background pb-4 md:pb-6">
 			<div class="relative m-auto max-w-5xl px-6">
-				<div class="mx-auto mt-4 flex max-w-2xl justify-center gap-4 lg:mt-16">
+				<div class="mx-auto mt-4 flex max-w-2xl justify-center gap-4 lg:mt-10">
 					<div
 						class="card hover:bg-secondary bg-secondary/50 flex rounded-lg border p-2 backdrop-blur-sm"
 					>
@@ -321,5 +321,5 @@
 				</div>
 			</div>
 		</section>
-	</main>
+	</div>
 </div>
