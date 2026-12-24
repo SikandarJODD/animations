@@ -1,5 +1,6 @@
 import PerspectiveBookRaw from "#lib/components/spell/perspective-book/perspective-book.svelte?raw";
 import IndexTsRaw from "#lib/components/spell/perspective-book/index.ts?raw";
+import { seo_config } from "#lib/config/seo.js";
 import type { ComponentDoc, ComponentMeta, InstallComponentDocs } from "#lib/types/structure.js";
 import type { SEO } from "#lib/types/seo.js";
 import Preview from "./examples/preview.svelte";
@@ -20,6 +21,14 @@ const seo: SEO = {
 	title: "Perspective Book",
 	description:
 		"Learn how to use the Perspective Book spell component in Svelte, including installation, textured covers, and composition patterns.",
+	images: [
+		{
+			url: `${seo_config.url}/og/spell/perspective-book.png`,
+			width: 1200,
+			height: 630,
+			alt: "A tilted Perspective Interfaces book with a textured brown cover and visible page edges",
+		},
+	],
 	keywords: [
 		"Svelte Spell UI",
 		"Perspective Book",

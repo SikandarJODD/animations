@@ -1,5 +1,6 @@
 import SpecialTextRaw from "#lib/components/spell/special-text/special-text.svelte?raw";
 import IndexTsRaw from "#lib/components/spell/special-text/index.ts?raw";
+import { seo_config } from "#lib/config/seo.js";
 import type { ComponentDoc, ComponentMeta, InstallComponentDocs } from "#lib/types/structure.js";
 import type { SEO } from "#lib/types/seo.js";
 import Preview from "./examples/preview.svelte";
@@ -18,6 +19,14 @@ const seo: SEO = {
 	title: "Special Text",
 	description:
 		"Learn how to use the Special Text spell component in Svelte, including delayed scramble timing, viewport triggers, and slotted content input.",
+	images: [
+		{
+			url: `${seo_config.url}/og/spell/special-text.png`,
+			width: 1200,
+			height: 630,
+			alt: "Special Text scrambling the words SVELTE SPELL UI under a white spotlight",
+		},
+	],
 	keywords: ["Svelte", "Special Text", "Spell", "Svelte Animations", "Text Reveal", "Motion SV"],
 };
 

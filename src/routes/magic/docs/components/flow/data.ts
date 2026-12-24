@@ -1,4 +1,3 @@
-import { seo_config } from "#lib/config/seo.js";
 import type { Component } from "svelte";
 import type { ComponentDoc, ComponentMeta } from "#lib/types/structure.js";
 import type { SEO } from "#lib/types/seo.js";
@@ -42,14 +41,6 @@ const seo: SEO = {
 	title: "Flow Diagram Component for Svelte 5",
 	description:
 		"Build directed flow diagrams in Svelte 5 with connected nodes, parallel branches, and horizontal or vertical layouts.",
-	images: [
-		{
-			url: `${seo_config.url}/og/flow.png`,
-			width: 1200,
-			height: 630,
-			alt: "Flow diagram with a start node, two parallel branches, and an end node",
-		},
-	],
 	keywords: ["Svelte", "Flow", "Flow Diagram", "Svelte Kumo UI", "Diagram"],
 };
 

@@ -4,6 +4,9 @@
 	import { github_repo } from "#lib/config/repo.js";
 	import type { SEO } from "#lib/types/seo.js";
 	import { JsonLd, MetaTags } from "svelte-meta-tags";
+	import { getFancyOgImages } from "./fancy.js";
+	import { getMagicOgImages } from "./magic.js";
+	import { getSpellOgImages } from "./spell.js";
 
 	const unpublishedRoutes = new Set([
 		"/magic/docs/components/confetti",
@@ -111,14 +114,17 @@
 				: "article")
 	);
 	let resolvedImages = $derived(
-		images ?? [
-			{
-				url: `${seo_config.url}/og.png`,
-				width: 1200,
-				height: 630,
-				alt: `${resolvedTitle} preview`,
-			},
-		]
+		getFancyOgImages(page.url.pathname, images) ??
+			getSpellOgImages(page.url.pathname, images) ??
+			images ??
+			getMagicOgImages(page.url.pathname) ?? [
+				{
+					url: `${seo_config.url}/og.png`,
+					width: 1200,
+					height: 630,
+					alt: `${resolvedTitle} preview`,
+				},
+			]
 	);
 	let primaryImage = $derived(resolvedImages[0]);
 	let resolvedBreadcrumbs = $derived(
