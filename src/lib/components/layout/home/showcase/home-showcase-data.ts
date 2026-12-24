@@ -197,9 +197,20 @@ export const homeShowcaseItems = [
 		"Components",
 		() => import("../../../../../routes/spell/logo-carousel/examples/preview.svelte"),
 		{
-			height: 20,
+			height: 23,
 			previewClass:
 				"[&>div>div]:gap-[clamp(0.5rem,3cqw,2.5rem)]! [&_img]:size-[min(6rem,16cqw)]!",
+		}
+	),
+	showcaseItem(
+		"Spell UI",
+		"marquee",
+		"Components",
+		() => import("../../../../../routes/spell/marquee/examples/preview.svelte"),
+		{
+			height: 23,
+			previewClass:
+				"p-0 [&>div]:mask-[linear-gradient(to_right,transparent,black_10%,black_90%,transparent)] [&_img]:mx-[clamp(1rem,4cqw,2rem)] [&_img]:size-[min(6rem,18cqw)]",
 		}
 	),
 	showcaseItem(
@@ -221,7 +232,7 @@ export const homeShowcaseItems = [
 		{
 			height: 24,
 			previewClass:
-				"px-2 [&_[data-slot=frame-panel]>div>div]:px-2! [&_[data-testid=flow-contents]_ul]:gap-3",
+				"px-2 [&_[data-slot=frame-panel]>div>div]:px-2! [&_[data-testid=flow-contents]_ul]:gap-[clamp(1.25rem,8cqw,3.5rem)]",
 		}
 	),
 	showcaseItem(
@@ -230,7 +241,7 @@ export const homeShowcaseItems = [
 		"Motion & Interaction",
 		() => import("../../../../../routes/fancy/image-trail/examples/preview.svelte"),
 		{
-			height: 30,
+			height: 35,
 			previewClass: "p-0 [&>div]:h-full! [&_h1]:text-[clamp(2.5rem,17cqw,7rem)]!",
 		}
 	),
@@ -253,7 +264,7 @@ export const homeShowcaseItems = [
 		{
 			height: 28,
 			previewClass:
-				"p-0 [&>figure]:flex [&>figure]:h-full [&>figure]:max-w-none [&>figure]:flex-col [&>figure>div]:min-h-0 [&>figure>div]:flex-1 [&>figure>div]:rounded-none [&_figcaption]:my-3",
+				"p-0 [&>figure]:flex [&>figure]:h-full [&>figure]:max-w-none [&>figure]:flex-col [&>figure>div]:min-h-0 [&>figure>div]:flex-1 [&>figure>div]:rounded-none [&_figcaption]:hidden",
 		}
 	),
 	showcaseItem(
@@ -261,7 +272,7 @@ export const homeShowcaseItems = [
 		"words-stagger",
 		"Text Animations",
 		() => import("../../../../../routes/spell/words-stagger/examples/preview.svelte"),
-		{ height: 24, previewClass: "[&>div]:text-[clamp(1.5rem,6cqw,3.5rem)]!" }
+		{ height: 28, previewClass: "[&>div]:text-[clamp(1.5rem,6cqw,3.5rem)]!" }
 	),
 	showcaseItem(
 		"Fancy Components",

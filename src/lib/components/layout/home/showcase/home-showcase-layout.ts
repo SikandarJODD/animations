@@ -58,19 +58,15 @@ export const homeShowcaseLayouts = {
 			[6, "glyph-matrix", "gooey-svg-filter"],
 			[18, "glyph-matrix", "dock"]
 		),
+		band([50, 50], [23, "logo-carousel", "marquee"]),
 		band(
-			[56, 44],
-			[17, "logo-carousel", "tilt-card"],
-			[7, "animated-beam", "tilt-card"],
-			[22, "animated-beam", "flow"]
+			[54, 46],
+			[25, "animated-beam", "tilt-card"],
+			[4, "animated-beam", "flow"],
+			[20, "dither-shader", "flow"]
 		),
-		band([1], [30, "image-trail"]),
-		band(
-			[62, 38],
-			[21, "words-stagger", "dither-shader"],
-			[8, "pixel-trail", "dither-shader"],
-			[18, "pixel-trail", "exploding-input"]
-		),
+		band([55, 45], [35, "image-trail", "words-stagger"]),
+		band([61, 39], [24, "pixel-trail", "exploding-input"]),
 		band(
 			[44, 56],
 			[22, "drag-elements", "magic-card"],
@@ -79,11 +75,8 @@ export const homeShowcaseLayouts = {
 		),
 	],
 	Components: [
-		band(
-			[56, 44],
-			[19, "logo-carousel", "perspective-book"],
-			[24, "tilt-card", "perspective-book"]
-		),
+		band([50, 50], [23, "logo-carousel", "marquee"]),
+		band([55, 45], [35, "tilt-card", "perspective-book"]),
 		band([54, 46], [23, "magic-card", "exploding-input"], [17, "dock", "animated-checkbox"]),
 	],
 	"Text Animations": [
@@ -117,6 +110,6 @@ export const homeShowcaseLayouts = {
 			[6, "circling-elements", "marquee-along-svg-path"],
 			[25, "circling-elements", "animated-beam"]
 		),
-		band([63, 37], [33, "image-trail", "drag-elements"]),
+		band([63, 37], [36, "image-trail", "drag-elements"]),
 	],
 } satisfies Record<ShowcaseTab, ShowcaseBand[]>;

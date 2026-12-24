@@ -21,10 +21,10 @@
 			width={40}
 			height={40}
 			strokeDashArray="4 2"
-			class={cn("mask-[radial-gradient(900px_circle_at_top_center,white,transparent)]")}
+			class={cn("mask-[radial-gradient(750px_circle_at_top_center,white,transparent)]")}
 		/>
 		<section>
-			<div class="pt-10 sm:pt-14 md:pt-18 lg:pt-20">
+			<div class="pt-10 sm:pt-14 md:pt-18 lg:pt-11">
 				<div class="mx-auto max-w-7xl px-4 sm:px-6">
 					<div class="text-center sm:mx-auto lg:mt-0">
 						<div class="mt-0">
@@ -40,7 +40,7 @@
 										width="14"
 										height="14"
 										viewBox="0 0 24 24"
-										class="fill-amber-400 text-amber-500 dark:fill-amber-700"
+										class="fill-[#FF3E00]/80 text-[#FF3E00] dark:fill-amber-700 dark:text-amber-500"
 										fill-opacity="0.3"
 										xmlns:xlink="http://www.w3.org/1999/xlink"
 										role="img"
@@ -55,7 +55,7 @@
 										></path>
 									</svg>
 									<span class="font-allo text-balance">
-										19 New Fancy Components
+										New Motion Along SVG Component
 									</span>
 								</span>
 								<div
