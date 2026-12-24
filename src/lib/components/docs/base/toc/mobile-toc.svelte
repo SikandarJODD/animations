@@ -83,14 +83,14 @@
 </script>
 
 {#snippet headingLinks(headings: Heading[], nested = false)}
-	<ul class={nested ? "border-border ml-3 border-l pl-2" : "m-0 list-none p-0"}>
+	<ul class={["m-0 list-none p-0", { "pl-5": nested }]}>
 		{#each headings as heading (heading.index)}
 			<li>
 				{#if heading.id}
 					<a
 						href={`#${encodeURIComponent(heading.id)}`}
 						aria-current={heading.index === activeIndex ? "location" : undefined}
-						class="text-muted-foreground hover:text-foreground aria-[current=location]:bg-accent aria-[current=location]:text-accent-foreground focus-visible:outline-ring flex min-h-8 items-center rounded-md px-2 py-1"
+						class="text-muted-foreground hover:text-foreground focus-visible:outline-ring flex min-h-8 items-center rounded-md px-2 py-1 aria-[current=location]:bg-linear-to-r aria-[current=location]:from-primary/10 aria-[current=location]:to-transparent aria-[current=location]:text-foreground"
 						onclick={closeOnNavigate}
 					>
 						{heading.label}
@@ -147,9 +147,9 @@
 				]}
 			/>
 		</Collapsible.Trigger>
-		<Collapsible.Content forceMount class="border-primary! border-b!">
+		<Collapsible.Content forceMount>
 			{#snippet child({ props, open: expanded })}
-				<div {...props} class="panel absolute inset-x-0 top-full" inert={!expanded}>
+				<div {...props} class="panel absolute inset-x-0 top-full overflow-clip" inert={!expanded}>
 					<nav
 						aria-label="On this page"
 						class="bg-background max-h-[calc(100dvh-8rem)] overflow-y-auto overscroll-contain rounded-b-md px-1 pt-1 pb-2! text-[13px]/[18px]"
