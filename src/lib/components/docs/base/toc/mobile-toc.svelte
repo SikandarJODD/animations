@@ -96,7 +96,9 @@
 						{heading.label}
 					</a>
 				{:else}
-					<span class="text-muted-foreground flex min-h-8 items-center px-2 py-1">{heading.label}</span>
+					<span class="text-muted-foreground flex min-h-8 items-center px-2 py-1"
+						>{heading.label}</span
+					>
 				{/if}
 				{#if heading.children.length}
 					{@render headingLinks(heading.children, true)}
@@ -111,7 +113,7 @@
 		bind:open
 		bind:ref={bar}
 		data-mobile-toc
-		class="bg-background sticky top-[calc(3.5rem+1px)] z-30 mb-4 min-[1250px]:hidden"
+		class="bg-background sticky top-[calc(3.5rem)] z-30 mb-2 min-[1250px]:hidden"
 	>
 		<Collapsible.Trigger
 			aria-label={activeLabel ? `On this page: ${activeLabel}` : "On this page"}
@@ -145,16 +147,12 @@
 				]}
 			/>
 		</Collapsible.Trigger>
-		<Collapsible.Content forceMount>
+		<Collapsible.Content forceMount class="border-primary! border-b!">
 			{#snippet child({ props, open: expanded })}
-				<div
-					{...props}
-					class="panel absolute inset-x-0 top-full overflow-clip"
-					inert={!expanded}
-				>
+				<div {...props} class="panel absolute inset-x-0 top-full" inert={!expanded}>
 					<nav
 						aria-label="On this page"
-						class="bg-background max-h-[calc(100dvh-8rem)] overflow-y-auto overscroll-contain rounded-b-md px-1 py-1 text-[13px]/[18px]"
+						class="bg-background max-h-[calc(100dvh-8rem)] overflow-y-auto overscroll-contain rounded-b-md px-1 pt-1 pb-2! text-[13px]/[18px]"
 					>
 						{@render headingLinks(toc)}
 					</nav>
