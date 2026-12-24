@@ -14,7 +14,7 @@
 		class="-rotate-4 rotate-x-5 rotate-z-6 mask-radial-[100%_100%] mask-radial-from-75% mask-radial-at-top-left pt-1 pl-6"
 	>
 		<div
-			class="bg-background/75 ring-border rounded-tl-2xl px-2 pt-4 shadow-lg ring-1 shadow-black/10"
+			class="bg-background/75 ring-border rounded-tl-2xl px-2 pt-4 shadow-lg shadow-black/10"
 		>
 			<div class="text-muted-foreground mb-3 flex items-center gap-2.5 px-3 font-medium">
 				Collections
@@ -22,7 +22,7 @@
 			</div>
 
 			<ul
-				class="bg-popover text-popover-foreground ring-border flex flex-col gap-5 rounded-tl-xl p-5 shadow ring-1"
+				class="bg-popover text-popover-foreground ring-border flex flex-col gap-5 rounded-tl-xl p-5 shadow"
 			>
 				{#each collections as collection (collection)}
 					<li class="last:border-border last:border-t last:pt-3">{collection}</li>

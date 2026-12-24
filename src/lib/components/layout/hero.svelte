@@ -72,7 +72,7 @@
 							class="font-display relative mx-auto mt-8 max-w-3xl bg-linear-to-br from-neutral-900 via-neutral-700 to-neutral-600 bg-clip-text pb-2 font-medium text-balance text-transparent sm:mt-10 lg:mt-16 dark:from-neutral-100 dark:via-neutral-300 dark:to-neutral-400"
 						>
 							<div
-								class="absolute -top-10 -left-20 hidden w-fit -rotate-12 gap-1 rounded-t-sm border-b border-dashed border-green-500 bg-green-100 pt-0.5 pr-1.5 pl-1 text-sm font-normal text-green-500 underline-offset-3 lg:flex dark:bg-green-900/40 dark:text-green-400"
+								class="absolute -top-10 -left-20 hidden w-fit -rotate-12 gap-1 rounded-t-sm border-b border-dashed border-green-500 bg-green-100 pt-0.5 pr-1.5 pl-1 text-sm font-normal text-green-600 underline-offset-3 lg:flex dark:bg-green-900/40 dark:text-green-400"
 							>
 								<svg
 									xmlns="http://www.w3.org/2000/svg"
@@ -91,7 +91,7 @@
 								>Free
 							</div>
 							<div
-								class="absolute top-14 -left-24 hidden w-fit -rotate-12 gap-1 rounded-t-sm border-b border-dashed border-yellow-500 bg-yellow-100/80 pt-0.5 pr-1.5 pl-1.5 text-sm font-normal text-yellow-500 underline-offset-3 lg:flex dark:bg-yellow-900/30 dark:text-yellow-400"
+								class="absolute top-14 -left-24 hidden w-fit -rotate-12 gap-1 rounded-t-sm border-b border-dashed border-yellow-500 bg-yellow-100/80 pt-0.5 pr-1.5 pl-1.5 text-sm font-normal text-yellow-600 underline-offset-3 lg:flex dark:bg-yellow-900/30 dark:text-yellow-400"
 							>
 								<svg
 									xmlns="http://www.w3.org/2000/svg"
