@@ -49,8 +49,7 @@
 	{keywords}
 	{socialTitle}
 	openGraphType="article"
-	siteName="Svelte Spell UI"
-	images={[SPELL_SOCIAL_IMAGE]}
+	images={data.seo.images ?? [SPELL_SOCIAL_IMAGE]}
 />
 <div class="space-y-8 md:space-y-8">
 	<section>

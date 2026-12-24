@@ -116,7 +116,6 @@
 	robots={seo.robots}
 	socialTitle={seo.socialTitle}
 	openGraphType={seo.openGraphType ?? "article"}
-	siteName={seo.siteName ?? (isSpellRoute ? "Svelte Spell UI" : "Svelte Animations")}
 	images={resolvedImages}
 	author={seo.author}
 	pageType={seo.pageType ?? "component"}

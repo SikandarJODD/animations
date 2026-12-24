@@ -1,5 +1,6 @@
 import MarqueeRaw from "#lib/components/spell/marquee/marquee.svelte?raw";
 import IndexTsRaw from "#lib/components/spell/marquee/index.ts?raw";
+import { seo_config } from "#lib/config/seo.js";
 import type { ComponentDoc, ComponentMeta, InstallComponentDocs } from "#lib/types/structure.js";
 import type { SEO } from "#lib/types/seo.js";
 import Preview from "./examples/preview.svelte";
@@ -20,6 +21,14 @@ const seo: SEO = {
 	title: "Marquee",
 	description:
 		"Learn how to use the Marquee spell component in Svelte, including horizontal and vertical directions, hover pause, and fade tuning.",
+	images: [
+		{
+			url: `${seo_config.url}/og/spell/marquee.png`,
+			width: 1200,
+			height: 630,
+			alt: "A scrolling row of logos that fades at the edges",
+		},
+	],
 	keywords: ["Svelte", "Marquee", "Spell", "Svelte Animations", "Ticker", "Scrolling Content"],
 };
 

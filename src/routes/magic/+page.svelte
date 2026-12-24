@@ -72,7 +72,7 @@
 		title: `${title} | Svelte Animations`,
 		description,
 		locale: "en_US",
-		siteName: "Svelte Animations",
+		siteName: seo_config.site_name,
 		images: [socialImage],
 	}}
 	twitter={{

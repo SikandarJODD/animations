@@ -38,9 +38,9 @@ export const meta: ComponentMeta = {
 };
 
 const seo: SEO = {
-	title: "Flow",
+	title: "Flow Diagram Component for Svelte 5",
 	description:
-		"A group of components for building directed flow diagrams with nodes and connectors. Inspired by Kumo UI.",
+		"Build directed flow diagrams in Svelte 5 with connected nodes, parallel branches, and horizontal or vertical layouts.",
 	keywords: ["Svelte", "Flow", "Flow Diagram", "Svelte Kumo UI", "Diagram"],
 };
 

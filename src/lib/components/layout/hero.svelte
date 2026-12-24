@@ -16,20 +16,20 @@
 <svelte:window bind:innerWidth={viewportWidth} bind:innerHeight={viewportHeight} />
 
 <div>
-	<main class="min-h-[calc(100dvh-9rem)] overflow-hidden">
+	<div class="overflow-hidden lg:min-h-[calc(100svh-21rem)]">
 		<GridPattern
 			width={40}
 			height={40}
 			strokeDashArray="4 2"
-			class={cn("mask-[radial-gradient(900px_circle_at_top_center,white,transparent)]")}
+			class={cn("mask-[radial-gradient(750px_circle_at_top_center,white,transparent)]")}
 		/>
 		<section>
-			<div class="pt-10 sm:pt-14 md:pt-24 lg:pt-32">
+			<div class="pt-10 sm:pt-14 md:pt-18 lg:pt-11">
 				<div class="mx-auto max-w-7xl px-4 sm:px-6">
 					<div class="text-center sm:mx-auto lg:mt-0">
 						<div class="mt-0">
 							<a
-								href="/fancy"
+								href="/fancy/marquee-along-svg-path"
 								class="hover:bg-muted dark:hover:border-t-border bg-muted dark:bg-muted/60 group mx-auto flex w-fit max-w-full items-center gap-1.5 rounded-full border p-1 pl-2.5 backdrop-blur-xs transition-colors duration-300 sm:gap-2 sm:pl-3 dark:border-t-white/5 dark:shadow-zinc-950"
 							>
 								<span
@@ -40,7 +40,7 @@
 										width="14"
 										height="14"
 										viewBox="0 0 24 24"
-										class="fill-amber-400 text-amber-500 dark:fill-amber-700"
+										class="fill-[#FF3E00]/80 text-[#FF3E00] dark:fill-amber-700 dark:text-amber-500"
 										fill-opacity="0.3"
 										xmlns:xlink="http://www.w3.org/1999/xlink"
 										role="img"
@@ -55,7 +55,7 @@
 										></path>
 									</svg>
 									<span class="font-allo text-balance">
-										19 New Fancy Components
+										New Marquee Along SVG Path component
 									</span>
 								</span>
 								<div
@@ -72,7 +72,7 @@
 							class="font-display relative mx-auto mt-8 max-w-3xl bg-linear-to-br from-neutral-900 via-neutral-700 to-neutral-600 bg-clip-text pb-2 font-medium text-balance text-transparent sm:mt-10 lg:mt-16 dark:from-neutral-100 dark:via-neutral-300 dark:to-neutral-400"
 						>
 							<div
-								class="absolute -top-10 -left-20 hidden w-fit -rotate-12 gap-1 rounded-t-sm border-b border-dashed border-green-500 bg-green-100 pt-0.5 pr-1.5 pl-1 text-sm font-normal text-green-500 underline-offset-3 lg:flex dark:bg-green-900/40 dark:text-green-400"
+								class="absolute -top-10 -left-20 hidden w-fit -rotate-12 gap-1 rounded-t-sm border-b border-dashed border-green-500 bg-green-100 pt-0.5 pr-1.5 pl-1 text-sm font-normal text-green-600 underline-offset-3 lg:flex dark:bg-green-900/40 dark:text-green-400"
 							>
 								<svg
 									xmlns="http://www.w3.org/2000/svg"
@@ -91,7 +91,7 @@
 								>Free
 							</div>
 							<div
-								class="absolute top-14 -left-24 hidden w-fit -rotate-12 gap-1 rounded-t-sm border-b border-dashed border-yellow-500 bg-yellow-100/80 pt-0.5 pr-1.5 pl-1.5 text-sm font-normal text-yellow-500 underline-offset-3 lg:flex dark:bg-yellow-900/30 dark:text-yellow-400"
+								class="absolute top-14 -left-24 hidden w-fit -rotate-12 gap-1 rounded-t-sm border-b border-dashed border-yellow-500 bg-yellow-100/80 pt-0.5 pr-1.5 pl-1.5 text-sm font-normal text-yellow-600 underline-offset-3 lg:flex dark:bg-yellow-900/30 dark:text-yellow-400"
 							>
 								<svg
 									xmlns="http://www.w3.org/2000/svg"
@@ -151,7 +151,7 @@
 								id="svelte-animations"
 								class="text-primary font-allo text-3xl leading-tight sm:text-4xl xl:text-7xl"
 							>
-								Svelte Animations
+								Svelte Animation Components
 							</h1>
 						</div>
 						<p
@@ -261,9 +261,9 @@
 				</div>
 			</div>
 		</section>
-		<section id="tools" class="bg-background pt-0 pb-0 md:pb-10">
+		<section id="tools" class="bg-background pb-4 md:pb-6">
 			<div class="relative m-auto max-w-5xl px-6">
-				<div class="mx-auto mt-4 flex max-w-2xl justify-center gap-4 lg:mt-16">
+				<div class="mx-auto mt-4 flex max-w-2xl justify-center gap-4 lg:mt-10">
 					<div
 						class="card hover:bg-secondary bg-secondary/50 flex rounded-lg border p-2 backdrop-blur-sm"
 					>
@@ -321,5 +321,5 @@
 				</div>
 			</div>
 		</section>
-	</main>
+	</div>
 </div>

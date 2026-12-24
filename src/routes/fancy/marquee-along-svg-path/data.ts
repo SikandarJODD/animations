@@ -5,7 +5,7 @@ import PathMarqueeLayoutTsRaw from "#lib/components/fancy/marquee-along-svg-path
 import PathMarqueeMotionSvelteTsRaw from "#lib/components/fancy/marquee-along-svg-path/path-marquee-motion.svelte.ts?raw";
 import type { SEO } from "#lib/types/seo.js";
 import type { ComponentDoc, ComponentMeta, InstallComponentDocs } from "#lib/types/structure.js";
-import { FANCY_OG_IMAGES, FANCY_TITLE_TEMPLATE } from "../seo.js";
+import { FANCY_TITLE_TEMPLATE } from "../seo.js";
 import ChangeSpeed from "./examples/change-speed.svelte";
 import ChangeSpeedRaw from "./examples/change-speed.svelte?raw";
 import MorphThePath from "./examples/morph-the-path.svelte";
@@ -27,10 +27,10 @@ export const meta: ComponentMeta = {
 };
 
 const seo: SEO = {
-	title: meta.title,
-	description: meta.description,
+	title: "SVG Path Marquee for Svelte 5",
+	description:
+		"Animate text and images along a custom SVG path in Svelte 5, with adjustable speed and drag controls.",
 	titleTemplate: FANCY_TITLE_TEMPLATE,
-	images: FANCY_OG_IMAGES,
 	keywords: ["Svelte 5", "SVG marquee", "SVG path animation", "Fancy Components"],
 };
 

@@ -1,5 +1,6 @@
 import QRCodeRaw from "#lib/components/spell/qrcode/qrcode.svelte?raw";
 import IndexTsRaw from "#lib/components/spell/qrcode/index.ts?raw";
+import { seo_config } from "#lib/config/seo.js";
 import type { ComponentDoc, ComponentMeta, InstallComponentDocs } from "#lib/types/structure.js";
 import type { SEO } from "#lib/types/seo.js";
 import Preview from "./examples/preview.svelte";
@@ -18,6 +19,14 @@ const seo: SEO = {
 	title: "QRCode",
 	description:
 		"Learn how to use the QRCode spell component in Svelte, including size control, custom colors, and error-correction tuning.",
+	images: [
+		{
+			url: `${seo_config.url}/og/spell/qrcode.png`,
+			width: 1200,
+			height: 630,
+			alt: "The QR Code demo with dotted modules and rounded finder patterns under a soft spotlight",
+		},
+	],
 	keywords: ["Svelte", "QRCode", "Spell", "Svelte Animations", "QR", "qrcode"],
 };
 

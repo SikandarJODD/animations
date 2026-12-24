@@ -56,11 +56,12 @@ bun add motion-sv runed
       </ImageTrailItem>
     {/each}
   </ImageTrail>
-  <h1
+  <p
+    data-slot="image-trail-preview-title"
     class="pointer-events-none absolute top-1/2 left-1/2 z-100 -translate-x-1/2 -translate-y-1/2 text-5xl sm:text-9xl"
   >
     ALBUMS
-  </h1>
+  </p>
 </div>
 ```
 
