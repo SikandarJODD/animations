@@ -9,7 +9,7 @@
 	class="font-docs dark:border-muted relative flex items-center px-3 pt-12 pb-8 sm:px-6 md:min-h-60 md:rounded-2xl md:border md:px-10 md:py-10"
 >
 	<p
-		class="text-muted-foreground absolute top-3 right-3 flex items-center gap-1.5 text-xs sm:right-6 md:right-4"
+		class="text-muted-foreground absolute top-3 right-3 flex items-center gap-1.5 text-sm sm:right-6 md:right-4"
 	>
 		<span>Port by</span>
 		<FaviconLink href="https://bhide.dev" class="m-0 hover:underline" imageClass="rounded-full">

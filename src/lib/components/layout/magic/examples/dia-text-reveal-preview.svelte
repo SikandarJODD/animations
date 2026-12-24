@@ -1,11 +1,11 @@
 <script lang="ts">
-	import { DiaTextReveal } from "#lib/components/magic/dia-text-reveal/index.js";
+	import { DiaTextRevealCss } from "#lib/components/magic/dia-text-reveal-css/index.js";
 </script>
 
 <div class="text-foreground flex min-h-80 items-center justify-center">
 	<h2 class="text-center text-3xl font-semibold tracking-tight md:text-4xl">
 		Learn to
-		<DiaTextReveal
+		<DiaTextRevealCss
 			repeat
 			once={false}
 			repeatDelay={1.2}

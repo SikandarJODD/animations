@@ -1,5 +1,7 @@
 <script lang="ts">
+	import RotateCcw from "@lucide/svelte/icons/rotate-ccw";
 	import type { MagicComponent } from "#lib/components/docs/registry/magic-ui.js";
+	import { Button } from "#lib/components/ui/button/index.js";
 	import * as Frame from "#lib/components/ui/frame/index.js";
 	import { cn } from "#lib/utils.js";
 	import type { Component, Snippet } from "svelte";
@@ -16,6 +18,8 @@
 		children?: Snippet;
 		class?: ClassValue;
 	} = $props();
+
+	let revision = $state(0);
 </script>
 
 <article class={cn("flex min-w-0 flex-col", (Preview || children) && "h-72", className)}>
@@ -26,21 +30,23 @@
 					<div
 						class="@container/preview relative flex min-h-0 min-w-0 flex-auto items-center justify-center overflow-hidden lowercase [&>*]:max-w-full [&>div]:max-h-full [&>div]:min-h-0"
 					>
-						{#if Preview}
-							<Preview />
-						{:else}
-							{@render children?.()}
-						{/if}
+						{#key revision}
+							{#if Preview}
+								<Preview />
+							{:else}
+								{@render children?.()}
+							{/if}
+						{/key}
 					</div>
 				{:else}
 					<p class="text-muted-foreground px-3 py-2 text-sm">{item.desc}</p>
 				{/if}
 			</Frame.Panel>
 		{/if}
-		<Frame.Footer class="mt-auto shrink-0 p-0">
+		<Frame.Footer class="mt-auto flex shrink-0 items-center gap-1 p-0">
 			<a
 				href={item.href}
-				class="group hover:bg-muted text-muted-foreground flex min-h-9 items-center justify-between gap-2 px-2 py-1 text-sm font-medium capitalize"
+				class="group hover:bg-muted text-muted-foreground flex min-h-9 min-w-0 flex-1 items-center justify-between gap-2 px-2 py-1 text-sm font-medium capitalize"
 			>
 				<span
 					class="group-hover:text-primary min-w-0 wrap-anywhere transition-all duration-150"
@@ -62,6 +68,18 @@
 					/></svg
 				>
 			</a>
+			{#if Preview || children}
+				<Button
+					variant="ghost"
+					size="icon"
+					class="text-muted-foreground shrink-0 rounded-lg shadow-none"
+					onclick={() => revision++}
+					aria-label={`Restart ${item.name} preview`}
+					title="Restart preview"
+				>
+					<RotateCcw class="size-4" aria-hidden="true" />
+				</Button>
+			{/if}
 		</Frame.Footer>
 	</Frame.Root>
 </article>

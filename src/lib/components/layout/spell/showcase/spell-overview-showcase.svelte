@@ -12,12 +12,12 @@
 		<Tabs.Root bind:value={activeTab} class="gap-1">
 			<Tabs.List
 				aria-label="Component categories"
-				class="w-full flex-wrap justify-start gap-1 bg-transparent p-0 pl-1 group-data-horizontal/tabs:h-auto"
+				class="w-full flex-wrap justify-start gap-1 bg-transparent p-0 pl-0.5 group-data-horizontal/tabs:h-auto"
 			>
 				{#each spellShowcaseTabs as tab (tab)}
 					<Tabs.Trigger
 						value={tab}
-						class="dark:data-active:bg-secondary hover:bg-secondary border-secondary h-8 flex-none cursor-pointer rounded-full border px-3 text-[13px]! data-active:border-transparent! data-active:bg-neutral-200/60"
+						class="dark:data-active:bg-secondary hover:bg-secondary dark:border-secondary dark:data-active:border-secondary! h-8 max-w-full flex-none cursor-pointer rounded-full border border-neutral-200 px-3 text-[13px]! whitespace-normal data-active:bg-neutral-200/60"
 					>
 						{tab}
 					</Tabs.Trigger>
