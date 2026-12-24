@@ -270,9 +270,9 @@
 
 <section id="showcase" class="@container/showcase px-1" aria-label="Magic component showcase">
 	<Frame.Root
-		class="dark:bg-background min-h-[calc(100svh-3.8rem)] border bg-white p-2 @min-[40rem]/showcase:p-3"
+		class="dark:bg-background min-h-[calc(100svh-3.8rem)] border bg-white p-1 @min-[40rem]/showcase:p-1.5"
 	>
-		<Tabs.Root value="All" class="min-w-0 gap-3">
+		<Tabs.Root value="All" class="min-w-0 gap-1.5">
 			<Tabs.List
 				aria-label="Component categories"
 				class="w-full flex-wrap justify-start gap-1 bg-transparent p-0 group-data-horizontal/tabs:h-auto"
@@ -280,7 +280,7 @@
 				{#each tabs as title (title)}
 					<Tabs.Trigger
 						value={title}
-						class="dark:data-active:bg-secondary hover:bg-secondary border-secondary h-auto min-h-9 max-w-full flex-none cursor-pointer rounded-full border px-2.5 text-[13px]! whitespace-normal data-active:border-transparent! data-active:bg-neutral-200/60 @min-[40rem]/showcase:min-h-8 @min-[40rem]/showcase:px-3"
+						class="dark:data-active:bg-secondary hover:bg-secondary dark:border-secondary dark:data-active:border-secondary! h-auto min-h-9 max-w-full flex-none cursor-pointer rounded-full border border-neutral-200 px-2.5 text-[13px]! whitespace-normal data-active:bg-neutral-200/60 @min-[40rem]/showcase:min-h-8 @min-[40rem]/showcase:px-3"
 					>
 						{title}
 					</Tabs.Trigger>

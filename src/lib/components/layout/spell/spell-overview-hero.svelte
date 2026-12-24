@@ -8,7 +8,7 @@
 	aria-labelledby="overview"
 	class="font-docs dark:border-muted dark:bg-background @container relative flex min-h-[250px] items-center px-5 pt-9 pb-8 md:m-1 md:rounded-[calc(1rem-2px)] md:border md:px-10 md:py-5"
 >
-	<p class="text-muted-foreground absolute top-2 right-2.5 flex items-center gap-1.5 text-xs">
+	<p class="text-muted-foreground absolute top-2 right-2.5 flex items-center gap-1.5 text-sm">
 		<span>Port by</span>
 		<FaviconLink href="https://bhide.dev" class="m-0 hover:underline" imageClass="rounded-full">
 			Bhide Svelte
