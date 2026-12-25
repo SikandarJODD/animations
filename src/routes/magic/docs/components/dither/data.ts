@@ -126,6 +126,20 @@ const examples: Example[] = [
 	},
 ];
 
+export const cssVariables = [
+	{ name: "--dither-low", description: "Dimmest color in the example palette." },
+	{ name: "--dither-mid", description: "Middle color in the example palette." },
+	{ name: "--dither-high", description: "Brightest color in the example palette." },
+	{ name: "--dither-ground", description: "Fallback background for palette patterns." },
+	{ name: "--dither-dot-color", description: "Fallback dot color." },
+	{ name: "--dither-spacing", description: "Fallback distance between dots." },
+];
+
+export const cssVariablesTitle = "CSS variables";
+export const cssVariablesUsage = 'colors="var(--dither-high)"';
+export const cssVariablesInstruction = "Define a palette variable in CSS and pass it to Dither with";
+export const cssVariablesFallback = "Dither sets the fallback variables automatically.";
+
 export const data: ComponentDoc = {
 	...meta,
 	preview: Preview,
@@ -150,6 +164,15 @@ export const data: ComponentDoc = {
 </div>`,
 		},
 	},
+	guide: [
+		{
+			title: cssVariablesTitle,
+			paragraphs: [
+				cssVariables.map(({ name, description }) => `- \`${name}\` ${description}`).join("\n"),
+				`${cssVariablesInstruction} \`${cssVariablesUsage}\`. ${cssVariablesFallback}`,
+			],
+		},
+	],
 	examples,
 	seo,
 	props: [

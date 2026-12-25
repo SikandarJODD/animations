@@ -1,6 +1,14 @@
 <script lang="ts">
 	import ComponentDocPage from "#lib/components/docs/base/component-doc-page.svelte";
-	import { data } from "./data";
+	import { CodeSpan, H2, ListItem, UnorderedList } from "#lib/components/docs/markdown/index.js";
+	import {
+		cssVariables,
+		cssVariablesFallback,
+		cssVariablesInstruction,
+		cssVariablesTitle,
+		cssVariablesUsage,
+		data,
+	} from "./data";
 </script>
 
 <ComponentDocPage
@@ -19,4 +27,18 @@
 	usage={data.usage}
 	examples={data.examples}
 	propsTables={data.props}
-/>
+>
+	{#snippet usageGuide()}
+		<section>
+			<H2 id="css-variables">{cssVariablesTitle}</H2>
+			<UnorderedList class="mt-3">
+				{#each cssVariables as { name, description } (name)}
+					<ListItem><CodeSpan>{name}</CodeSpan> {description}</ListItem>
+				{/each}
+			</UnorderedList>
+			<div class="text-muted-foreground mt-3 leading-relaxed">
+				{cssVariablesInstruction} <CodeSpan>{cssVariablesUsage}</CodeSpan>. {cssVariablesFallback}
+			</div>
+		</section>
+	{/snippet}
+</ComponentDocPage>
