@@ -9,7 +9,7 @@
 		pattern="clouds"
 		colors={["var(--dither-low)", "var(--dither-mid)", "var(--dither-high)"]}
 		intensity={1.1}
-		class="[--dither-high:#164e63] [--dither-low:#67e8f9] [--dither-mid:#0891b2] dark:[--dither-high:#ecfeff] dark:[--dither-low:#0e7490] dark:[--dither-mid:#22d3ee]"
+		class="[--dither-high:#ff3e00] [--dither-low:#ffb088] [--dither-mid:#ff8c55] dark:[--dither-high:#ecfeff] dark:[--dither-low:#0e7490] dark:[--dither-mid:#22d3ee]"
 	/>
 	<!-- The overlay hides the dots everywhere except inside the letters. -->
 	<div
