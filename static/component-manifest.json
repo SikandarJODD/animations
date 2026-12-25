@@ -911,6 +911,24 @@
 			]
 		},
 		{
+			"name": "dither",
+			"title": "Dither",
+			"description": "An animated WebGL layer of Bayer-dithered dots with built-in patterns, image and video sources, and custom GLSL.",
+			"documentationUrl": "https://sv-animations.vercel.app/magic/docs/components/dither",
+			"registryUrl": "https://sv-animations.vercel.app/r/dither.json",
+			"dependencies": [
+				"runed"
+			],
+			"categories": [
+				"background",
+				"canvas",
+				"dither",
+				"image",
+				"interactive",
+				"medium-motion"
+			]
+		},
+		{
 			"name": "dither-shader",
 			"title": "Dither Shader",
 			"description": "A canvas-based component that applies dithering effects to images with customizable patterns and color modes.",

@@ -1,6 +1,6 @@
 # Dither
 
-An animated layer of Bayer-dithered square dots. Pick one of 17 patterns, dither an image or a video, or write your own GLSL field, in your theme colors.
+Dither is a Svelte 5 WebGL component for animated Bayer dithering. Use 17 built-in patterns, dither images and video, or write a custom GLSL shader.
 
 ## Installation
 

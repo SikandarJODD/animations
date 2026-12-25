@@ -27,19 +27,41 @@ import DitherPatternsExampleRaw from "./examples/dither-patterns-example.svelte?
 import Preview from "./examples/preview.svelte";
 import PreviewCodeRaw from "./examples/preview.svelte?raw";
 
+const description =
+	"Dither is a Svelte 5 WebGL component for animated Bayer dithering. Use 17 built-in patterns, dither images and video, or write a custom GLSL shader.";
+
 export const meta: ComponentMeta = {
 	id: "dither",
 	title: "Dither",
-	description:
-		"An animated layer of Bayer-dithered square dots. Pick one of 17 patterns, dither an image or a video, or write your own GLSL field, in your theme colors.",
+	description,
 	category: "magic",
 };
 
 const seo: SEO = {
-	title: "Dither",
-	description:
-		"An animated layer of Bayer-dithered square dots. Pick one of 17 patterns, dither an image or a video, or write your own GLSL field, in your theme colors.",
-	keywords: ["Svelte", "Dither", "Magic"],
+	title: "Svelte Dither Component",
+	titleTemplate: "%s | Svelte Magic UI",
+	description,
+	keywords: [
+		"Svelte Dither Component",
+		"Svelte 5 dithering",
+		"Svelte Magic UI",
+		"WebGL dithering",
+		"Bayer dithering",
+		"Bayer matrix",
+		"ordered dithering",
+		"animated dither background",
+		"WebGL background shader",
+		"pixel dithering effect",
+		"animated dot patterns",
+		"image dithering",
+		"video dithering",
+		"custom GLSL shader",
+		"dither text mask",
+		"interactive pointer glow",
+		"dither color palette",
+		"open source Svelte components",
+		"shadcn-svelte registry",
+	],
 };
 
 const installBlock: InstallComponentDocs = {
