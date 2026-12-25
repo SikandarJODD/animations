@@ -4,6 +4,7 @@
 	import { Button } from "#lib/components/ui/button/index.js";
 	import * as Frame from "#lib/components/ui/frame/index.js";
 	import { cn } from "#lib/utils.js";
+	import ShowcaseCardBadge from "../../showcase/showcase-card-badge.svelte";
 	import type { HomeShowcaseItem } from "./home-showcase-data.js";
 
 	let { item }: { item: HomeShowcaseItem } = $props();
@@ -35,6 +36,7 @@
 <article class="h-full">
 	<Frame.Root class="h-full">
 		<Frame.Panel class="@container/preview isolate flex min-h-0 flex-1 overflow-hidden p-0">
+			<ShowcaseCardBadge badge={item.badge} />
 			<div
 				{@attach loadNearViewport}
 				class={cn(

@@ -37,9 +37,10 @@ export const homeShowcaseLayouts = {
 	All: [
 		band(
 			[47, 53],
-			[24, "orbiting-circles", "marquee-along-svg-path"],
-			[5, "slide-up-text", "marquee-along-svg-path"],
-			[20, "slide-up-text", "dia-text-reveal"]
+			[22, "dither", "marquee-along-svg-path"],
+			[13, "orbiting-circles", "marquee-along-svg-path"],
+			[11, "orbiting-circles", "dia-text-reveal"],
+			[23, "slide-up-text", "dia-text-reveal"]
 		),
 		band(
 			[45, 55],
@@ -101,7 +102,7 @@ export const homeShowcaseLayouts = {
 			[7, "glyph-matrix", "gooey-svg-filter"],
 			[20, "glyph-matrix", "flow"]
 		),
-		band([42, 58], [28, "dither-shader", "animated-gradient-svg"]),
+		band([32, 32, 36], [28, "dither", "dither-shader", "animated-gradient-svg"]),
 	],
 	"Motion & Interaction": [
 		band(

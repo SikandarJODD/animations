@@ -2,6 +2,7 @@ import { fancyUIComponents } from "#lib/components/docs/registry/fancy_ui.js";
 import { magicUIComponents } from "#lib/components/docs/registry/magic-ui.js";
 import { spellUIComponents } from "#lib/components/docs/registry/spell_ui.js";
 import type { Component } from "svelte";
+import { ShowcaseBadge } from "../../showcase/showcase-badge.js";
 
 export const homeShowcaseTabs = [
 	"All",
@@ -24,6 +25,7 @@ type Collection = keyof typeof collections;
 type PreviewOptions = {
 	height: number;
 	previewClass?: string;
+	badge?: ShowcaseBadge;
 };
 
 export type HomeShowcaseItem = PreviewOptions & {
@@ -62,6 +64,13 @@ function showcaseItem(
 export const homeShowcaseItems = [
 	showcaseItem(
 		"Magic UI",
+		"dither",
+		"Special Effects",
+		() => import("../../magic/examples/dither-text-mask-preview.svelte"),
+		{ height: 22, previewClass: "p-0", badge: ShowcaseBadge.New }
+	),
+	showcaseItem(
+		"Magic UI",
 		"orbiting-circles",
 		"Motion & Interaction",
 		() => import("../../magic/examples/orbiting-circles-preview.svelte"),
@@ -72,7 +81,7 @@ export const homeShowcaseItems = [
 		"marquee-along-svg-path",
 		"Motion & Interaction",
 		() => import("../../../../../routes/fancy/marquee-along-svg-path/examples/preview.svelte"),
-		{ height: 26, previewClass: "p-0" }
+		{ height: 26, previewClass: "p-0", badge: ShowcaseBadge.New }
 	),
 	showcaseItem(
 		"Spell UI",

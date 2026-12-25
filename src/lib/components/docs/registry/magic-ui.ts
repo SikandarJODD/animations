@@ -155,6 +155,14 @@ export const magicUIComponents: MagicComponent[] = [
 		desc: "A real-time ordered dithering effect for images, perfect for pixel art and retro aesthetics.",
 	},
 	{
+		id: "dither",
+		name: "Dither",
+		href: "/magic/docs/components/dither",
+		category: "Backgrounds",
+		desc: "An animated layer of Bayer-dithered square dots. Pick one of 17 patterns, dither an image or a video, or write your own GLSL field, in your theme colors.",
+		badge: "New",
+	},
+	{
 		id: "dock",
 		name: "Dock",
 		href: "/magic/docs/components/dock",

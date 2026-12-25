@@ -5,6 +5,7 @@
 	import { Button } from "#lib/components/ui/button/index.js";
 	import * as Frame from "#lib/components/ui/frame/index.js";
 	import { cn } from "#lib/utils.js";
+	import ShowcaseCardBadge from "../../showcase/showcase-card-badge.svelte";
 	import type { FancyShowcasePreview } from "./fancy-showcase-previews.js";
 
 	let {
@@ -12,6 +13,7 @@
 		preview: Preview,
 		class: className,
 		previewClass,
+		badge,
 	}: FancyShowcasePreview & {
 		item: FancyComponent;
 	} = $props();
@@ -22,6 +24,7 @@
 <article class={cn("row-span-11 mb-4 min-w-0", className)}>
 	<Frame.Root class="h-full gap-0.5">
 		<Frame.Panel class="@container/preview isolate min-h-0 min-w-0 flex-1 overflow-hidden p-0">
+			<ShowcaseCardBadge {badge} />
 			<div
 				class={cn(
 					"relative grid size-full place-items-center overflow-hidden [&>div:only-child]:size-full [&>div:only-child]:min-w-0",

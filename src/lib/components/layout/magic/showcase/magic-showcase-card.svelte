@@ -6,17 +6,21 @@
 	import { cn } from "#lib/utils.js";
 	import type { Component, Snippet } from "svelte";
 	import type { ClassValue } from "svelte/elements";
+	import type { ShowcaseBadge } from "../../showcase/showcase-badge.js";
+	import ShowcaseCardBadge from "../../showcase/showcase-card-badge.svelte";
 
 	let {
 		item,
 		preview: Preview,
 		children,
 		class: className,
+		badge,
 	}: {
 		item: MagicComponent;
 		preview?: Component;
 		children?: Snippet;
 		class?: ClassValue;
+		badge?: ShowcaseBadge;
 	} = $props();
 
 	let revision = $state(0);
@@ -26,6 +30,7 @@
 	<Frame.Root class="min-h-0 flex-auto gap-0.5">
 		{#if Preview || children || item.desc}
 			<Frame.Panel class="flex min-h-0 flex-auto flex-col overflow-hidden p-0">
+				<ShowcaseCardBadge {badge} />
 				{#if Preview || children}
 					<div
 						class="@container/preview relative flex min-h-0 min-w-0 flex-auto items-center justify-center overflow-hidden lowercase [&>*]:max-w-full [&>div]:max-h-full [&>div]:min-h-0"

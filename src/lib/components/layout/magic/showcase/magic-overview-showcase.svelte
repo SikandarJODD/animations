@@ -11,6 +11,7 @@
 	import AnimatedShinyTextPreview from "../../../../../routes/magic/docs/components/animated-shiny-text/examples/preview.svelte";
 	import AnimatedThemeTogglerPreview from "../../../../../routes/magic/docs/components/animated-theme-toggler/examples/preview.svelte";
 	import BacklightPreview from "../../../../../routes/magic/docs/components/backlight/examples/backlight-svg-example.svelte";
+	import DitherPointerGlowPreview from "../../../../../routes/magic/docs/components/dither/examples/mouse-interaction.svelte";
 	import FlowPreview from "../../../../../routes/magic/docs/components/flow/examples/simple.svelte";
 	import GlyphMatrixPreview from "../../../../../routes/magic/docs/components/glyph-matrix/examples/preview.svelte";
 	import HyperTextPreview from "../../../../../routes/magic/docs/components/hyper-text/examples/preview.svelte";
@@ -27,10 +28,12 @@
 	import TextAnimatePreview from "../../../../../routes/magic/docs/components/text-animate/examples/slide-up-word.svelte";
 	import TypingAnimationPreview from "../../../../../routes/magic/docs/components/typing-animation/examples/typing-animation-multiple-words-with-logo.svelte";
 	import VideoTextPreview from "../../../../../routes/magic/docs/components/video-text/examples/preview.svelte";
+	import { ShowcaseBadge } from "../../showcase/showcase-badge.js";
 	import AuroraTextPreview from "../examples/aurora-text-preview.svelte";
 	import BorderBeamPreview from "../examples/border-beam-preview.svelte";
 	import DiaTextRevealPreview from "../examples/dia-text-reveal-preview.svelte";
 	import DitherShaderPreview from "../examples/dither-shader-preview.svelte";
+	import DitherTextMaskPreview from "../examples/dither-text-mask-preview.svelte";
 	import GlareHoverPreview from "../examples/glare-hover-preview.svelte";
 	import LineShadowTextPreview from "../examples/line-shadow-text-preview.svelte";
 	import MagicCardPreview from "../examples/magic-card-preview.svelte";
@@ -66,6 +69,7 @@
 		"animated-circular-progress-bar": AnimatedCircularProgressBarPreview,
 		"pulsating-button": PulsatingButtonPreview,
 		"typing-animation": TypingAnimationPreview,
+		dither: DitherTextMaskPreview,
 		"dither-shader": DitherShaderPreview,
 		"number-ticker": NumberTickerPreview,
 		backlight: BacklightPreview,
@@ -91,6 +95,7 @@
 	const showcaseGrid = "@min-[40rem]/showcase:grid-cols-2 @min-[60rem]/showcase:grid-cols-3";
 	const showcaseGap = "gap-3 @min-[40rem]/showcase:gap-4";
 	const tallCardClass = "h-auto min-h-80 @min-[60rem]/showcase:min-h-88";
+	const fillPreviewClass = "[&_[data-slot=frame-panel]>div>div]:h-full!";
 	const flowPreviewClass =
 		"[&_[data-slot=frame-panel]>div>div]:px-2! [&_[data-testid=flow-contents]_ul]:gap-3 @min-[24rem]/preview:[&_[data-testid=flow-contents]_ul]:gap-16";
 	const lensCardClass =
@@ -98,15 +103,15 @@
 	const marqueeCardClass =
 		"h-auto min-h-[27rem] @min-[60rem]/showcase:min-h-[34rem] [&_[data-slot=frame-panel]>div>div]:gap-4";
 	const shineBorderCardClass =
-		"h-auto min-h-96 @min-[40rem]/showcase:col-span-2 @min-[60rem]/showcase:col-span-1 [&_[data-slot=frame-panel]]:p-3";
+		"h-auto min-h-[28rem] @min-[40rem]/showcase:col-span-2 @min-[60rem]/showcase:col-span-1 [&_[data-slot=frame-panel]]:p-6";
 	const animatedBackgroundClass =
 		"[&_[data-slot=frame-panel]>div>div]:flex-wrap [&_[data-slot=frame-panel]>div>div]:justify-center";
 </script>
 
-{#snippet card(id: keyof typeof previews, className?: string)}
+{#snippet card(id: keyof typeof previews, className?: string, badge?: ShowcaseBadge)}
 	{@const item = getComponentById(id)}
 	{#if item}
-		<MagicShowcaseCard {item} preview={previews[id]} class={className} />
+		<MagicShowcaseCard {item} preview={previews[id]} class={className} {badge} />
 	{/if}
 {/snippet}
 
@@ -144,19 +149,22 @@
 	)}
 	{@render card("dia-text-reveal", "@min-[60rem]/showcase:h-auto")}
 	{@render card("aurora-text", "@min-[60rem]/showcase:h-auto")}
-	{@render card("glyph-matrix", "@min-[60rem]/showcase:row-span-2 @min-[60rem]/showcase:h-auto")}
 	{@render card(
-		"animated-background",
-		cn("@min-[60rem]/showcase:h-auto", animatedBackgroundClass)
+		"glyph-matrix",
+		cn("@min-[60rem]/showcase:row-span-2 @min-[60rem]/showcase:h-auto", fillPreviewClass)
 	)}
-	{@render card("hyper-text", "@min-[60rem]/showcase:h-auto")}
+	<div class={cn("grid min-w-0", showcaseGap)}>
+		{@render card("dither", "h-68", ShowcaseBadge.New)}
+		{@render card("animated-background", cn("h-40", animatedBackgroundClass))}
+	</div>
+	{@render card("hyper-text", "@min-[40rem]/showcase:h-auto")}
 	{@render card(
 		"animated-shiny-text",
 		"@min-[40rem]/showcase:col-span-2 @min-[60rem]/showcase:col-span-1 @min-[60rem]/showcase:h-auto"
 	)}
 	{@render card(
 		"border-beam",
-		"h-88 @min-[40rem]/showcase:col-span-2 @min-[60rem]/showcase:h-96"
+		"h-88 @min-[40rem]/showcase:col-span-2 @min-[60rem]/showcase:h-auto @min-[60rem]/showcase:min-h-96"
 	)}
 	{@render card("shine-border", shineBorderCardClass)}
 	{@render card("magic-card", "h-88 @min-[40rem]/showcase:col-span-2 @min-[60rem]/showcase:h-96")}
@@ -185,7 +193,10 @@
 	{@render card("orbiting-circles", "h-80 @min-[40rem]/showcase:col-span-2")}
 	{@render card(
 		"glyph-matrix",
-		"h-80 @min-[60rem]/showcase:col-start-3 @min-[60rem]/showcase:row-start-1 @min-[60rem]/showcase:row-span-2 @min-[60rem]/showcase:h-auto @min-[60rem]/showcase:min-h-0 [&_[data-slot=frame-panel]>div>div]:h-full"
+		cn(
+			"h-80 @min-[60rem]/showcase:col-start-3 @min-[60rem]/showcase:row-start-1 @min-[60rem]/showcase:row-span-2 @min-[60rem]/showcase:h-auto @min-[60rem]/showcase:min-h-0",
+			fillPreviewClass
+		)
 	)}
 	{@render card("flow", cn("h-80", flowPreviewClass))}
 	{@render card(
@@ -264,6 +275,15 @@
 {/snippet}
 
 {#snippet backgroundCards()}
+	{@const dither = getComponentById("dither")}
+	{#if dither}
+		<MagicShowcaseCard
+			item={dither}
+			preview={DitherPointerGlowPreview}
+			class={cn("h-80 @min-[40rem]/showcase:h-104", fillPreviewClass)}
+			badge={ShowcaseBadge.New}
+		/>
+	{/if}
 	{@render patternCards()}
 	<MagicBackgroundCards />
 {/snippet}

@@ -59,6 +59,7 @@ const componentImageAlt: Record<string, string | undefined> = {
 	"arc-timeline": "Arc Timeline demo. Arrange milestones along a curved, interactive timeline.",
 	backlight: "Backlight demo. Cast a soft glow around an image or element.",
 	"cool-mode": "Cool Mode demo. Burst particles from a button on interaction.",
+	dither: "Svelte Dither Component with a monochrome orb rendered in square dots under a spotlight",
 	"dither-shader": "Dither Shader demo. Turn an image into an ordered dither pattern.",
 	"file-tree": "File Tree demo. Show nested files and folders in a tree.",
 	"interactive-hover-button":

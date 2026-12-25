@@ -1054,6 +1054,27 @@
 		"relativeUrl": "bento-grid.json"
 	},
 	{
+		"name": "dither",
+		"title": "Dither",
+		"type": "registry:block",
+		"description": "An animated WebGL layer of Bayer-dithered dots with built-in patterns, image and video sources, and custom GLSL.",
+		"dependencies": [
+			"runed"
+		],
+		"registryDependencies": [],
+		"meta": {
+			"categories": [
+				"background",
+				"canvas",
+				"dither",
+				"image",
+				"interactive",
+				"medium-motion"
+			]
+		},
+		"relativeUrl": "dither.json"
+	},
+	{
 		"name": "dither-shader",
 		"title": "Dither Shader",
 		"type": "registry:block",
