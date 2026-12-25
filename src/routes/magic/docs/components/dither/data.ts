@@ -9,8 +9,21 @@ import IndexTsRaw from "#lib/components/magic/dither/index.ts?raw";
 import TypesTsRaw from "#lib/components/magic/dither/types.ts?raw";
 import WebglHubTsRaw from "#lib/components/magic/dither/webgl-hub.ts?raw";
 
+import type { Example } from "#lib/types/examples.js";
 import type { ComponentDoc, ComponentMeta, InstallComponentDocs } from "#lib/types/structure.ts";
 import type { SEO } from "#lib/types/seo.ts";
+import CardDemo from "./examples/card-demo.svelte";
+import CardDemoRaw from "./examples/card-demo.svelte?raw";
+import MouseInteraction from "./examples/mouse-interaction.svelte";
+import MouseInteractionRaw from "./examples/mouse-interaction.svelte?raw";
+import TextMask from "./examples/text-mask.svelte";
+import TextMaskRaw from "./examples/text-mask.svelte?raw";
+import ImageDither from "./examples/image-dither.svelte";
+import ImageDitherRaw from "./examples/image-dither.svelte?raw";
+import CustomShaderExample from "./examples/custom-shader-example.svelte";
+import CustomShaderExampleRaw from "./examples/custom-shader-example.svelte?raw";
+import DitherPatternsExample from "./examples/dither-patterns-example.svelte";
+import DitherPatternsExampleRaw from "./examples/dither-patterns-example.svelte?raw";
 import Preview from "./examples/preview.svelte";
 import PreviewCodeRaw from "./examples/preview.svelte?raw";
 
@@ -30,7 +43,7 @@ const seo: SEO = {
 };
 
 const installBlock: InstallComponentDocs = {
-	packages: [],
+	packages: ["runed", "cn"],
 	installCode: [
 		{
 			filename: "dither-colors.ts",
@@ -54,16 +67,61 @@ const installBlock: InstallComponentDocs = {
         └── magic/
             └── dither/
                 ├── dither.svelte
+                ├── dither-colors.ts
                 ├── dither-controller.ts
                 ├── dither-media.ts
                 ├── dither-patterns.ts
                 ├── dither-renderer.ts
                 ├── dither-shaders.ts
-				├── dither-colors.ts
-				├── types.ts
-				└── webgl-hub.ts
-                └── index.ts`,
+                ├── index.ts
+                ├── types.ts
+                └── webgl-hub.ts`,
 };
+
+const examples: Example[] = [
+	{
+		name: "Card Backgrounds",
+		preview: CardDemo,
+		code: { filename: "card-demo.svelte", filecode: CardDemoRaw, lang: "svelte" },
+	},
+	{
+		name: "Pointer Glow",
+		preview: MouseInteraction,
+		code: {
+			filename: "mouse-interaction.svelte",
+			filecode: MouseInteractionRaw,
+			lang: "svelte",
+		},
+	},
+	{
+		name: "Text Mask",
+		preview: TextMask,
+		code: { filename: "text-mask.svelte", filecode: TextMaskRaw, lang: "svelte" },
+	},
+	{
+		name: "Image Dither",
+		preview: ImageDither,
+		code: { filename: "image-dither.svelte", filecode: ImageDitherRaw, lang: "svelte" },
+	},
+	{
+		name: "Custom Shader",
+		preview: CustomShaderExample,
+		code: {
+			filename: "custom-shader-example.svelte",
+			filecode: CustomShaderExampleRaw,
+			lang: "svelte",
+		},
+	},
+	{
+		name: "Built-in Patterns",
+		preview: DitherPatternsExample,
+		code: {
+			filename: "dither-patterns-example.svelte",
+			filecode: DitherPatternsExampleRaw,
+			lang: "svelte",
+		},
+	},
+];
 
 export const data: ComponentDoc = {
 	...meta,
@@ -76,7 +134,7 @@ export const data: ComponentDoc = {
 	},
 	previewClass: "p-0",
 	installBlock,
-	examples: [],
+	examples,
 	seo,
 	props: [],
 };

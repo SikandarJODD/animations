@@ -1541,6 +1541,67 @@
 			"dependencies": ["@lucide/svelte"]
 		},
 		{
+			"name": "dither",
+			"type": "registry:block",
+			"title": "Dither",
+			"description": "An animated WebGL layer of Bayer-dithered dots with built-in patterns, image and video sources, and custom GLSL.",
+			"meta": { "categories": ["background", "canvas", "dither", "image", "interactive", "medium-motion"] },
+			"files": [
+				{
+					"path": "./src/lib/components/magic/dither/dither.svelte",
+					"type": "registry:component",
+					"target": "magic/dither/dither.svelte"
+				},
+				{
+					"path": "./src/lib/components/magic/dither/index.ts",
+					"type": "registry:file",
+					"target": "magic/dither/index.ts"
+				},
+				{
+					"path": "./src/lib/components/magic/dither/types.ts",
+					"type": "registry:file",
+					"target": "magic/dither/types.ts"
+				},
+				{
+					"path": "./src/lib/components/magic/dither/dither-controller.ts",
+					"type": "registry:file",
+					"target": "magic/dither/dither-controller.ts"
+				},
+				{
+					"path": "./src/lib/components/magic/dither/dither-renderer.ts",
+					"type": "registry:file",
+					"target": "magic/dither/dither-renderer.ts"
+				},
+				{
+					"path": "./src/lib/components/magic/dither/webgl-hub.ts",
+					"type": "registry:file",
+					"target": "magic/dither/webgl-hub.ts"
+				},
+				{
+					"path": "./src/lib/components/magic/dither/dither-patterns.ts",
+					"type": "registry:file",
+					"target": "magic/dither/dither-patterns.ts"
+				},
+				{
+					"path": "./src/lib/components/magic/dither/dither-shaders.ts",
+					"type": "registry:file",
+					"target": "magic/dither/dither-shaders.ts"
+				},
+				{
+					"path": "./src/lib/components/magic/dither/dither-colors.ts",
+					"type": "registry:file",
+					"target": "magic/dither/dither-colors.ts"
+				},
+				{
+					"path": "./src/lib/components/magic/dither/dither-media.ts",
+					"type": "registry:file",
+					"target": "magic/dither/dither-media.ts"
+				}
+			],
+			"registryDependencies": [],
+			"dependencies": ["runed"]
+		},
+		{
 			"name": "dither-shader",
 			"type": "registry:block",
 			"title": "Dither Shader",
