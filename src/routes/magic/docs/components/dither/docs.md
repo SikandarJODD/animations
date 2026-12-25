@@ -85,6 +85,44 @@ bun add runed cn
 
 Define a palette variable in CSS and pass it to Dither with `colors="var(--dither-high)"`. Dither sets the fallback variables automatically.
 
+```svelte
+<script lang="ts">
+	import { Dither } from "#lib/components/magic/dither/index.js";
+</script>
+
+<div class="palette">
+	<!-- List the colors from dimmest to brightest. -->
+	<Dither colors={[
+		"var(--dither-low)",
+		"var(--dither-mid)",
+		"var(--dither-high)",
+	]} />
+</div>
+
+<style>
+	.palette {
+		/* Give Dither a box to fill. */
+		position: relative;
+		height: 12rem;
+		--dither-low: #2e1065;
+		--dither-mid: #7c3aed;
+		--dither-high: #ede9fe;
+	}
+</style>
+```
+
+### 2. Light and dark mode
+
+```css
+/* Add this below the light palette in the same <style> block. */
+/* These colors take over when <html> has the dark class. */
+:global(.dark) .palette {
+	--dither-low: #581c87;
+	--dither-mid: #a78bfa;
+	--dither-high: #faf5ff;
+}
+```
+
 ## Examples
 
 ### 1. Card Backgrounds

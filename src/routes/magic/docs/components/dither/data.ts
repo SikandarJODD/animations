@@ -140,6 +140,35 @@ export const cssVariablesUsage = 'colors="var(--dither-high)"';
 export const cssVariablesInstruction = "Define a palette variable in CSS and pass it to Dither with";
 export const cssVariablesFallback = "Dither sets the fallback variables automatically.";
 
+export const cssVariablesExample = {
+	filename: "dither-palette.svelte",
+	lang: "svelte",
+	hideLines: true,
+	filecode: `<script lang="ts">
+	import { Dither } from "#lib/components/magic/dither/index.js";
+</script>
+
+<div class="palette">
+	<!-- List the colors from dimmest to brightest. -->
+	<Dither colors={[
+		"var(--dither-low)",
+		"var(--dither-mid)",
+		"var(--dither-high)",
+	]} />
+</div>
+
+<style>
+	.palette {
+		/* Give Dither a box to fill. */
+		position: relative;
+		height: 12rem;
+		--dither-low: #2e1065;
+		--dither-mid: #7c3aed;
+		--dither-high: #ede9fe;
+	}
+</style>`,
+} as const;
+
 export const data: ComponentDoc = {
 	...meta,
 	preview: Preview,
@@ -171,6 +200,7 @@ export const data: ComponentDoc = {
 				cssVariables.map(({ name, description }) => `- \`${name}\` ${description}`).join("\n"),
 				`${cssVariablesInstruction} \`${cssVariablesUsage}\`. ${cssVariablesFallback}`,
 			],
+			code: cssVariablesExample,
 		},
 	],
 	examples,

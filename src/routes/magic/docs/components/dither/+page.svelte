@@ -1,8 +1,10 @@
 <script lang="ts">
 	import ComponentDocPage from "#lib/components/docs/base/component-doc-page.svelte";
 	import { CodeSpan, H2, ListItem, UnorderedList } from "#lib/components/docs/markdown/index.js";
+	import { CodeFrame } from "#lib/components/ui/code/index.js";
 	import {
 		cssVariables,
+		cssVariablesExample,
 		cssVariablesFallback,
 		cssVariablesInstruction,
 		cssVariablesTitle,
@@ -38,6 +40,9 @@
 			</UnorderedList>
 			<div class="text-muted-foreground mt-3 leading-relaxed">
 				{cssVariablesInstruction} <CodeSpan>{cssVariablesUsage}</CodeSpan>. {cssVariablesFallback}
+			</div>
+			<div class="mt-4">
+				<CodeFrame code={cssVariablesExample} />
 			</div>
 		</section>
 	{/snippet}
