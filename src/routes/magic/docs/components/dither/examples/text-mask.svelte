@@ -3,7 +3,7 @@
 </script>
 
 <div
-	class="relative isolate h-64 w-full overflow-hidden rounded-lg border bg-white md:h-[400px] dark:bg-black"
+	class="relative isolate h-64 w-full overflow-hidden rounded-lg bg-white md:h-[400px] dark:bg-black"
 >
 	<Dither
 		pattern="clouds"

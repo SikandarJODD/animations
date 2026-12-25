@@ -92,16 +92,19 @@ const examples: Example[] = [
 			filecode: MouseInteractionRaw,
 			lang: "svelte",
 		},
+		previewClass: "p-0",
 	},
 	{
 		name: "Text Mask",
 		preview: TextMask,
 		code: { filename: "text-mask.svelte", filecode: TextMaskRaw, lang: "svelte" },
+		previewClass: "p-0",
 	},
 	{
 		name: "Image Dither",
 		preview: ImageDither,
 		code: { filename: "image-dither.svelte", filecode: ImageDitherRaw, lang: "svelte" },
+		previewClass: "p-0",
 	},
 	{
 		name: "Custom Shader",
@@ -134,7 +137,107 @@ export const data: ComponentDoc = {
 	},
 	previewClass: "p-0",
 	installBlock,
+	usage: {
+		code: {
+			filename: "usage.svelte",
+			lang: "svelte",
+			filecode: `<script lang="ts">
+	import { Dither } from "#lib/components/magic/dither/index.js";
+</script>
+
+<div class="relative h-64 w-full overflow-hidden rounded-xl border">
+	<Dither pattern="horizon" colors="var(--primary)" />
+</div>`,
+		},
+	},
 	examples,
 	seo,
-	props: [],
+	props: [
+		{
+			name: "Dither",
+			desc: "Dither fills its nearest positioned parent. Choose one source from pattern, src, or shader.",
+			props: [
+				{
+					name: "pattern",
+					type: "DitherPattern",
+					default: '"horizon"',
+					description:
+						"One of the 17 built-in presets listed in the Built-in Patterns example.",
+				},
+				{
+					name: "src",
+					type: "string",
+					description:
+						"Image or video URL. Brighter areas get more dots. Videos loop muted, and remote files must allow CORS.",
+				},
+				{
+					name: "shader",
+					type: "string",
+					description:
+						"GLSL with a float field(vec2 uv, float t) function that returns brightness from 0 to 1. UV starts at the bottom left, and t is animation time in seconds.",
+				},
+				{
+					name: "colors",
+					type: "string | readonly string[]",
+					default: '"currentColor" or the preset palette',
+					description:
+						"A CSS color or a list of colors from dimmest to brightest. Accepts CSS variables and transparent.",
+				},
+				{
+					name: "matrix",
+					type: "2 | 4 | 8",
+					default: "Preset size or 8",
+					description: "Bayer matrix size. Smaller values create coarser bands.",
+				},
+				{
+					name: "dotSize",
+					type: "number",
+					default: "1",
+					description:
+						"Dot size in CSS pixels, rounded to a whole number of device pixels.",
+				},
+				{
+					name: "intensity",
+					type: "number",
+					default: "0.75",
+					description: "Brightness of the field. Higher values fill more dots.",
+				},
+				{
+					name: "speed",
+					type: "number",
+					default: "1",
+					description:
+						"Animation speed for patterns and shaders. Set to 0 to hold a frame.",
+				},
+				{
+					name: "fps",
+					type: "number",
+					default: "30",
+					description: "Frame rate cap for the animation.",
+				},
+				{
+					name: "interactive",
+					type: "boolean",
+					default: "false",
+					description: "Brightens dots around the pointer or an active touch.",
+				},
+				{
+					name: "class",
+					type: "ClassValue",
+					description: "Additional classes for the outer div.",
+				},
+				{
+					name: "style",
+					type: "string | null",
+					description: "Inline styles for the outer div.",
+				},
+				{
+					name: "ref",
+					type: "HTMLDivElement | null",
+					default: "null",
+					description: "Use bind:ref to access the outer div.",
+				},
+			],
+		},
+	],
 };

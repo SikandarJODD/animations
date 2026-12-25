@@ -10,7 +10,7 @@
 </script>
 
 <div
-	class="bg-background relative flex h-72 w-full items-end justify-center overflow-hidden rounded-lg border p-4 select-none md:h-[400px] md:p-6"
+	class="bg-background relative flex h-72 w-full items-end justify-center overflow-hidden rounded-lg p-4 select-none md:h-[450px] md:p-6"
 >
 	<Dither pattern="clouds" colors="var(--foreground)" dotSize={2} intensity={0.3} {interactive} />
 	<button

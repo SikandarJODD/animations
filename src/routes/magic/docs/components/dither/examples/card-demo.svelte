@@ -24,7 +24,7 @@
 	] as const;
 </script>
 
-<div class="grid w-full max-w-3xl gap-4 md:grid-cols-3">
+<div class="grid w-full max-w-3xl gap-4 py-4 md:grid-cols-3 lg:py-8">
 	{#each cards as card}
 		<div
 			class={cn(
