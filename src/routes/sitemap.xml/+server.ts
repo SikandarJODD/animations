@@ -11,6 +11,11 @@ const excludedRoutes = new Set([
 	"/magic/docs/components/stagger-text",
 	"/magic/docs/components/terminal",
 ]);
+// Update these dates when a page's content or structured data changes significantly.
+const lastModifiedByRoute = new Map([
+	["/fancy/marquee-along-svg-path", "2026-12-24"],
+	["/magic/docs/components/dither", "2026-12-26"],
+]);
 
 function routeFromFile(file: string): string | null {
 	const routeFile = file.slice("/src/routes".length, -"/+page.svelte".length);
@@ -41,7 +46,11 @@ export const GET: RequestHandler = () => {
 	const urls = routes
 		.map((route) => {
 			const location = new URL(route, `${seo_config.url}/`).href;
-			return `  <url>\n    <loc>${escapeXml(location)}</loc>\n  </url>`;
+			const lastModified = lastModifiedByRoute.get(route);
+			const lastmod = lastModified
+				? `\n    <lastmod>${escapeXml(lastModified)}</lastmod>`
+				: "";
+			return `  <url>\n    <loc>${escapeXml(location)}</loc>${lastmod}\n  </url>`;
 		})
 		.join("\n");
 
