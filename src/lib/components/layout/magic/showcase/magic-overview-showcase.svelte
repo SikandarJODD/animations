@@ -27,10 +27,12 @@
 	import TextAnimatePreview from "../../../../../routes/magic/docs/components/text-animate/examples/slide-up-word.svelte";
 	import TypingAnimationPreview from "../../../../../routes/magic/docs/components/typing-animation/examples/typing-animation-multiple-words-with-logo.svelte";
 	import VideoTextPreview from "../../../../../routes/magic/docs/components/video-text/examples/preview.svelte";
+	import { ShowcaseBadge } from "../../showcase/showcase-badge.js";
 	import AuroraTextPreview from "../examples/aurora-text-preview.svelte";
 	import BorderBeamPreview from "../examples/border-beam-preview.svelte";
 	import DiaTextRevealPreview from "../examples/dia-text-reveal-preview.svelte";
 	import DitherShaderPreview from "../examples/dither-shader-preview.svelte";
+	import DitherTextMaskPreview from "../examples/dither-text-mask-preview.svelte";
 	import GlareHoverPreview from "../examples/glare-hover-preview.svelte";
 	import LineShadowTextPreview from "../examples/line-shadow-text-preview.svelte";
 	import MagicCardPreview from "../examples/magic-card-preview.svelte";
@@ -66,6 +68,7 @@
 		"animated-circular-progress-bar": AnimatedCircularProgressBarPreview,
 		"pulsating-button": PulsatingButtonPreview,
 		"typing-animation": TypingAnimationPreview,
+		dither: DitherTextMaskPreview,
 		"dither-shader": DitherShaderPreview,
 		"number-ticker": NumberTickerPreview,
 		backlight: BacklightPreview,
@@ -103,10 +106,10 @@
 		"[&_[data-slot=frame-panel]>div>div]:flex-wrap [&_[data-slot=frame-panel]>div>div]:justify-center";
 </script>
 
-{#snippet card(id: keyof typeof previews, className?: string)}
+{#snippet card(id: keyof typeof previews, className?: string, badge?: ShowcaseBadge)}
 	{@const item = getComponentById(id)}
 	{#if item}
-		<MagicShowcaseCard {item} preview={previews[id]} class={className} />
+		<MagicShowcaseCard {item} preview={previews[id]} class={className} {badge} />
 	{/if}
 {/snippet}
 
@@ -145,11 +148,11 @@
 	{@render card("dia-text-reveal", "@min-[60rem]/showcase:h-auto")}
 	{@render card("aurora-text", "@min-[60rem]/showcase:h-auto")}
 	{@render card("glyph-matrix", "@min-[60rem]/showcase:row-span-2 @min-[60rem]/showcase:h-auto")}
-	{@render card(
-		"animated-background",
-		cn("@min-[60rem]/showcase:h-auto", animatedBackgroundClass)
-	)}
-	{@render card("hyper-text", "@min-[60rem]/showcase:h-auto")}
+	<div class={cn("grid min-w-0", showcaseGap)}>
+		{@render card("dither", "h-68", ShowcaseBadge.New)}
+		{@render card("animated-background", cn("h-40", animatedBackgroundClass))}
+	</div>
+	{@render card("hyper-text", "@min-[40rem]/showcase:h-auto")}
 	{@render card(
 		"animated-shiny-text",
 		"@min-[40rem]/showcase:col-span-2 @min-[60rem]/showcase:col-span-1 @min-[60rem]/showcase:h-auto"

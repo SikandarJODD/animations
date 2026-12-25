@@ -32,17 +32,20 @@ import VariableFontCursorProximity from "../../../../../routes/fancy/variable-fo
 import VariableFontHoverByLetter from "../../../../../routes/fancy/variable-font-hover-by-letter/examples/preview.svelte";
 import VariableFontHoverByRandomLetter from "../../../../../routes/fancy/variable-font-hover-by-random-letter/examples/preview.svelte";
 import VerticalCutReveal from "../../../../../routes/fancy/vertical-cut-reveal/examples/preview.svelte";
+import { ShowcaseBadge } from "../../showcase/showcase-badge.js";
 
 export interface FancyShowcasePreview {
 	preview: Component;
 	class?: string;
 	previewClass?: string;
+	badge?: ShowcaseBadge;
 }
 
 export const fancyShowcasePreviews: Record<string, FancyShowcasePreview> = {
 	"marquee-along-svg-path": {
 		preview: MarqueeAlongSvgPath,
 		class: "col-span-full row-span-12 @min-[40rem]:row-span-14 @min-[62rem]:row-span-18",
+		badge: ShowcaseBadge.New,
 	},
 	"parallax-floating": {
 		preview: ParallaxFloating,
