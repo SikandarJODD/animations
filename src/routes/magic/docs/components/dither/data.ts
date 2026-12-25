@@ -137,7 +137,8 @@ export const cssVariables = [
 
 export const cssVariablesTitle = "CSS variables";
 export const cssVariablesUsage = 'colors="var(--dither-high)"';
-export const cssVariablesInstruction = "Define a palette variable in CSS and pass it to Dither with";
+export const cssVariablesInstruction =
+	"Define a palette variable in CSS and pass it to Dither with";
 export const cssVariablesFallback = "Dither sets the fallback variables automatically.";
 
 export const cssVariablesExample = {
@@ -197,7 +198,9 @@ export const data: ComponentDoc = {
 		{
 			title: cssVariablesTitle,
 			paragraphs: [
-				cssVariables.map(({ name, description }) => `- \`${name}\` ${description}`).join("\n"),
+				cssVariables
+					.map(({ name, description }) => `- \`${name}\` ${description}`)
+					.join("\n"),
 				`${cssVariablesInstruction} \`${cssVariablesUsage}\`. ${cssVariablesFallback}`,
 			],
 			code: cssVariablesExample,

@@ -1545,7 +1545,16 @@
 			"type": "registry:block",
 			"title": "Dither",
 			"description": "An animated WebGL layer of Bayer-dithered dots with built-in patterns, image and video sources, and custom GLSL.",
-			"meta": { "categories": ["background", "canvas", "dither", "image", "interactive", "medium-motion"] },
+			"meta": {
+				"categories": [
+					"background",
+					"canvas",
+					"dither",
+					"image",
+					"interactive",
+					"medium-motion"
+				]
+			},
 			"files": [
 				{
 					"path": "./src/lib/components/magic/dither/dither.svelte",

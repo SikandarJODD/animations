@@ -39,7 +39,8 @@
 				{/each}
 			</UnorderedList>
 			<div class="text-muted-foreground mt-3 leading-relaxed">
-				{cssVariablesInstruction} <CodeSpan>{cssVariablesUsage}</CodeSpan>. {cssVariablesFallback}
+				{cssVariablesInstruction}
+				<CodeSpan>{cssVariablesUsage}</CodeSpan>. {cssVariablesFallback}
 			</div>
 			<div class="mt-4">
 				<CodeFrame code={cssVariablesExample} />
